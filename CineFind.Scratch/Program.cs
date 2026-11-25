@@ -10,3 +10,5 @@ Console.WriteLine($"Embedding dims: {emb[0].Vector.Length}");
 IChatClient chat = new OllamaApiClient(uri, "qwen3:8b");
 var reply = await chat.GetResponseAsync("In one sentence, what is Heat (1995) about?");
 Console.WriteLine(reply.Text);
+
+//test
