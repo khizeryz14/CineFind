@@ -1,0 +1,26 @@
+using Pgvector;
+
+namespace CineFind.Core;
+
+public class Film
+{
+    public int Id { get; set; }
+    public int TmdbId { get; set; }
+    public string Title { get; set; } = "";
+    public int? Year { get; set; }
+    public int? RuntimeMinutes { get; set; }
+    public string OriginalLanguage { get; set; } = "";
+    public double VoteAverage { get; set; }
+    public int VoteCount { get; set; }
+    public string? Tagline { get; set; }
+    public string Overview { get; set; } = "";
+    public string[] Genres { get; set; } = [];
+    public string[] Keywords { get; set; } = [];
+
+    public string DocumentText { get; set; } = "";   // exactly what was embedded
+    public string DocumentHash { get; set; } = "";   // skip re-embedding unchanged text
+    public string EmbeddingModel { get; set; } = ""; // vectors from different models aren't comparable
+    public Vector? Embedding { get; set; }
+
+    public DateTime FetchedAtUtc { get; set; }       // for TMDB's refresh requirement
+}

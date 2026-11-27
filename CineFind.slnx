@@ -1,5 +1,7 @@
 <Solution>
   <Project Path="CineFind.Api/CineFind.Api.csproj" />
+  <Project Path="CineFind.Core/CineFind.Core.csproj" />
+  <Project Path="CineFind.Ingest/CineFind.Ingest.csproj" />
   <Project Path="CineFind.Scratch/CineFind.Scratch.csproj" />
   <Project Path="CineFind.Tests/CineFind.Tests.csproj" />
 </Solution>

@@ -18,4 +18,8 @@
     <Using Include="Xunit" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\CineFind.Core\CineFind.Core.csproj" />
+  </ItemGroup>
+
 </Project>
