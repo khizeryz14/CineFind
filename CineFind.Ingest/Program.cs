@@ -28,4 +28,8 @@ builder.Services.AddSingleton<IEmbeddingGenerator<string, Embedding<float>>>(_ =
 builder.Services.AddTransient<IngestRunner>();
 
 using var host = builder.Build();
-await host.Services.GetRequiredService<IngestRunner>().RunAsync();
+using var cts = new CancellationTokenSource();
+Console.CancelKeyPress += (_, e) => { e.Cancel = true; cts.Cancel(); };
+
+using var scope = host.Services.CreateScope();
+await scope.ServiceProvider.GetRequiredService<IngestRunner>().RunAsync(cts.Token);
