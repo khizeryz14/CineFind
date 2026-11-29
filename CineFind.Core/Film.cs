@@ -16,6 +16,10 @@ public class Film
     public string Overview { get; set; } = "";
     public string[] Genres { get; set; } = [];
     public string[] Keywords { get; set; } = [];
+    public string OriginalTitle { get; set; } = "";
+    public string[] Directors { get; set; } = [];
+    public string[] LeadCast { get; set; } = [];
+    public string? WikidataId { get; set; }
 
     public string DocumentText { get; set; } = "";   // exactly what was embedded
     public string DocumentHash { get; set; } = "";   // skip re-embedding unchanged text

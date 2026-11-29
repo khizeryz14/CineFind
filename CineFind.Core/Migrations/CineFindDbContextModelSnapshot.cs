@@ -32,6 +32,10 @@ namespace CineFind.Core.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.PrimitiveCollection<string[]>("Directors")
+                        .IsRequired()
+                        .HasColumnType("text[]");
+
                     b.Property<string>("DocumentHash")
                         .IsRequired()
                         .HasColumnType("text");
@@ -58,7 +62,15 @@ namespace CineFind.Core.Migrations
                         .IsRequired()
                         .HasColumnType("text[]");
 
+                    b.PrimitiveCollection<string[]>("LeadCast")
+                        .IsRequired()
+                        .HasColumnType("text[]");
+
                     b.Property<string>("OriginalLanguage")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("OriginalTitle")
                         .IsRequired()
                         .HasColumnType("text");
 
@@ -84,6 +96,9 @@ namespace CineFind.Core.Migrations
 
                     b.Property<int>("VoteCount")
                         .HasColumnType("integer");
+
+                    b.Property<string>("WikidataId")
+                        .HasColumnType("text");
 
                     b.Property<int?>("Year")
                         .HasColumnType("integer");
