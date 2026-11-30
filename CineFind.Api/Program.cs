@@ -1,5 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
+using Microsoft.Extensions.AI;
+using CineFind.Core.Search;
+using OllamaSharp;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,6 +13,12 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 builder.Services.AddDbContext<CineFind.Core.CineFindDbContext>(o =>
     o.UseNpgsql(builder.Configuration.GetConnectionString("Default"), n => n.UseVector()));
+
+builder.Services.AddSingleton<IEmbeddingGenerator<string, Embedding<float>>>(_ =>
+    new OllamaApiClient(
+        new Uri(builder.Configuration["Ai:OllamaUrl"]!),
+        builder.Configuration["Ai:EmbeddingModel"]!));
+builder.Services.AddScoped<IFilmSearchService, FilmSearchService>();    
     
 var app = builder.Build();
 
