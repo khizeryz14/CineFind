@@ -1,123 +1,107 @@
 Embedding model: nomic-embed-text
-[] "a thief enters people's dreams to plant an idea"
-   expected: Inception (2010) | rank: 6
-   got: To Catch a Thief (1955) 0.697 | Stolen (2012) 0.691 | Entrapment (1999) 0.680
-
 [] "a computer hacker discovers reality is a simulated world created by sentient machines"
    expected: The Matrix (1999) | rank: miss
-   got: Johnny Mnemonic (1995) 0.722 | Replicas (2018) 0.714 | eXistenZ (1999) 0.710
-
-[] "astronauts travel through a wormhole near Saturn to find a new habitable planet for humanity"
-   expected: Interstellar (2014) | rank: 5
-   got: Paul (2011) 0.723 | Elysium (2013) 0.712 | Passengers (2016) 0.703
+   got: The Thirteenth Floor (1999) 0.753 | Ghost in the Shell (1995) 0.748 | Tron (1982) 0.743
 
 [] "a poor family infiltrates a wealthy household by posing as unrelated highly qualified workers"
-   expected: Parasite (2019) | rank: miss
-   got: The Family (2013) 0.670 | Crooked House (2017) 0.664 | Ri¢hie Ri¢h (1994) 0.663
+   expected: Parasite (2019) | rank: 48
+   got: Mrs. Doubtfire (1993) 0.709 | They Will Kill You (2026) 0.705 | The Family (2013) 0.692
+
+[] "a Roman general is betrayed, enslaved, and rises through the ranks of the Colosseum to seek revenge"
+   expected: Gladiator (2000) | rank: 6
+   got: Spartacus (1960) 0.749 | Gladiator II (2024) 0.746 | Troy (2004) 0.729
 
 [] "a slow-witted but kind-hearted man from Alabama witnesses and influences major 20th-century historical events"
-   expected: Forrest Gump (1994) | rank: 14
-   got: Selma (2014) 0.649 | The Butler (2013) 0.640 | Lincoln (2012) 0.610
+   expected: Forrest Gump (1994) | rank: 28
+   got: The Butler (2013) 0.666 | Selma (2014) 0.663 | Green Book (2018) 0.626
 
 [] "a small-town police chief, a marine biologist, and a shark hunter track a giant great white shark"
-   expected: Jaws (1975) | rank: 5
-   got: Hunter Killer (2018) 0.666 | Jaws 3-D (1983) 0.659 | Deep Blue Sea (1999) 0.650
+   expected: Jaws (1975) | rank: 4
+   got: Jaws: The Revenge (1987) 0.722 | Deep Blue Sea (1999) 0.690 | The Meg (2018) 0.668
 
-[] "an FBI trainee seeks the help of an imprisoned cannibalistic psychiatrist to catch another serial killer"
-   expected: The Silence of the Lambs (1991) | rank: 5
-   got: Mindhunters (2004) 0.697 | 88 Minutes (2007) 0.695 | To Catch a Killer (2023) 0.680
+[] "a vigilante hero faces an anarchic criminal mastermind who wants to plunge Gotham into chaos"
+   expected: The Dark Knight (2008) | rank: 6
+   got: The Dark Knight Rises (2012) 0.760 | Batman (1989) 0.755 | Batman v Superman: Dawn of Justice (2016) 0.750
 
 [] "a cowboy doll feels threatened when a space ranger action figure becomes his owner's new favorite toy"
-   expected: Toy Story (1995) | rank: 8
-   got: Space Cowboys (2000) 0.662 | G-Force (2009) 0.641 | Star Wars (1977) 0.636
+   expected: Toy Story (1995) | rank: 42
+   got: Toy Story 2 (1999) 0.667 | Welcome to Marwen (2018) 0.658 | Small Soldiers (1998) 0.655
 
 [] "a linguist is recruited by the military to communicate with twelve extraterrestrial spacecraft that appear around Earth"
    expected: Arrival (2016) | rank: miss
-   got: Iron Sky (2012) 0.690 | Species (1995) 0.684 | Stargate (1994) 0.683
-
-[] "a young jazz drummer endures the abusive teaching methods of an obsessed conservatory instructor"
-   expected: Whiplash (2014) | rank: 4
-   got: The Piano Teacher (2001) 0.647 | The Karate Kid (1984) 0.639 | The Karate Kid (2010) 0.628
-
-[] "a Black photographer uncovers a disturbing secret when he meets his white girlfriend's family for a weekend"
-   expected: Get Out (2017) | rank: miss
-   got: 1922 (2017) 0.669 | Unlocked (2017) 0.667 | BlacKkKlansman (2018) 0.659
+   got: Species (1995) 0.706 | Paul (2011) 0.705 | Stargate (1994) 0.697
 
 [] "a retired hitman goes on a violent rampage after gangsters steal his car and kill his puppy"
-   expected: John Wick (2014) | rank: miss
-   got: The Irishman (2019) 0.716 | Hit Man (2024) 0.703 | Hitman's Wife's Bodyguard (2021) 0.703
+   expected: John Wick (2014) | rank: 11
+   got: The Irishman (2019) 0.733 | Reservoir Dogs (1992) 0.728 | Hitman's Wife's Bodyguard (2021) 0.712
 
 [] "a man lives his entire life inside a massive television studio without knowing everyone around him is an actor"
-   expected: The Truman Show (1998) | rank: 17
-   got: The Life of Chuck (2025) 0.703 | Starred Up (2014) 0.699 | The Unbearable Weight of Massive Talent (2022) 0.694
-
-[] "a cyborg assassin is sent back in time to kill the mother of the future human resistance leader"
-   expected: The Terminator (1984) | rank: 5
-   got: Anthropoid (2016) 0.690 | Æon Flux (2005) 0.683 | The Tomorrow War (2021) 0.671
+   expected: The Truman Show (1998) | rank: 4
+   got: Bronson (2009) 0.720 | The Life of Chuck (2025) 0.720 | The Tenant (1976) 0.712
 
 [] "a girl wanders into a magical spirit world where her parents are turned into pigs and she must work at a bathhouse"
-   expected: Spirited Away (2001) | rank: 8
-   got: Penelope (2006) 0.699 | Dream House (2011) 0.697 | Matilda (1996) 0.696
-
-[] "a waste-collecting robot on an abandoned Earth falls in love with a sleek reconnaissance probe"
-   expected: WALL·E (2008) | rank: 33
-   got: The Wild Robot (2024) 0.658 | RoboCop (2014) 0.642 | Chappie (2015) 0.638
+   expected: Spirited Away (2001) | rank: miss
+   got: The Black Cauldron (1985) 0.727 | Howl's Moving Castle (2004) 0.719 | Barbie of Swan Lake (2003) 0.717
 
 [] "a farm boy joins a rebellion to rescue a princess and destroy a planet-destroying space station"
    expected: Star Wars (1977) | rank: miss
-   got: Solaris (1972) 0.651 | War for the Planet of the Apes (2017) 0.650 | Epic Movie (2007) 0.646
+   got: Isle of Dogs (2018) 0.704 | Flash Gordon (1980) 0.703 | The Ant Bully (2006) 0.691
 
 [] "the lives of two mob hitmen, a boxer, and a gangster's wife intertwine in non-chronological tales of crime"
-   expected: Pulp Fiction (1994) | rank: 11
-   got: The Irishman (2019) 0.675 | Hitman's Wife's Bodyguard (2021) 0.663 | A Bronx Tale (1993) 0.662
+   expected: Pulp Fiction (1994) | rank: 6
+   got: The Irishman (2019) 0.700 | The Family (2013) 0.693 | Hitman's Wife's Bodyguard (2021) 0.677
 
 [] "a group of unlikely allies bands together to stop an alien warlord from collecting six powerful stones"
    expected: Avengers: Infinity War (2018) | rank: miss
-   got: Conan the Barbarian (1982) 0.667 | Allied (2016) 0.654 | Conan the Destroyer (1984) 0.653
+   got: Conan the Barbarian (1982) 0.698 | Masters of the Universe (1987) 0.682 | Enemy Mine (1985) 0.682
 
 [] "a young boy accidentally left behind at Christmas defends his house from two bumbling burglars"
-   expected: Home Alone (1990) | rank: 22
-   got: Better Watch Out (2017) 0.698 | Arthur Christmas (2011) 0.693 | A Very Harold & Kumar Christmas (2011) 0.684
+   expected: Home Alone (1990) | rank: 11
+   got: Violent Night (2022) 0.735 | Better Watch Out (2017) 0.722 | Home Alone 2: Lost in New York (1992) 0.710
 
 [] "a New York cop battles German terrorists who have taken hostages in a Los Angeles skyscraper on Christmas Eve"
    expected: Die Hard (1988) | rank: miss
-   got: Munich (2005) 0.682 | Violent Night (2022) 0.674 | Operation Finale (2018) 0.673
+   got: Carry-On (2024) 0.731 | Die Hard 2 (1990) 0.699 | Survivor (2015) 0.696
 
 [] "a rebellious woman and a desert drifter flee a tyrannical warlord across a post-apocalyptic wasteland in a war rig"
    expected: Mad Max: Fury Road (2015) | rank: miss
-   got: Mine (2016) 0.661 | Sahara (2005) 0.656 | Riddick (2013) 0.647
+   got: Furiosa: A Mad Max Saga (2024) 0.669 | Elevation (2024) 0.661 | Apocalypto (2006) 0.660
+
+[] "a squad of soldiers goes behind enemy lines in World War II to find a paratrooper whose brothers have all been killed"
+   expected: Saving Private Ryan (1998) | rank: 11
+   got: The Dirty Dozen (1967) 0.715 | Dunkirk (2017) 0.713 | Land of Bad (2024) 0.711
 
 [] "Daughters growing up in a small town face the challenge of a conservative strict family and the lack of real human connection beyond romanticisation "
    expected: The Virgin Suicides (2000) | rank: miss
-   got: First Daughter (2004) 0.645 | A Little Princess (1995) 0.643 | Fathers and Daughters (2015) 0.641
+   got: Mamma Mia! (2008) 0.669 | What a Girl Wants (2003) 0.658 | An Education (2009) 0.657
 
 [] "A woman lusted after her looks faces discrimination, objectifcation and scandals after her husband's disappearance during the War"
-   expected: Malena (2000) | rank: miss
-   got: Doctor Zhivago (1965) 0.668 | Notorious (1946) 0.667 | Frantic (1988) 0.665
+   expected: Malena (2000) | rank: 10
+   got: Frantic (1988) 0.710 | Born on the Fourth of July (1989) 0.698 | Suite Française (2015) 0.698
 
 [] "A woman rents a motel alone and witnesses disturbing things before being murdered in her shower"
-   expected: Psycho (1960) | rank: 7
-   got: Monster (2003) 0.683 | The Rental (2020) 0.680 | Vacancy (2007) 0.678
+   expected: Psycho (1960) | rank: 20
+   got: Psycho (1998) 0.709 | Monster (2003) 0.707 | The Rental (2020) 0.700
 
 [] "An alien grows up in a farm to find love, comfort and heroism amidst a changing world"
    expected: Superman (1978) | rank: miss
-   got: Alien (1979) 0.703 | Finch (2021) 0.697 | Home (2015) 0.697
+   got: Monsters (2010) 0.736 | Color Out of Space (2020) 0.716 | Signs (2002) 0.713
 
 [] "a woman discovers that her husband has been secretly living a second life and becomes entangled in a dangerous web of deception"
    expected: The Gift (2015) | rank: miss
-   got: The Wife (2017) 0.708 | The Woman in Cabin 10 (2025) 0.678 | Allegiant (2016) 0.678
+   got: What Dreams May Come (1998) 0.713 | Sleeping with the Enemy (1991) 0.711 | P.S. I Love You (2007) 0.703
 
 [] "a woman in France is forced to defend herself against the allegations of murdering her husband uncovering reality of a complex relationship as mere courtroom facts"
-   expected: Anatomy of a Fall (2023) | rank: 32
-   got: 8 Women (2002) 0.696 | Polisse (2011) 0.688 | Bastille Day (2016) 0.671
+   expected: Anatomy of a Fall (2023) | rank: 38
+   got: Nikita (1990) 0.723 | Tell No One (2006) 0.714 | 8 Women (2002) 0.713
 
 [] "A couple going through a difficult romantic period are invited to an orgy to reignite their relationship"
-   expected: The Invite (2026) | rank: miss
-   got: Zack and Miri Make a Porno (2008) 0.686 | Rough Night (2017) 0.680 | The 40 Year-Old Virgin (2005) 0.679
+   expected: The Invite (2026) | rank: 32
+   got: When Harry Met Sally... (1989) 0.700 | The Lobster (2015) 0.695 | Belle de Jour (1967) 0.690
 
 
 ========== OVERALL RESULTS ==========
-Overall         | N:  60 | Top-1:  31.7% | Top-5:  60.0% | Top-10:  66.7% | Recall@50:  76.7% | MRR@10: 0.435
+Overall         | N:  60 | Top-1:  40.0% | Top-5:  61.7% | Top-10:  68.3% | Recall@50:  83.3% | MRR@10: 0.504
 
 ========== RESULTS BY TYPE ==========
-Unspecified     | N:  60 | Top-1:  31.7% | Top-5:  60.0% | Top-10:  66.7% | Recall@50:  76.7% | MRR@10: 0.435
+Unspecified     | N:  60 | Top-1:  40.0% | Top-5:  61.7% | Top-10:  68.3% | Recall@50:  83.3% | MRR@10: 0.504
