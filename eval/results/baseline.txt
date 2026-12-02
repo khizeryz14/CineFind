@@ -1,123 +1,362 @@
 Embedding model: nomic-embed-text
-[] "a thief enters people's dreams to plant an idea"
-   expected: Inception (2010) | rank: 4
-   got: The Castle of Cagliostro (1979) 0.704 | To Catch a Thief (1955) 0.698 | Stolen (2012) 0.686
+Golden dataset: 60 queries
 
-[] "a computer hacker discovers reality is a simulated world created by sentient machines"
+========== POPULARITY WEIGHT: 0.00 ==========
+[Unspecified] "a computer hacker discovers reality is a simulated world created by sentient machines"
    expected: The Matrix (1999) | rank: miss
-   got: The Thirteenth Floor (1999) 0.749 | Ghost in the Shell (1995) 0.740 | eXistenZ (1999) 0.720
+   got: The Thirteenth Floor (1999) 0.753 | Ghost in the Shell (1995) 0.748 | Tron (1982) 0.743
 
-[] "a poor family infiltrates a wealthy household by posing as unrelated highly qualified workers"
-   expected: Parasite (2019) | rank: miss
-   got: The Family (2013) 0.690 | Mrs. Doubtfire (1993) 0.685 | Spanglish (2004) 0.683
+[Unspecified] "a poor family infiltrates a wealthy household by posing as unrelated highly qualified workers"
+   expected: Parasite (2019) | rank: 48
+   got: Mrs. Doubtfire (1993) 0.709 | They Will Kill You (2026) 0.705 | The Family (2013) 0.692
 
-[] "a Roman general is betrayed, enslaved, and rises through the ranks of the Colosseum to seek revenge"
-   expected: Gladiator (2000) | rank: 5
-   got: Gladiator II (2024) 0.744 | Spartacus (1960) 0.735 | Pompeii (2014) 0.730
+[Unspecified] "a Roman general is betrayed, enslaved, and rises through the ranks of the Colosseum to seek revenge"
+   expected: Gladiator (2000) | rank: 6
+   got: Spartacus (1960) 0.749 | Gladiator II (2024) 0.746 | Troy (2004) 0.729
 
-[] "a slow-witted but kind-hearted man from Alabama witnesses and influences major 20th-century historical events"
-   expected: Forrest Gump (1994) | rank: miss
-   got: The Butler (2013) 0.652 | Selma (2014) 0.643 | Lincoln (2012) 0.610
+[Unspecified] "a slow-witted but kind-hearted man from Alabama witnesses and influences major 20th-century historical events"
+   expected: Forrest Gump (1994) | rank: 28
+   got: The Butler (2013) 0.666 | Selma (2014) 0.663 | Green Book (2018) 0.626
 
-[] "a small-town police chief, a marine biologist, and a shark hunter track a giant great white shark"
-   expected: Jaws (1975) | rank: 5
-   got: Jaws: The Revenge (1987) 0.690 | Deep Blue Sea (1999) 0.678 | Jaws 3-D (1983) 0.663
+[Unspecified] "a small-town police chief, a marine biologist, and a shark hunter track a giant great white shark"
+   expected: Jaws (1975) | rank: 4
+   got: Jaws: The Revenge (1987) 0.722 | Deep Blue Sea (1999) 0.690 | The Meg (2018) 0.668
 
-[] "a vigilante hero faces an anarchic criminal mastermind who wants to plunge Gotham into chaos"
-   expected: The Dark Knight (2008) | rank: 4
-   got: Batman (1989) 0.756 | Batman: Mask of the Phantasm (1993) 0.746 | Batman v Superman: Dawn of Justice (2016) 0.741
+[Unspecified] "a vigilante hero faces an anarchic criminal mastermind who wants to plunge Gotham into chaos"
+   expected: The Dark Knight (2008) | rank: 6
+   got: The Dark Knight Rises (2012) 0.760 | Batman (1989) 0.755 | Batman v Superman: Dawn of Justice (2016) 0.750
 
-[] "a cowboy doll feels threatened when a space ranger action figure becomes his owner's new favorite toy"
-   expected: Toy Story (1995) | rank: 11
-   got: Space Cowboys (2000) 0.647 | Toy Story 2 (1999) 0.646 | Small Soldiers (1998) 0.644
+[Unspecified] "a cowboy doll feels threatened when a space ranger action figure becomes his owner's new favorite toy"
+   expected: Toy Story (1995) | rank: 42
+   got: Toy Story 2 (1999) 0.667 | Welcome to Marwen (2018) 0.658 | Small Soldiers (1998) 0.655
 
-[] "a linguist is recruited by the military to communicate with twelve extraterrestrial spacecraft that appear around Earth"
+[Unspecified] "a linguist is recruited by the military to communicate with twelve extraterrestrial spacecraft that appear around Earth"
    expected: Arrival (2016) | rank: miss
-   got: Iron Sky (2012) 0.704 | Stargate (1994) 0.693 | Paul (2011) 0.692
+   got: Species (1995) 0.706 | Paul (2011) 0.705 | Stargate (1994) 0.697
 
-[] "a Black photographer uncovers a disturbing secret when he meets his white girlfriend's family for a weekend"
-   expected: Get Out (2017) | rank: 8
-   got: Holes (2003) 0.694 | My Fault (2023) 0.689 | A Simple Favor (2018) 0.684
+[Unspecified] "a retired hitman goes on a violent rampage after gangsters steal his car and kill his puppy"
+   expected: John Wick (2014) | rank: 11
+   got: The Irishman (2019) 0.733 | Reservoir Dogs (1992) 0.728 | Hitman's Wife's Bodyguard (2021) 0.712
 
-[] "a retired hitman goes on a violent rampage after gangsters steal his car and kill his puppy"
-   expected: John Wick (2014) | rank: miss
-   got: The Irishman (2019) 0.730 | Reservoir Dogs (1992) 0.719 | Hitman's Wife's Bodyguard (2021) 0.714
-
-[] "a man lives his entire life inside a massive television studio without knowing everyone around him is an actor"
+[Unspecified] "a man lives his entire life inside a massive television studio without knowing everyone around him is an actor"
    expected: The Truman Show (1998) | rank: 4
-   got: The Life of Chuck (2025) 0.720 | Starred Up (2014) 0.703 | Mr. Brooks (2007) 0.700
+   got: Bronson (2009) 0.720 | The Life of Chuck (2025) 0.720 | The Tenant (1976) 0.712
 
-[] "a cyborg assassin is sent back in time to kill the mother of the future human resistance leader"
-   expected: The Terminator (1984) | rank: 4
-   got: Æon Flux (2005) 0.697 | The Tomorrow War (2021) 0.683 | Terminator Genisys (2015) 0.682
-
-[] "a girl wanders into a magical spirit world where her parents are turned into pigs and she must work at a bathhouse"
+[Unspecified] "a girl wanders into a magical spirit world where her parents are turned into pigs and she must work at a bathhouse"
    expected: Spirited Away (2001) | rank: miss
-   got: Beasts of the Southern Wild (2012) 0.724 | Practical Magic (1998) 0.716 | Dream House (2011) 0.705
+   got: The Black Cauldron (1985) 0.727 | Howl's Moving Castle (2004) 0.719 | Barbie of Swan Lake (2003) 0.717
 
-[] "a waste-collecting robot on an abandoned Earth falls in love with a sleek reconnaissance probe"
-   expected: WALL·E (2008) | rank: 16
-   got: The Wild Robot (2024) 0.666 | Ad Astra (2019) 0.659 | RoboCop (2014) 0.645
-
-[] "a farm boy joins a rebellion to rescue a princess and destroy a planet-destroying space station"
+[Unspecified] "a farm boy joins a rebellion to rescue a princess and destroy a planet-destroying space station"
    expected: Star Wars (1977) | rank: miss
-   got: Barnyard (2006) 0.683 | Warriors of the Wind (1984) 0.669 | Rebel Moon - Part One: A Child of Fire (2023) 0.665
+   got: Isle of Dogs (2018) 0.704 | Flash Gordon (1980) 0.703 | The Ant Bully (2006) 0.691
 
-[] "the lives of two mob hitmen, a boxer, and a gangster's wife intertwine in non-chronological tales of crime"
-   expected: Pulp Fiction (1994) | rank: 15
-   got: The Irishman (2019) 0.697 | Hitman's Wife's Bodyguard (2021) 0.680 | GoodFellas (1990) 0.670
+[Unspecified] "the lives of two mob hitmen, a boxer, and a gangster's wife intertwine in non-chronological tales of crime"
+   expected: Pulp Fiction (1994) | rank: 6
+   got: The Irishman (2019) 0.700 | The Family (2013) 0.693 | Hitman's Wife's Bodyguard (2021) 0.677
 
-[] "a group of unlikely allies bands together to stop an alien warlord from collecting six powerful stones"
+[Unspecified] "a group of unlikely allies bands together to stop an alien warlord from collecting six powerful stones"
    expected: Avengers: Infinity War (2018) | rank: miss
-   got: Conan the Barbarian (1982) 0.682 | Enemy Mine (1985) 0.673 | Armageddon (1998) 0.672
+   got: Conan the Barbarian (1982) 0.698 | Masters of the Universe (1987) 0.682 | Enemy Mine (1985) 0.682
 
-[] "a young boy accidentally left behind at Christmas defends his house from two bumbling burglars"
-   expected: Home Alone (1990) | rank: 21
-   got: Better Watch Out (2017) 0.722 | Violent Night (2022) 0.707 | A Very Harold & Kumar Christmas (2011) 0.703
+[Unspecified] "a young boy accidentally left behind at Christmas defends his house from two bumbling burglars"
+   expected: Home Alone (1990) | rank: 11
+   got: Violent Night (2022) 0.735 | Better Watch Out (2017) 0.722 | Home Alone 2: Lost in New York (1992) 0.710
 
-[] "a New York cop battles German terrorists who have taken hostages in a Los Angeles skyscraper on Christmas Eve"
+[Unspecified] "a New York cop battles German terrorists who have taken hostages in a Los Angeles skyscraper on Christmas Eve"
    expected: Die Hard (1988) | rank: miss
-   got: Violent Night (2022) 0.699 | Carry-On (2024) 0.686 | Operation Finale (2018) 0.684
+   got: Carry-On (2024) 0.731 | Die Hard 2 (1990) 0.699 | Survivor (2015) 0.696
 
-[] "a rebellious woman and a desert drifter flee a tyrannical warlord across a post-apocalyptic wasteland in a war rig"
+[Unspecified] "a rebellious woman and a desert drifter flee a tyrannical warlord across a post-apocalyptic wasteland in a war rig"
    expected: Mad Max: Fury Road (2015) | rank: miss
-   got: Apocalypto (2006) 0.653 | Riddick (2013) 0.652 | Sahara (2005) 0.652
+   got: Furiosa: A Mad Max Saga (2024) 0.669 | Elevation (2024) 0.661 | Apocalypto (2006) 0.660
 
-[] "an elderly widower ties thousands of balloons to his house to fulfill his dream of visiting South America"
-   expected: Up (2009) | rank: 4
-   got: Coco (2017) 0.630 | Enter the Void (2010) 0.630 | Around the World in 80 Days (2004) 0.626
+[Unspecified] "a squad of soldiers goes behind enemy lines in World War II to find a paratrooper whose brothers have all been killed"
+   expected: Saving Private Ryan (1998) | rank: 11
+   got: The Dirty Dozen (1967) 0.715 | Dunkirk (2017) 0.713 | Land of Bad (2024) 0.711
 
-[] "Daughters growing up in a small town face the challenge of a conservative strict family and the lack of real human connection beyond romanticisation "
+[Unspecified] "Daughters growing up in a small town face the challenge of a conservative strict family and the lack of real human connection beyond romanticisation "
    expected: The Virgin Suicides (2000) | rank: miss
-   got: First Daughter (2004) 0.653 | What a Girl Wants (2003) 0.653 | A Little Princess (1995) 0.649
+   got: Mamma Mia! (2008) 0.669 | What a Girl Wants (2003) 0.658 | An Education (2009) 0.657
 
-[] "A woman lusted after her looks faces discrimination, objectifcation and scandals after her husband's disappearance during the War"
-   expected: Malena (2000) | rank: 5
-   got: Frantic (1988) 0.689 | Suite Française (2015) 0.686 | The Third Man (1949) 0.685
+[Unspecified] "A woman lusted after her looks faces discrimination, objectifcation and scandals after her husband's disappearance during the War"
+   expected: Malena (2000) | rank: 10
+   got: Frantic (1988) 0.710 | Born on the Fourth of July (1989) 0.698 | Suite Française (2015) 0.698
 
-[] "A woman rents a motel alone and witnesses disturbing things before being murdered in her shower"
-   expected: Psycho (1960) | rank: 14
-   got: The Rental (2020) 0.706 | The Ward (2011) 0.696 | Psycho (1998) 0.695
+[Unspecified] "A woman rents a motel alone and witnesses disturbing things before being murdered in her shower"
+   expected: Psycho (1960) | rank: 20
+   got: Psycho (1998) 0.709 | Monster (2003) 0.707 | The Rental (2020) 0.700
 
-[] "An alien grows up in a farm to find love, comfort and heroism amidst a changing world"
+[Unspecified] "An alien grows up in a farm to find love, comfort and heroism amidst a changing world"
    expected: Superman (1978) | rank: miss
-   got: Monsters (2010) 0.708 | Home (2015) 0.708 | After Earth (2013) 0.707
+   got: Monsters (2010) 0.736 | Color Out of Space (2020) 0.716 | Signs (2002) 0.713
 
-[] "a woman discovers that her husband has been secretly living a second life and becomes entangled in a dangerous web of deception"
+[Unspecified] "a woman discovers that her husband has been secretly living a second life and becomes entangled in a dangerous web of deception"
    expected: The Gift (2015) | rank: miss
-   got: What Lies Beneath (2000) 0.713 | What Dreams May Come (1998) 0.710 | The Wife (2017) 0.702
+   got: What Dreams May Come (1998) 0.713 | Sleeping with the Enemy (1991) 0.711 | P.S. I Love You (2007) 0.703
 
-[] "a woman in France is forced to defend herself against the allegations of murdering her husband uncovering reality of a complex relationship as mere courtroom facts"
-   expected: Anatomy of a Fall (2023) | rank: 7
-   got: Polisse (2011) 0.709 | 8 Women (2002) 0.703 | Suite Française (2015) 0.690
+[Unspecified] "a woman in France is forced to defend herself against the allegations of murdering her husband uncovering reality of a complex relationship as mere courtroom facts"
+   expected: Anatomy of a Fall (2023) | rank: 38
+   got: Nikita (1990) 0.723 | Tell No One (2006) 0.714 | 8 Women (2002) 0.713
 
-[] "A couple going through a difficult romantic period are invited to an orgy to reignite their relationship"
-   expected: The Invite (2026) | rank: miss
-   got: Zack and Miri Make a Porno (2008) 0.707 | When Harry Met Sally... (1989) 0.698 | Rough Night (2017) 0.692
+[Unspecified] "A couple going through a difficult romantic period are invited to an orgy to reignite their relationship"
+   expected: The Invite (2026) | rank: 32
+   got: When Harry Met Sally... (1989) 0.700 | The Lobster (2015) 0.695 | Belle de Jour (1967) 0.690
 
 
-========== OVERALL RESULTS ==========
-Overall         | N:  60 | Top-1:  38.3% | Top-5:  65.0% | Top-10:  68.3% | Recall@50:  76.7% | MRR@10: 0.483
+---------- OVERALL RESULTS ----------
+Overall         | N:  60 | Top-1:  40.0% | Top-5:  61.7% | Top-10:  68.3% | Recall@50:  83.3% | MRR@10: 0.504
 
-========== RESULTS BY TYPE ==========
-Unspecified     | N:  60 | Top-1:  38.3% | Top-5:  65.0% | Top-10:  68.3% | Recall@50:  76.7% | MRR@10: 0.483
+---------- RESULTS BY TYPE ----------
+Unspecified     | N:  60 | Top-1:  40.0% | Top-5:  61.7% | Top-10:  68.3% | Recall@50:  83.3% | MRR@10: 0.504
+
+========== POPULARITY WEIGHT: 0.01 ==========
+[Unspecified] "a computer hacker discovers reality is a simulated world created by sentient machines"
+   expected: The Matrix (1999) | rank: miss
+   got: The Thirteenth Floor (1999) 0.785 | Ghost in the Shell (1995) 0.784 | Tron (1982) 0.777
+
+[Unspecified] "a poor family infiltrates a wealthy household by posing as unrelated highly qualified workers"
+   expected: Parasite (2019) | rank: 25
+   got: Mrs. Doubtfire (1993) 0.747 | They Will Kill You (2026) 0.736 | The Family (2013) 0.727
+
+[Unspecified] "a Roman general is betrayed, enslaved, and rises through the ranks of the Colosseum to seek revenge"
+   expected: Gladiator (2000) | rank: 4
+   got: Spartacus (1960) 0.783 | Gladiator II (2024) 0.783 | Troy (2004) 0.770
+
+[Unspecified] "a slow-witted but kind-hearted man from Alabama witnesses and influences major 20th-century historical events"
+   expected: Forrest Gump (1994) | rank: 14
+   got: The Butler (2013) 0.701 | Selma (2014) 0.697 | Green Book (2018) 0.668
+
+[Unspecified] "a vigilante hero faces an anarchic criminal mastermind who wants to plunge Gotham into chaos"
+   expected: The Dark Knight (2008) | rank: 4
+   got: The Dark Knight Rises (2012) 0.804 | Batman (1989) 0.795 | Batman v Superman: Dawn of Justice (2016) 0.793
+
+[Unspecified] "a cowboy doll feels threatened when a space ranger action figure becomes his owner's new favorite toy"
+   expected: Toy Story (1995) | rank: 31
+   got: Toy Story 2 (1999) 0.709 | Small Soldiers (1998) 0.689 | Welcome to Marwen (2018) 0.688
+
+[Unspecified] "a linguist is recruited by the military to communicate with twelve extraterrestrial spacecraft that appear around Earth"
+   expected: Arrival (2016) | rank: miss
+   got: Paul (2011) 0.744 | Species (1995) 0.739 | Stargate (1994) 0.733
+
+[Unspecified] "a retired hitman goes on a violent rampage after gangsters steal his car and kill his puppy"
+   expected: John Wick (2014) | rank: 6
+   got: The Irishman (2019) 0.772 | Reservoir Dogs (1992) 0.770 | Hitman's Wife's Bodyguard (2021) 0.747
+
+[Unspecified] "a girl wanders into a magical spirit world where her parents are turned into pigs and she must work at a bathhouse"
+   expected: Spirited Away (2001) | rank: miss
+   got: Howl's Moving Castle (2004) 0.760 | The Black Cauldron (1985) 0.759 | Barbie of Swan Lake (2003) 0.748
+
+[Unspecified] "a farm boy joins a rebellion to rescue a princess and destroy a planet-destroying space station"
+   expected: Star Wars (1977) | rank: miss
+   got: Isle of Dogs (2018) 0.742 | Flash Gordon (1980) 0.733 | The Ant Bully (2006) 0.723
+
+[Unspecified] "a group of unlikely allies bands together to stop an alien warlord from collecting six powerful stones"
+   expected: Avengers: Infinity War (2018) | rank: miss
+   got: Conan the Barbarian (1982) 0.733 | Prince of Persia: The Sands of Time (2010) 0.719 | Masters of the Universe (2026) 0.714
+
+[Unspecified] "a young boy accidentally left behind at Christmas defends his house from two bumbling burglars"
+   expected: Home Alone (1990) | rank: 7
+   got: Violent Night (2022) 0.770 | Better Watch Out (2017) 0.754 | Home Alone 2: Lost in New York (1992) 0.750
+
+[Unspecified] "a New York cop battles German terrorists who have taken hostages in a Los Angeles skyscraper on Christmas Eve"
+   expected: Die Hard (1988) | rank: miss
+   got: Carry-On (2024) 0.766 | Die Hard 2 (1990) 0.737 | Survivor (2015) 0.726
+
+[Unspecified] "a rebellious woman and a desert drifter flee a tyrannical warlord across a post-apocalyptic wasteland in a war rig"
+   expected: Mad Max: Fury Road (2015) | rank: miss
+   got: Furiosa: A Mad Max Saga (2024) 0.706 | Apocalypto (2006) 0.698 | Elevation (2024) 0.691
+
+[Unspecified] "Daughters growing up in a small town face the challenge of a conservative strict family and the lack of real human connection beyond romanticisation "
+   expected: The Virgin Suicides (2000) | rank: miss
+   got: Mamma Mia! (2008) 0.707 | Pride & Prejudice (2005) 0.694 | What a Girl Wants (2003) 0.691
+
+[Unspecified] "A woman lusted after her looks faces discrimination, objectifcation and scandals after her husband's disappearance during the War"
+   expected: Malena (2000) | rank: 9
+   got: Frantic (1988) 0.741 | Born on the Fourth of July (1989) 0.731 | The Third Man (1949) 0.730
+
+[Unspecified] "A woman rents a motel alone and witnesses disturbing things before being murdered in her shower"
+   expected: Psycho (1960) | rank: 11
+   got: Monster (2003) 0.741 | Psycho (1998) 0.739 | The Rental (2020) 0.731
+
+[Unspecified] "An alien grows up in a farm to find love, comfort and heroism amidst a changing world"
+   expected: Superman (1978) | rank: miss
+   got: Monsters (2010) 0.769 | Signs (2002) 0.751 | The Wild Robot (2024) 0.751
+
+[Unspecified] "a woman discovers that her husband has been secretly living a second life and becomes entangled in a dangerous web of deception"
+   expected: The Gift (2015) | rank: miss
+   got: What Dreams May Come (1998) 0.747 | Sleeping with the Enemy (1991) 0.742 | The Happening (2008) 0.739
+
+[Unspecified] "a woman in France is forced to defend herself against the allegations of murdering her husband uncovering reality of a complex relationship as mere courtroom facts"
+   expected: Anatomy of a Fall (2023) | rank: 34
+   got: Nikita (1990) 0.757 | Tell No One (2006) 0.746 | 8 Women (2002) 0.744
+
+[Unspecified] "A couple going through a difficult romantic period are invited to an orgy to reignite their relationship"
+   expected: The Invite (2026) | rank: 42
+   got: When Harry Met Sally... (1989) 0.737 | The Lobster (2015) 0.733 | Eternal Sunshine of the Spotless Mind (2004) 0.724
+
+
+---------- OVERALL RESULTS ----------
+Overall         | N:  60 | Top-1:  43.3% | Top-5:  68.3% | Top-10:  73.3% | Recall@50:  83.3% | MRR@10: 0.543
+
+---------- RESULTS BY TYPE ----------
+Unspecified     | N:  60 | Top-1:  43.3% | Top-5:  68.3% | Top-10:  73.3% | Recall@50:  83.3% | MRR@10: 0.543
+
+========== POPULARITY WEIGHT: 0.02 ==========
+[Unspecified] "a computer hacker discovers reality is a simulated world created by sentient machines"
+   expected: The Matrix (1999) | rank: miss
+   got: Ghost in the Shell (1995) 0.820 | The Thirteenth Floor (1999) 0.817 | Tron (1982) 0.812
+
+[Unspecified] "a poor family infiltrates a wealthy household by posing as unrelated highly qualified workers"
+   expected: Parasite (2019) | rank: 10
+   got: Mrs. Doubtfire (1993) 0.785 | They Will Kill You (2026) 0.767 | The Family (2013) 0.762
+
+[Unspecified] "a slow-witted but kind-hearted man from Alabama witnesses and influences major 20th-century historical events"
+   expected: Forrest Gump (1994) | rank: 7
+   got: The Butler (2013) 0.736 | Selma (2014) 0.731 | Green Book (2018) 0.709
+
+[Unspecified] "a vigilante hero faces an anarchic criminal mastermind who wants to plunge Gotham into chaos"
+   expected: The Dark Knight (2008) | rank: 4
+   got: The Dark Knight Rises (2012) 0.848 | Batman v Superman: Dawn of Justice (2016) 0.836 | Batman (1989) 0.834
+
+[Unspecified] "a cowboy doll feels threatened when a space ranger action figure becomes his owner's new favorite toy"
+   expected: Toy Story (1995) | rank: 24
+   got: Toy Story 2 (1999) 0.751 | Star Wars (1977) 0.725 | Small Soldiers (1998) 0.723
+
+[Unspecified] "a linguist is recruited by the military to communicate with twelve extraterrestrial spacecraft that appear around Earth"
+   expected: Arrival (2016) | rank: miss
+   got: Paul (2011) 0.782 | The Martian (2015) 0.774 | Species (1995) 0.772
+
+[Unspecified] "a retired hitman goes on a violent rampage after gangsters steal his car and kill his puppy"
+   expected: John Wick (2014) | rank: 4
+   got: Reservoir Dogs (1992) 0.812 | The Irishman (2019) 0.811 | The Fast and the Furious (2001) 0.786
+
+[Unspecified] "a girl wanders into a magical spirit world where her parents are turned into pigs and she must work at a bathhouse"
+   expected: Spirited Away (2001) | rank: miss
+   got: Howl's Moving Castle (2004) 0.800 | The Black Cauldron (1985) 0.791 | Matilda (1996) 0.784
+
+[Unspecified] "a farm boy joins a rebellion to rescue a princess and destroy a planet-destroying space station"
+   expected: Star Wars (1977) | rank: miss
+   got: Isle of Dogs (2018) 0.779 | Flash Gordon (1980) 0.764 | The Wild Robot (2024) 0.755
+
+[Unspecified] "a group of unlikely allies bands together to stop an alien warlord from collecting six powerful stones"
+   expected: Avengers: Infinity War (2018) | rank: miss
+   got: Conan the Barbarian (1982) 0.768 | Prince of Persia: The Sands of Time (2010) 0.758 | Iron Man 3 (2013) 0.755
+
+[Unspecified] "a young boy accidentally left behind at Christmas defends his house from two bumbling burglars"
+   expected: Home Alone (1990) | rank: 4
+   got: Violent Night (2022) 0.804 | Home Alone 2: Lost in New York (1992) 0.791 | Better Watch Out (2017) 0.786
+
+[Unspecified] "a New York cop battles German terrorists who have taken hostages in a Los Angeles skyscraper on Christmas Eve"
+   expected: Die Hard (1988) | rank: miss
+   got: Carry-On (2024) 0.801 | Die Hard 2 (1990) 0.775 | Jackie Brown (1997) 0.763
+
+[Unspecified] "a rebellious woman and a desert drifter flee a tyrannical warlord across a post-apocalyptic wasteland in a war rig"
+   expected: Mad Max: Fury Road (2015) | rank: miss
+   got: Furiosa: A Mad Max Saga (2024) 0.744 | Apocalypto (2006) 0.736 | The Hunger Games: Mockingjay - Part 1 (2014) 0.733
+
+[Unspecified] "Daughters growing up in a small town face the challenge of a conservative strict family and the lack of real human connection beyond romanticisation "
+   expected: The Virgin Suicides (2000) | rank: miss
+   got: Mamma Mia! (2008) 0.746 | Pride & Prejudice (2005) 0.733 | Mrs. Doubtfire (1993) 0.728
+
+[Unspecified] "A woman lusted after her looks faces discrimination, objectifcation and scandals after her husband's disappearance during the War"
+   expected: Malena (2000) | rank: 7
+   got: Frantic (1988) 0.771 | Born on the Fourth of July (1989) 0.764 | The Third Man (1949) 0.763
+
+[Unspecified] "A woman rents a motel alone and witnesses disturbing things before being murdered in her shower"
+   expected: Psycho (1960) | rank: 7
+   got: Monster (2003) 0.775 | Psycho (1998) 0.769 | The Rental (2020) 0.761
+
+[Unspecified] "An alien grows up in a farm to find love, comfort and heroism amidst a changing world"
+   expected: Superman (1978) | rank: miss
+   got: Monsters (2010) 0.801 | Interstellar (2014) 0.790 | Signs (2002) 0.790
+
+[Unspecified] "a woman discovers that her husband has been secretly living a second life and becomes entangled in a dangerous web of deception"
+   expected: The Gift (2015) | rank: miss
+   got: What Dreams May Come (1998) 0.781 | Gone Girl (2014) 0.777 | The Happening (2008) 0.775
+
+[Unspecified] "a woman in France is forced to defend herself against the allegations of murdering her husband uncovering reality of a complex relationship as mere courtroom facts"
+   expected: Anatomy of a Fall (2023) | rank: 29
+   got: Nikita (1990) 0.790 | Tell No One (2006) 0.778 | 8 Women (2002) 0.774
+
+[Unspecified] "A couple going through a difficult romantic period are invited to an orgy to reignite their relationship"
+   expected: The Invite (2026) | rank: 43
+   got: When Harry Met Sally... (1989) 0.773 | The Lobster (2015) 0.772 | Eternal Sunshine of the Spotless Mind (2004) 0.767
+
+
+---------- OVERALL RESULTS ----------
+Overall         | N:  60 | Top-1:  51.7% | Top-5:  71.7% | Top-10:  78.3% | Recall@50:  83.3% | MRR@10: 0.605
+
+---------- RESULTS BY TYPE ----------
+Unspecified     | N:  60 | Top-1:  51.7% | Top-5:  71.7% | Top-10:  78.3% | Recall@50:  83.3% | MRR@10: 0.605
+
+========== POPULARITY WEIGHT: 0.04 ==========
+[Unspecified] "a computer hacker discovers reality is a simulated world created by sentient machines"
+   expected: The Matrix (1999) | rank: miss
+   got: Ghost in the Shell (1995) 0.892 | Ex Machina (2015) 0.882 | The Thirteenth Floor (1999) 0.882
+
+[Unspecified] "a slow-witted but kind-hearted man from Alabama witnesses and influences major 20th-century historical events"
+   expected: Forrest Gump (1994) | rank: 5
+   got: The Butler (2013) 0.806 | Selma (2014) 0.798 | Green Book (2018) 0.792
+
+[Unspecified] "a cowboy doll feels threatened when a space ranger action figure becomes his owner's new favorite toy"
+   expected: Toy Story (1995) | rank: 11
+   got: Toy Story 2 (1999) 0.835 | Star Wars (1977) 0.812 | The Empire Strikes Back (1980) 0.805
+
+[Unspecified] "a linguist is recruited by the military to communicate with twelve extraterrestrial spacecraft that appear around Earth"
+   expected: Arrival (2016) | rank: miss
+   got: The Martian (2015) 0.861 | Paul (2011) 0.858 | Alien (1979) 0.851
+
+[Unspecified] "a girl wanders into a magical spirit world where her parents are turned into pigs and she must work at a bathhouse"
+   expected: Spirited Away (2001) | rank: miss
+   got: Howl's Moving Castle (2004) 0.882 | Matilda (1996) 0.858 | Fantastic Beasts and Where to Find Them (2016) 0.858
+
+[Unspecified] "a farm boy joins a rebellion to rescue a princess and destroy a planet-destroying space station"
+   expected: Star Wars (1977) | rank: miss
+   got: Isle of Dogs (2018) 0.854 | The Martian (2015) 0.839 | War for the Planet of the Apes (2017) 0.834
+
+[Unspecified] "a group of unlikely allies bands together to stop an alien warlord from collecting six powerful stones"
+   expected: Avengers: Infinity War (2018) | rank: miss
+   got: Iron Man 3 (2013) 0.843 | Conan the Barbarian (1982) 0.837 | Prince of Persia: The Sands of Time (2010) 0.836
+
+[Unspecified] "a young boy accidentally left behind at Christmas defends his house from two bumbling burglars"
+   expected: Home Alone (1990) | rank: 4
+   got: Violent Night (2022) 0.873 | Home Alone 2: Lost in New York (1992) 0.872 | Better Watch Out (2017) 0.851
+
+[Unspecified] "a New York cop battles German terrorists who have taken hostages in a Los Angeles skyscraper on Christmas Eve"
+   expected: Die Hard (1988) | rank: miss
+   got: Carry-On (2024) 0.871 | Die Hard 2 (1990) 0.852 | Jackie Brown (1997) 0.841
+
+[Unspecified] "a rebellious woman and a desert drifter flee a tyrannical warlord across a post-apocalyptic wasteland in a war rig"
+   expected: Mad Max: Fury Road (2015) | rank: miss
+   got: Furiosa: A Mad Max Saga (2024) 0.818 | The Hunger Games: Mockingjay - Part 1 (2014) 0.817 | Apocalypto (2006) 0.813
+
+[Unspecified] "Daughters growing up in a small town face the challenge of a conservative strict family and the lack of real human connection beyond romanticisation "
+   expected: The Virgin Suicides (2000) | rank: miss
+   got: Mamma Mia! (2008) 0.823 | Pride & Prejudice (2005) 0.813 | Mrs. Doubtfire (1993) 0.804
+
+[Unspecified] "A woman lusted after her looks faces discrimination, objectifcation and scandals after her husband's disappearance during the War"
+   expected: Malena (2000) | rank: 8
+   got: Frantic (1988) 0.833 | Changeling (2008) 0.833 | Born on the Fourth of July (1989) 0.830
+
+[Unspecified] "An alien grows up in a farm to find love, comfort and heroism amidst a changing world"
+   expected: Superman (1978) | rank: miss
+   got: Interstellar (2014) 0.882 | The Martian (2015) 0.870 | Monsters (2010) 0.867
+
+[Unspecified] "a woman discovers that her husband has been secretly living a second life and becomes entangled in a dangerous web of deception"
+   expected: The Gift (2015) | rank: miss
+   got: Gone Girl (2014) 0.864 | What Dreams May Come (1998) 0.850 | mother! (2017) 0.848
+
+[Unspecified] "a woman in France is forced to defend herself against the allegations of murdering her husband uncovering reality of a complex relationship as mere courtroom facts"
+   expected: Anatomy of a Fall (2023) | rank: 22
+   got: Nikita (1990) 0.857 | The Invisible Guest (2017) 0.846 | Fracture (2007) 0.845
+
+[Unspecified] "A couple going through a difficult romantic period are invited to an orgy to reignite their relationship"
+   expected: The Invite (2026) | rank: 37
+   got: Eternal Sunshine of the Spotless Mind (2004) 0.851 | The Lobster (2015) 0.849 | When Harry Met Sally... (1989) 0.847
+
+
+---------- OVERALL RESULTS ----------
+Overall         | N:  60 | Top-1:  53.3% | Top-5:  76.7% | Top-10:  78.3% | Recall@50:  83.3% | MRR@10: 0.632
+
+---------- RESULTS BY TYPE ----------
+Unspecified     | N:  60 | Top-1:  53.3% | Top-5:  76.7% | Top-10:  78.3% | Recall@50:  83.3% | MRR@10: 0.632
