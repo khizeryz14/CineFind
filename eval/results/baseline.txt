@@ -134,9 +134,37 @@
    expected: Donnie Darko (2001) | rank: 2
    got: 28 Weeks Later (2007) 0.695 | Donnie Darko (2001) 0.689 | 28 Days Later (2002) 0.674
 
+[] "Daughters growing up in a small town face the challenge of a conservative strict family and the lack of real human connection beyond romanticisation "
+   expected: The Virgin Suicides (2000) | rank: miss
+   got: First Daughter (2004) 0.645 | A Little Princess (1995) 0.643 | Fathers and Daughters (2015) 0.641
+
+[] "A woman lusted after her looks faces discrimination, objectifcation and scandals after her husband's disappearance during the War"
+   expected: Malena (2000) | rank: miss
+   got: Doctor Zhivago (1965) 0.668 | Notorious (1946) 0.667 | Frantic (1988) 0.665
+
+[] "A woman rents a motel alone and witnesses disturbing things before being murdered in her shower"
+   expected: Psycho (1960) | rank: 7
+   got: Monster (2003) 0.683 | The Rental (2020) 0.680 | Vacancy (2007) 0.678
+
+[] "An alien grows up in a farm to find love, comfort and heroism amidst a changing world"
+   expected: Superman (1978) | rank: miss
+   got: Alien (1979) 0.703 | Finch (2021) 0.697 | Home (2015) 0.697
+
+[] "a woman discovers that her husband has been secretly living a second life and becomes entangled in a dangerous web of deception"
+   expected: The Gift (2015) | rank: miss
+   got: The Wife (2017) 0.708 | The Woman in Cabin 10 (2025) 0.678 | Allegiant (2016) 0.678
+
+[] "a woman in France is forced to defend herself against the allegations of murdering her husband uncovering reality of a complex relationship as mere courtroom facts"
+   expected: Anatomy of a Fall (2023) | rank: miss
+   got: 8 Women (2002) 0.696 | Polisse (2011) 0.688 | Bastille Day (2016) 0.671
+
+[] "A couple going through a difficult romantic period are invited to an orgy to reignite their relationship"
+   expected: The Invite (2026) | rank: miss
+   got: Zack and Miri Make a Porno (2008) 0.686 | Rough Night (2017) 0.680 | The 40 Year-Old Virgin (2005) 0.679
+
 
 ========== OVERALL RESULTS ==========
-Overall         | N:  50 | Top-1:  32.00% | Top-5:  66.00% | MRR@10:  0.459
+Overall         | N:  60 | Top-1:  31.67% | Top-5:  60.00% | MRR@10:  0.435
 
 ========== RESULTS BY TYPE ==========
-Unspecified     | N:  50 | Top-1:  32.00% | Top-5:  66.00% | MRR@10:  0.459
+Unspecified     | N:  60 | Top-1:  31.67% | Top-5:  60.00% | MRR@10:  0.435
