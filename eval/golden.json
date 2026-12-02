@@ -48,5 +48,14 @@
   { "query": "a squad of soldiers goes behind enemy lines in World War II to find a paratrooper whose brothers have all been killed", "expected": "Saving Private Ryan (1998)" },
   { "query": "an elderly widower ties thousands of balloons to his house to fulfill his dream of visiting South America", "expected": "Up (2009)" },
   { "query": "a troubled teenager is plagued by visions of a giant demonic rabbit that tells him the world will end in 28 days", "expected": "Donnie Darko (2001)" },
-  { "query": "a street urchin finds a magic lamp containing a genie and uses his wishes to woo a princess", "expected": "Aladdin (1992)" }
+  { "query": "a street urchin finds a magic lamp containing a genie and uses his wishes to woo a princess", "expected": "Aladdin (1992)" },
+  { "query": "A depressed director reconciles with his juvenile daughter as they share trauma and love", "expected": "Somewhere (2010)" },
+  { "query": "A group of people are trapped in an elevator and forced to come to terms with their actions", "expected": "Devil (2010)" },
+  { "query": "A love-triangle forms in the safe-haven of a North African city amidst the terrors of the second World War", "expected": "Casablanca (1942)" },
+  { "query": "The Wild West meets Seven Samurai in a clash of spectacle in the Indian rural West", "expected": "Sholay (1975)" },
+  { "query": "A woman rents a motel alone and witnesses disturbing things before being murdered in her shower", "expected": "Psycho (1960)" },
+  { "query": "An alien grows up in a farm to find love, comfort and heroism amidst a changing world", "expected": "Superman (1975)" },
+  { "query": "a French boy living in a railway station secretly maintains the clocks and becomes involved in uncovering the mystery of an old filmmaker's forgotten past", "expected": "Hugo (2011)" },
+  { "query": "a woman discovers that her husband has been secretly living a second life and becomes entangled in a dangerous web of deception", "expected": "The Gift (2015)"},
+  { "query": "a woman in France is forced to defend herself against the allegations of murdering her husband uncovering reality of a complex relationship as mere courtroom facts", "expected": "Anatomy of a Fall (2023)"}
 ]
