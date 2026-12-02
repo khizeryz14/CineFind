@@ -14,8 +14,8 @@ public static class DocumentBuilder
         if (f.LeadCast.Length > 0)  sb.Append($"Starring {string.Join(", ", f.LeadCast.Take(5))}.\n");
         if (f.Keywords.Length > 0)  sb.Append($"Themes: {string.Join(", ", f.Keywords.Take(10))}.\n");
         sb.Append(ReceptionPhrase(f.VoteAverage)).Append('\n');
-        // sb.Append($"Title: {f.Title}");
-        // if (f.Year is not null) sb.Append($" ({f.Year})");
+        sb.Append($"Title: {f.Title}");
+        if (f.Year is not null) sb.Append($" ({f.Year})");
         return sb.ToString();
     }
 
