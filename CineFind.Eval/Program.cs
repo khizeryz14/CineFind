@@ -10,6 +10,7 @@ using Pgvector.EntityFrameworkCore;
 
 var cfg = new ConfigurationBuilder()
     .AddUserSecrets<Program>()
+    .AddEnvironmentVariables()
     .Build();
 
 var options = new DbContextOptionsBuilder<CineFindDbContext>()
@@ -26,6 +27,8 @@ IEmbeddingGenerator<string, Embedding<float>> embedder =
         cfg["Ai:EmbeddingModel"] ?? "nomic-embed-text");
 
 IFilmSearchService search = new FilmSearchService(db, embedder);
+
+Console.WriteLine($"Embedding model: {cfg["Ai:EmbeddingModel"] ?? "nomic-embed-text"}");
 
 var goldenPath = args.FirstOrDefault() ?? "eval/golden.json";
 
@@ -49,7 +52,7 @@ if (unknown.Count > 0)
     return;
 }
 
-const int K = 10;
+const int K = 50;
 
 var results = new List<EvalResult>();
 
@@ -69,7 +72,7 @@ foreach (var g in golden)
     results.Add(new EvalResult(g, rank));
 
     // Show every query where the expected movie was not ranked first.
-    if (rank is null or > 1)
+    if (rank is null or > 3)
     {
         Console.WriteLine(
             $"[{g.Type}] \"{g.Query}\"\n" +
@@ -94,36 +97,22 @@ foreach (var group in groups)
     PrintMetrics(group.Key, group.ToList());
 }
 
-// Prints Top-1, Top-5 and MRR@10 for a collection of queries.
+// Prints Top-1, Top-5, recall@50 and MRR@10 for a collection of queries.
 static void PrintMetrics(string label, List<EvalResult> data)
 {
     int total = data.Count;
+    if (total == 0) { Console.WriteLine($"{label,-15} No queries to evaluate."); return; }
 
-    if (total == 0)
-    {
-        Console.WriteLine($"{label,-15} No queries to evaluate.");
-        return;
-    }
-
-    int top1 = data.Count(r => r.Rank == 1);
-
-    int top5 = data.Count(r =>
-        r.Rank.HasValue && r.Rank.Value <= 5);
-
-    double mrr = data.Average(r =>
-        r.Rank.HasValue
-            ? 1.0 / r.Rank.Value
-            : 0.0);
-
-    double top1Accuracy = (double)top1 / total * 100;
-    double top5Accuracy = (double)top5 / total * 100;
+    double Pct(int n) => (double)n / total * 100;
+    int top1   = data.Count(r => r.Rank == 1);
+    int top5   = data.Count(r => r.Rank <= 5);
+    int top10  = data.Count(r => r.Rank <= 10);
+    int top50  = data.Count(r => r.Rank.HasValue);        // recall@50
+    double mrr = data.Average(r => r.Rank is <= 10 ? 1.0 / r.Rank.Value : 0.0);
 
     Console.WriteLine(
-        $"{label,-15} | " +
-        $"N: {total,3} | " +
-        $"Top-1: {top1Accuracy,6:F2}% | " +
-        $"Top-5: {top5Accuracy,6:F2}% | " +
-        $"MRR@10: {mrr,6:F3}");
+        $"{label,-15} | N: {total,3} | Top-1: {Pct(top1),5:F1}% | Top-5: {Pct(top5),5:F1}% | " +
+        $"Top-10: {Pct(top10),5:F1}% | Recall@50: {Pct(top50),5:F1}% | MRR@10: {mrr,5:F3}");
 }
 
 record GoldenItem(string Query, string Expected, string? Type);

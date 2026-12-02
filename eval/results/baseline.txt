@@ -1,3 +1,4 @@
+Embedding model: nomic-embed-text
 [] "a thief enters people's dreams to plant an idea"
    expected: Inception (2010) | rank: 6
    got: To Catch a Thief (1955) 0.697 | Stolen (2012) 0.691 | Entrapment (1999) 0.680
@@ -14,17 +15,9 @@
    expected: Parasite (2019) | rank: miss
    got: The Family (2013) 0.670 | Crooked House (2017) 0.664 | Ri¢hie Ri¢h (1994) 0.663
 
-[] "a Roman general is betrayed, enslaved, and rises through the ranks of the Colosseum to seek revenge"
-   expected: Gladiator (2000) | rank: 3
-   got: Spartacus (1960) 0.728 | Gladiator II (2024) 0.726 | Gladiator (2000) 0.726
-
 [] "a slow-witted but kind-hearted man from Alabama witnesses and influences major 20th-century historical events"
-   expected: Forrest Gump (1994) | rank: miss
+   expected: Forrest Gump (1994) | rank: 14
    got: Selma (2014) 0.649 | The Butler (2013) 0.640 | Lincoln (2012) 0.610
-
-[] "a teenager accidentally travels 30 years into the past in a time-traveling DeLorean"
-   expected: Back to the Future (1985) | rank: 2
-   got: 17 Again (2009) 0.715 | Back to the Future (1985) 0.686 | Valerian and the City of a Thousand Planets (2017) 0.681
 
 [] "a small-town police chief, a marine biologist, and a shark hunter track a giant great white shark"
    expected: Jaws (1975) | rank: 5
@@ -34,21 +27,9 @@
    expected: The Silence of the Lambs (1991) | rank: 5
    got: Mindhunters (2004) 0.697 | 88 Minutes (2007) 0.695 | To Catch a Killer (2023) 0.680
 
-[] "an aging mafia boss transfers control of his clandestine empire to his reluctant youngest son"
-   expected: The Godfather (1972) | rank: 3
-   got: The Godfather Part III (1990) 0.674 | The Traitor (2019) 0.669 | The Godfather (1972) 0.668
-
-[] "a vigilante hero faces an anarchic criminal mastermind who wants to plunge Gotham into chaos"
-   expected: The Dark Knight (2008) | rank: 2
-   got: Batman (1989) 0.744 | The Dark Knight (2008) 0.724 | Batman: Mask of the Phantasm (1993) 0.715
-
 [] "a cowboy doll feels threatened when a space ranger action figure becomes his owner's new favorite toy"
    expected: Toy Story (1995) | rank: 8
    got: Space Cowboys (2000) 0.662 | G-Force (2009) 0.641 | Star Wars (1977) 0.636
-
-[] "an ogre goes on a quest to rescue a princess in order to reclaim his swamp from fairytale creatures"
-   expected: Shrek (2001) | rank: 2
-   got: Shrek Forever After (2010) 0.713 | Shrek (2001) 0.712 | Beasts of the Southern Wild (2012) 0.693
 
 [] "a linguist is recruited by the military to communicate with twelve extraterrestrial spacecraft that appear around Earth"
    expected: Arrival (2016) | rank: miss
@@ -67,12 +48,8 @@
    got: The Irishman (2019) 0.716 | Hit Man (2024) 0.703 | Hitman's Wife's Bodyguard (2021) 0.703
 
 [] "a man lives his entire life inside a massive television studio without knowing everyone around him is an actor"
-   expected: The Truman Show (1998) | rank: miss
+   expected: The Truman Show (1998) | rank: 17
    got: The Life of Chuck (2025) 0.703 | Starred Up (2014) 0.699 | The Unbearable Weight of Massive Talent (2022) 0.694
-
-[] "a U.S. Marshal investigates the disappearance of a patient from a psychiatric facility on an isolated island"
-   expected: Shutter Island (2010) | rank: 2
-   got: U.S. Marshals (1998) 0.698 | Shutter Island (2010) 0.697 | Searching (2018) 0.668
 
 [] "a cyborg assassin is sent back in time to kill the mother of the future human resistance leader"
    expected: The Terminator (1984) | rank: 5
@@ -83,7 +60,7 @@
    got: Penelope (2006) 0.699 | Dream House (2011) 0.697 | Matilda (1996) 0.696
 
 [] "a waste-collecting robot on an abandoned Earth falls in love with a sleek reconnaissance probe"
-   expected: WALL·E (2008) | rank: miss
+   expected: WALL·E (2008) | rank: 33
    got: The Wild Robot (2024) 0.658 | RoboCop (2014) 0.642 | Chappie (2015) 0.638
 
 [] "a farm boy joins a rebellion to rescue a princess and destroy a planet-destroying space station"
@@ -91,27 +68,15 @@
    got: Solaris (1972) 0.651 | War for the Planet of the Apes (2017) 0.650 | Epic Movie (2007) 0.646
 
 [] "the lives of two mob hitmen, a boxer, and a gangster's wife intertwine in non-chronological tales of crime"
-   expected: Pulp Fiction (1994) | rank: miss
+   expected: Pulp Fiction (1994) | rank: 11
    got: The Irishman (2019) 0.675 | Hitman's Wife's Bodyguard (2021) 0.663 | A Bronx Tale (1993) 0.662
-
-[] "a disillusioned stockbroker builds a massive penny-stock empire fueled by corruption, drugs, and excess"
-   expected: The Wolf of Wall Street (2013) | rank: 2
-   got: Wall Street (1987) 0.694 | The Wolf of Wall Street (2013) 0.688 | Wall Street: Money Never Sleeps (2010) 0.675
-
-[] "a former special forces operative uses his tracking skills to rescue his kidnapped daughter in Paris"
-   expected: Taken (2008) | rank: 2
-   got: On Her Majesty's Secret Service (1969) 0.699 | Taken (2008) 0.694 | Operation Finale (2018) 0.679
-
-[] "an eccentric billionaire invites five children on a tour of his magical confectionery factory"
-   expected: Willy Wonka & the Chocolate Factory (1971) | rank: 2
-   got: Charlie and the Chocolate Factory (2005) 0.693 | Willy Wonka & the Chocolate Factory (1971) 0.679 | Ri¢hie Ri¢h (1994) 0.674
 
 [] "a group of unlikely allies bands together to stop an alien warlord from collecting six powerful stones"
    expected: Avengers: Infinity War (2018) | rank: miss
    got: Conan the Barbarian (1982) 0.667 | Allied (2016) 0.654 | Conan the Destroyer (1984) 0.653
 
 [] "a young boy accidentally left behind at Christmas defends his house from two bumbling burglars"
-   expected: Home Alone (1990) | rank: miss
+   expected: Home Alone (1990) | rank: 22
    got: Better Watch Out (2017) 0.698 | Arthur Christmas (2011) 0.693 | A Very Harold & Kumar Christmas (2011) 0.684
 
 [] "a New York cop battles German terrorists who have taken hostages in a Los Angeles skyscraper on Christmas Eve"
@@ -121,18 +86,6 @@
 [] "a rebellious woman and a desert drifter flee a tyrannical warlord across a post-apocalyptic wasteland in a war rig"
    expected: Mad Max: Fury Road (2015) | rank: miss
    got: Mine (2016) 0.661 | Sahara (2005) 0.656 | Riddick (2013) 0.647
-
-[] "a squad of soldiers goes behind enemy lines in World War II to find a paratrooper whose brothers have all been killed"
-   expected: Saving Private Ryan (1998) | rank: 3
-   got: Behind Enemy Lines (2001) 0.715 | The Thin Red Line (1998) 0.697 | Saving Private Ryan (1998) 0.682
-
-[] "an elderly widower ties thousands of balloons to his house to fulfill his dream of visiting South America"
-   expected: Up (2009) | rank: 2
-   got: Rio (2011) 0.624 | Up (2009) 0.623 | March of the Penguins (2005) 0.613
-
-[] "a troubled teenager is plagued by visions of a giant demonic rabbit that tells him the world will end in 28 days"
-   expected: Donnie Darko (2001) | rank: 2
-   got: 28 Weeks Later (2007) 0.695 | Donnie Darko (2001) 0.689 | 28 Days Later (2002) 0.674
 
 [] "Daughters growing up in a small town face the challenge of a conservative strict family and the lack of real human connection beyond romanticisation "
    expected: The Virgin Suicides (2000) | rank: miss
@@ -155,7 +108,7 @@
    got: The Wife (2017) 0.708 | The Woman in Cabin 10 (2025) 0.678 | Allegiant (2016) 0.678
 
 [] "a woman in France is forced to defend herself against the allegations of murdering her husband uncovering reality of a complex relationship as mere courtroom facts"
-   expected: Anatomy of a Fall (2023) | rank: miss
+   expected: Anatomy of a Fall (2023) | rank: 32
    got: 8 Women (2002) 0.696 | Polisse (2011) 0.688 | Bastille Day (2016) 0.671
 
 [] "A couple going through a difficult romantic period are invited to an orgy to reignite their relationship"
@@ -164,7 +117,7 @@
 
 
 ========== OVERALL RESULTS ==========
-Overall         | N:  60 | Top-1:  31.67% | Top-5:  60.00% | MRR@10:  0.435
+Overall         | N:  60 | Top-1:  31.7% | Top-5:  60.0% | Top-10:  66.7% | Recall@50:  76.7% | MRR@10: 0.435
 
 ========== RESULTS BY TYPE ==========
-Unspecified     | N:  60 | Top-1:  31.67% | Top-5:  60.00% | MRR@10:  0.435
+Unspecified     | N:  60 | Top-1:  31.7% | Top-5:  60.0% | Top-10:  66.7% | Recall@50:  76.7% | MRR@10: 0.435
