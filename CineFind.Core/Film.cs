@@ -26,5 +26,9 @@ public class Film
     public string EmbeddingModel { get; set; } = ""; // vectors from different models aren't comparable
     public Vector? Embedding { get; set; }
 
+    public string? WikipediaTitle { get; set; }
+    public DateTime? WikipediaFetchedAtUtc { get; set; }
+    public List<FilmChunk> Chunks { get; set; } = [];
+
     public DateTime FetchedAtUtc { get; set; }       // for TMDB's refresh requirement
 }

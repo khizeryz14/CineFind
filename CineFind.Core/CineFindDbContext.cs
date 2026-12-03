@@ -5,6 +5,7 @@ namespace CineFind.Core;
 public class CineFindDbContext(DbContextOptions<CineFindDbContext> options) : DbContext(options)
 {
     public DbSet<Film> Films => Set<Film>();
+    public DbSet<FilmChunk> FilmChunks => Set<FilmChunk>();
 
     protected override void OnModelCreating(ModelBuilder b)
     {
@@ -18,5 +19,14 @@ public class CineFindDbContext(DbContextOptions<CineFindDbContext> options) : Db
                 .HasMethod("hnsw")
                 .HasOperators("vector_cosine_ops");
         });
+
+        b.Entity<FilmChunk>(e =>
+        {
+            e.HasOne(c => c.Film).WithMany(f => f.Chunks).HasForeignKey(c => c.FilmId).OnDelete(DeleteBehavior.Cascade);
+            e.HasIndex(c => new { c.FilmId, c.Section, c.ChunkIndex }).IsUnique();
+            e.Property(c => c.Embedding).HasColumnType("vector(768)");
+            e.HasIndex(c => c.Embedding).HasMethod("hnsw").HasOperators("vector_cosine_ops");
+        });
+
     }
 }

@@ -11,6 +11,8 @@ using Pgvector.EntityFrameworkCore;
 var builder = Host.CreateApplicationBuilder(args);
 builder.Configuration.AddUserSecrets<Program>();
 
+builder.Logging.AddFilter("Microsoft.EntityFrameworkCore.Database.Command", LogLevel.Warning);
+
 var cfg = builder.Configuration;
 builder.Services.AddDbContext<CineFindDbContext>(o =>
     o.UseNpgsql(cfg.GetConnectionString("Default"), n => n.UseVector()));
@@ -25,6 +27,18 @@ builder.Services.AddSingleton<IEmbeddingGenerator<string, Embedding<float>>>(_ =
     new OllamaApiClient(new Uri(cfg["Ai:OllamaUrl"] ?? "http://localhost:11434"),
                         cfg["Ai:EmbeddingModel"] ?? "nomic-embed-text"));
 
+builder.Services.AddHttpClient<WikipediaClient>(c =>
+{
+    var contact = cfg["Wikimedia:Contact"]
+        ?? throw new InvalidOperationException("Set Wikimedia:Contact (email or URL) with dotnet user-secrets.");
+    c.DefaultRequestHeaders.UserAgent.ParseAdd($"CineFind/0.1 ({contact}) dotnet");
+
+    var token = cfg["Wikimedia:AccessToken"];
+    if (!string.IsNullOrEmpty(token))
+        c.DefaultRequestHeaders.Authorization = new("Bearer", token);
+});
+builder.Services.AddTransient<WikipediaRunner>();
+
 builder.Services.AddTransient<IngestRunner>();
 
 using var host = builder.Build();
@@ -32,4 +46,19 @@ using var cts = new CancellationTokenSource();
 Console.CancelKeyPress += (_, e) => { e.Cancel = true; cts.Cancel(); };
 
 using var scope = host.Services.CreateScope();
-await scope.ServiceProvider.GetRequiredService<IngestRunner>().RunAsync(cts.Token);
+var mode = cfg["Mode"] ?? "ingest";
+
+switch (mode)
+{
+    case "wiki-probe":
+        await scope.ServiceProvider.GetRequiredService<WikipediaRunner>()
+            .ProbeAsync(cfg.GetValue("Probe:Count", 30), cts.Token);
+        break;
+    case "wiki-titles":
+        await scope.ServiceProvider.GetRequiredService<WikipediaRunner>()
+            .TitlesAsync(cts.Token);
+        break;
+    default:
+        await scope.ServiceProvider.GetRequiredService<IngestRunner>().RunAsync(cts.Token);
+        break;
+}
