@@ -66,7 +66,7 @@ if (unknown.Count > 0)
 }
 
 // Test pure semantic search and three popularity weights.
-double[] weights = [0.00, 0.01, 0.02, 0.04];
+double[] weights = [0.00, 0.01, 0.02, 0.04, 0.06, 0.08, 0.12];
 
 const int K = 50;
 
