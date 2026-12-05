@@ -5,6 +5,7 @@ using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
 using OllamaSharp;
 using Pgvector.EntityFrameworkCore;
 
@@ -58,6 +59,15 @@ switch (mode)
         await scope.ServiceProvider.GetRequiredService<WikipediaRunner>()
             .TitlesAsync(cts.Token);
         break;
+    case "wiki-sample":
+        await scope.ServiceProvider.GetRequiredService<WikipediaRunner>().SampleAsync(cts.Token);
+        break;
+    case "wiki-plots":
+        await scope.ServiceProvider.GetRequiredService<ChunkRunner>().PlotsAsync(cts.Token);
+        break;
+    case "wiki-embed":
+        await scope.ServiceProvider.GetRequiredService<ChunkRunner>().EmbedAsync(cts.Token);
+        break;    
     default:
         await scope.ServiceProvider.GetRequiredService<IngestRunner>().RunAsync(cts.Token);
         break;

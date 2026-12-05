@@ -138,5 +138,37 @@ public class WikipediaRunner(WikipediaClient wiki, CineFindDbContext db, IConfig
             Console.WriteLine("Most-voted films still missing a title:\n  " + string.Join("\n  ", missing));
     }
 
+    // ---- Mode: wiki-sample (stage 5b) --------------------------------------------------
+
+    public async Task SampleAsync(CancellationToken ct)
+    {
+        var dir = config["Sample:Dir"] ?? Path.Combine("..", "eval", "wiki-samples");
+        Directory.CreateDirectory(dir);
+
+        string[] names = ["Die Hard", "Star Wars", "Casablanca", "The Matrix", "Toy Story", "Parasite",
+                        "Psycho", "Arrival", "Anatomy of a Fall", "The Virgin Suicides", "Superman", "Whiplash"];
+
+        var films = await db.Films.AsNoTracking()
+            .Where(f => names.Contains(f.Title) && f.WikipediaTitle != null)
+            .Select(f => new { f.Title, f.Year, f.WikipediaTitle })
+            .ToListAsync(ct);
+
+        var notFound = names.Except(films.Select(f => f.Title)).ToList();
+        if (notFound.Count > 0) Console.WriteLine("Not in DB / no title: " + string.Join(", ", notFound));
+
+        foreach (var f in films)
+        {
+            try
+            {
+                var text = await wiki.GetArticleTextAsync(f.WikipediaTitle!, ct) ?? "";
+                var safe = string.Concat($"{f.Title}-{f.Year}".Select(c => char.IsLetterOrDigit(c) ? c : '_'));
+                await File.WriteAllTextAsync(Path.Combine(dir, safe + ".txt"), text, ct);
+                var lead = text.Split('\n')[0];
+                Console.WriteLine($"{f.Title} ({f.Year}) -> {f.WikipediaTitle}: {text.Length} chars | {Trunc(lead, 140)}");
+            }
+            catch (WikimediaRateLimitedException ex) { Console.WriteLine(ex.Message); break; }
+            await Task.Delay(500, ct);
+        }
+    }
     private static string Trunc(string s, int max) => s.Length <= max ? s : s[..max] + "...";
 }

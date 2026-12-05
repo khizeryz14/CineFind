@@ -6,6 +6,9 @@
 # dotenv files
 .env
 
+# eval samples
+/eval/wiki-samples/
+
 # User-specific files
 *.rsuser
 *.suo
