@@ -38,9 +38,10 @@ builder.Services.AddHttpClient<WikipediaClient>(c =>
     if (!string.IsNullOrEmpty(token))
         c.DefaultRequestHeaders.Authorization = new("Bearer", token);
 });
-builder.Services.AddTransient<WikipediaRunner>();
 
+builder.Services.AddTransient<WikipediaRunner>();
 builder.Services.AddTransient<IngestRunner>();
+builder.Services.AddTransient<ChunkRunner>();
 
 using var host = builder.Build();
 using var cts = new CancellationTokenSource();

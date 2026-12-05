@@ -122,6 +122,27 @@ namespace CineFind.Core.Migrations
                     b.ToTable("Films");
                 });
 
+            modelBuilder.Entity("CineFind.Core.FilmArticle", b =>
+                {
+                    b.Property<int>("FilmId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("FetchedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("SourceTitle")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("FilmId");
+
+                    b.ToTable("FilmArticles");
+                });
+
             modelBuilder.Entity("CineFind.Core.FilmChunk", b =>
                 {
                     b.Property<int>("Id")
@@ -166,6 +187,17 @@ namespace CineFind.Core.Migrations
                         .IsUnique();
 
                     b.ToTable("FilmChunks");
+                });
+
+            modelBuilder.Entity("CineFind.Core.FilmArticle", b =>
+                {
+                    b.HasOne("CineFind.Core.Film", "Film")
+                        .WithOne()
+                        .HasForeignKey("CineFind.Core.FilmArticle", "FilmId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Film");
                 });
 
             modelBuilder.Entity("CineFind.Core.FilmChunk", b =>

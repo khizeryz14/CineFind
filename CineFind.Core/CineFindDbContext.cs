@@ -6,6 +6,7 @@ public class CineFindDbContext(DbContextOptions<CineFindDbContext> options) : Db
 {
     public DbSet<Film> Films => Set<Film>();
     public DbSet<FilmChunk> FilmChunks => Set<FilmChunk>();
+    public DbSet<FilmArticle> FilmArticles => Set<FilmArticle>();
 
     protected override void OnModelCreating(ModelBuilder b)
     {
@@ -28,5 +29,11 @@ public class CineFindDbContext(DbContextOptions<CineFindDbContext> options) : Db
             e.HasIndex(c => c.Embedding).HasMethod("hnsw").HasOperators("vector_cosine_ops");
         });
 
+// in OnModelCreating:
+        b.Entity<FilmArticle>(e =>
+        {
+            e.HasKey(a => a.FilmId);
+            e.HasOne(a => a.Film).WithOne().HasForeignKey<FilmArticle>(a => a.FilmId).OnDelete(DeleteBehavior.Cascade);
+        }); 
     }
 }

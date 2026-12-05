@@ -1,5 +1,4 @@
-﻿
-using System.Text.Json;
+﻿using System.Text.Json;
 using CineFind.Core;
 using CineFind.Core.Search;
 using Microsoft.EntityFrameworkCore;
@@ -65,22 +64,24 @@ if (unknown.Count > 0)
     return;
 }
 
-// Test pure semantic search and three popularity weights.
-double[] weights = [0.00, 0.01, 0.02, 0.04, 0.06, 0.08, 0.12];
+SearchMode[] modes = [SearchMode.FilmOnly, SearchMode.ChunksOnly, SearchMode.Combined];
+double[] weights = [0.00, 0.08];
 
 const int K = 50;
 
+foreach (var mode in modes)
 foreach (double weight in weights)
 {
     Console.WriteLine(
-        $"\n========== POPULARITY WEIGHT: {weight:F2} ==========");
+        $"\n========== MODE: {mode} | W: {weight:F2} ==========");
 
     IFilmSearchService search = new FilmSearchService(
         db,
         embedder,
         Options.Create(new SearchOptions
         {
-            PopularityWeight = weight
+            PopularityWeight = weight,
+            Mode = mode
         }));
 
     var results = new List<EvalResult>();

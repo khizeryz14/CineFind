@@ -48,6 +48,15 @@ public class ChunkRunner(
 
             var chunks = BuildChunks(article);
 
+            await db.FilmArticles.Where(a => a.FilmId == f.Id).ExecuteDeleteAsync(ct);
+            db.FilmArticles.Add(new FilmArticle
+            {
+                FilmId = f.Id,
+                SourceTitle = f.WikipediaTitle!,
+                Text = article ?? "",
+                FetchedAtUtc = DateTime.UtcNow
+            });
+
             await db.FilmChunks.Where(c => c.FilmId == f.Id).ExecuteDeleteAsync(ct);
             db.FilmChunks.AddRange(chunks.Select(c => new FilmChunk
             {
@@ -82,12 +91,14 @@ public class ChunkRunner(
     public async Task EmbedAsync(CancellationToken ct)
     {
         int total = 0;
+        var sections = (config["Embed:Sections"] ?? "Lead,Plot").Split(',');
         while (true)
         {
             ct.ThrowIfCancellationRequested();
 
             var batch = await db.FilmChunks
                 .Where(c => c.Embedding == null || c.EmbeddingModel != _model)
+                .Where(c => sections.Contains(c.Section))
                 .OrderBy(c => c.Id)
                 .Take(EmbedBatch)
                 .ToListAsync(ct);
