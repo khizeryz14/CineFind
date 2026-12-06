@@ -41,3 +41,8 @@ Decision: default `w = 0.08`, revisit after Phase 5 (score scale will change) an
 2. Tag queries and add about 15 obscure and vague ones, then hold out a test subset.
 3. Retune `w` after Phase 5; consider damping the boost for recent films.
 4. Later: hybrid (full-text) search, embedding-model bake-off, LLM query rewriting.
+
+| # | experiment | top-1 | top-5 | top-10 | recall@50 | MRR@10 | verdict |
+| 05a | FilmOnly, w=0.08 (exact pool)       | 60.0 | 76.7 | 80.0 | 83.3 | 0.682 |
+| 05b | ChunksOnly (Lead+Plot), w=0.08      | 68.3 | 85.0 | 86.7 | 91.7 | 0.757 |
+| 05c | Combined (min distance), w=0.08     | 68.3 | 86.7 | 86.7 | 93.3 | 0.764 | kept
