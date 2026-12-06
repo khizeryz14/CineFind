@@ -67,6 +67,9 @@ SearchMode[] modes = [SearchMode.FilmOnly, SearchMode.ChunksOnly, SearchMode.Com
 double[] weights = [0.00, 0.08];
 const int K = 50;
 
+var recallRuns = new List<(SearchMode Mode, double W, int Found)>();
+
+
 foreach (var mode in modes)
 foreach (double weight in weights)
 {
@@ -95,14 +98,20 @@ foreach (double weight in weights)
                 $"   got: {string.Join(" | ", hits.Take(3).Select(h => $"{h.Title} ({h.Year}) {h.Score:F3}"))}\n");
         }
     }
+    
+    recallRuns.Add((mode, weight, results.Count(r => r.Rank.HasValue)));
 
     Console.WriteLine("\n---------- OVERALL ----------");
     PrintMetrics("Overall", results);
+    PrintMetrics("Excl. meta", results.Where(r => r.Item.Type != "meta").ToList());
     PrintGroups("BY TYPE",  results, r => r.Item.Type ?? "Unspecified");
     PrintGroups("BY FAME",  results, r => r.Fame);
     PrintGroups("BY SPLIT", results, r => r.Item.Split ?? "tune");
 }
 
+foreach (var g in recallRuns.GroupBy(r => r.Mode))
+    if (g.Select(r => r.Found).Distinct().Count() > 1)
+        Console.WriteLine($"WARNING: recall@50 differs across weights in mode {g.Key}: the candidate pool is not fixed.");
 // ---- helpers ----
 
 static string Fame(int voteRank) =>
@@ -118,9 +127,9 @@ static void PrintGroups(string title, List<EvalResult> results, Func<EvalResult,
 static void PrintMetrics(string label, List<EvalResult> data)
 {
     int total = data.Count;
-    if (total == 0) { Console.WriteLine($"{label,-15} No queries to evaluate."); return; }
+    if (total == 0) { Console.WriteLine($"{label,-17} No queries to evaluate."); return; }
 
-    double Pct(int n) => (double)n / total * 100;
+    string P(int n) => $"{(double)n / total * 100,5:F1}% ({n,2}/{total,-2})";
     int top1  = data.Count(r => r.Rank == 1);
     int top5  = data.Count(r => r.Rank <= 5);
     int top10 = data.Count(r => r.Rank <= 10);
@@ -128,8 +137,7 @@ static void PrintMetrics(string label, List<EvalResult> data)
     double mrr = data.Average(r => r.Rank is <= 10 ? 1.0 / r.Rank.Value : 0.0);
 
     Console.WriteLine(
-        $"{label,-15} | N: {total,3} | Top-1: {Pct(top1),5:F1}% | Top-5: {Pct(top5),5:F1}% | " +
-        $"Top-10: {Pct(top10),5:F1}% | Recall@50: {Pct(top50),5:F1}% | MRR@10: {mrr,5:F3}");
+        $"{label,-17} | Top-1: {P(top1)} | Top-5: {P(top5)} | Top-10: {P(top10)} | Recall@50: {P(top50)} | MRR@10: {mrr,5:F3}");
 }
 
 record GoldenItem(string Query, string Expected, string? Type, string? Split);
