@@ -3,8 +3,11 @@ using Microsoft.EntityFrameworkCore.Design;
 using Microsoft.Extensions.AI;
 using CineFind.Core.Search;
 using OllamaSharp;
+using CineFind.Core;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.Configure<AiOptions>(builder.Configuration.GetSection("Ai"));
 
 // Add services to the container.
 

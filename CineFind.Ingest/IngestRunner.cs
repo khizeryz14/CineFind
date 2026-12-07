@@ -22,7 +22,8 @@ public class IngestRunner(
     private const int TmdbDelayMs = 100;
 
     private readonly int _targetCount = config.GetValue("Ingest:TargetCount", 5000);
-    private readonly string _embeddingModel = config["Ai:EmbeddingModel"] ?? "nomic-embed-text";
+    private readonly AiOptions _ai = config.GetSection("Ai").Get<AiOptions>() ?? new AiOptions();
+    private string _embeddingModel => _ai.EmbeddingModel;  // replaces the old config read
 
     public async Task RunAsync(CancellationToken ct = default)
     {
@@ -52,7 +53,7 @@ public class IngestRunner(
                 Console.WriteLine($"Generating embeddings for {pending.Count} movies...");
 
                 var generated = await embedder.GenerateAsync(
-                    pending.Select(f => f.DocumentText).ToArray(),
+                    pending.Select(f => _ai.DocumentPrefix + f.DocumentText).ToArray(),
                     cancellationToken: token);
 
                 if (generated.Count != pending.Count)

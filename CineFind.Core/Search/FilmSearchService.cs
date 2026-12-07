@@ -9,7 +9,8 @@ namespace CineFind.Core.Search;
 public class FilmSearchService(
     CineFindDbContext db,
     IEmbeddingGenerator<string, Embedding<float>> embedder,
-    IOptions<SearchOptions> options)
+    IOptions<SearchOptions> options,
+    IOptions<AiOptions> ai)
     : IFilmSearchService
 {
     public async Task<IReadOnlyList<SearchHit>> SearchAsync(string query, int limit, CancellationToken ct)
@@ -21,7 +22,7 @@ public class FilmSearchService(
         int pool = Math.Max(opt.PoolSize, limit);
         var sections = opt.ChunkSections;
 
-        var result = await embedder.GenerateAsync([$"search_query: {query.Trim()}"], cancellationToken: ct);
+        var result = await embedder.GenerateAsync([ai.Value.QueryPrefix + query.Trim()], cancellationToken: ct);
         var queryVector = new Vector(result[0].Vector.ToArray());
 
         // Both distances per film, computed in one exact query.

@@ -16,7 +16,8 @@ public class ChunkRunner(
     IConfiguration config)
 {
     private const int TargetWords = 180, OverlapWords = 30, EmbedBatch = 32, ExpectedDims = 768;
-    private readonly string _model = config["Ai:EmbeddingModel"] ?? "nomic-embed-text";
+    private readonly AiOptions _ai = config.GetSection("Ai").Get<AiOptions>() ?? new AiOptions();
+    private string _model => _ai.EmbeddingModel;
 
     // ---- Mode: wiki-plots (fetch article, build chunks, store without vectors) ----
     public async Task PlotsAsync(CancellationToken ct)
@@ -64,7 +65,7 @@ public class ChunkRunner(
                 Section = c.Section,
                 ChunkIndex = c.Index,
                 Text = c.Text,
-                TextHash = Hash(Chunker.DocumentPrefix + c.Text),
+                TextHash = Hash(c.Text),
                 EmbeddingModel = ""
             }));
             await db.SaveChangesAsync(ct);
@@ -105,7 +106,7 @@ public class ChunkRunner(
             if (batch.Count == 0) break;
 
             var generated = await embedder.GenerateAsync(
-                batch.Select(c => Chunker.DocumentPrefix + c.Text).ToArray(), cancellationToken: ct);
+                batch.Select(c => _ai.DocumentPrefix + c.Text).ToArray(), cancellationToken: ct);
             if (generated.Count != batch.Count)
                 throw new InvalidOperationException("Embedding count does not match chunk count.");
 

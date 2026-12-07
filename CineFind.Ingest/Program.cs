@@ -24,9 +24,9 @@ builder.Services.AddHttpClient<TmdbClient>(c =>
     c.DefaultRequestHeaders.Authorization = new("Bearer", cfg["Tmdb:ReadAccessToken"]);
 });
 
+var ai = cfg.GetSection("Ai").Get<AiOptions>() ?? new AiOptions();
 builder.Services.AddSingleton<IEmbeddingGenerator<string, Embedding<float>>>(_ =>
-    new OllamaApiClient(new Uri(cfg["Ai:OllamaUrl"] ?? "http://localhost:11434"),
-                        cfg["Ai:EmbeddingModel"] ?? "nomic-embed-text"));
+    new OllamaApiClient(new Uri(ai.OllamaUrl), ai.EmbeddingModel));
 
 builder.Services.AddHttpClient<WikipediaClient>(c =>
 {

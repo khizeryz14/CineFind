@@ -4,8 +4,6 @@ namespace CineFind.Core.Wiki;
 
 public static class Chunker
 {
-    public const string DocumentPrefix = "search_document: ";
-
     private static readonly Regex SentenceBoundary =
         new(@"(?<=[.!?][""”')\]]?)\s+(?=[A-Z""“‘(])", RegexOptions.Compiled);
     private static readonly Regex EndsWithAbbreviation =

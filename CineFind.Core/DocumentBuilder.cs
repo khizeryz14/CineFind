@@ -6,7 +6,7 @@ public static class DocumentBuilder
 {
     public static string Build(Film f)
     {
-        var sb = new StringBuilder("search_document: ");
+        var sb = new StringBuilder();
         if (!string.IsNullOrWhiteSpace(f.Tagline)) sb.Append($"\"{f.Tagline}\"\n");
         sb.Append(Normalize(f.Overview)).Append('\n');
         if (f.Genres.Length > 0)    sb.Append($"Genres: {string.Join(", ", f.Genres)}.\n");
