@@ -1,0 +1,16 @@
+(GPU=RTX 3060 12GB, environment=docker ollama container)
+
+nomic
+61.1/s
+
+qwen
+33.7/s
+
+bgem-3
+31.8/s
+
+gemma
+41.1/s
+
+mxbai
+33.9/s

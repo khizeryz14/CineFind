@@ -1,0 +1,28 @@
+Model bgem3 (bge-m3), 1024 dims, mode eval
+[plot | 1-famous] miss: Forrest Gump (1994) | got: Days of Heaven (1978) 0.556 | Mississippi Burning (1988) 0.550 | 3:10 to Yuma (2007) 0.545
+[plot | 1-famous] miss: Titanic (1997) | got: Triangle of Sadness (2022) 0.595 | Murder Mystery (2019) 0.589 | The Bucket List (2007) 0.584
+[vibe | 2-mid] miss: The Virgin Suicides (2000) | got: Mother's Day (2016) 0.567 | The Tall Man (2012) 0.567 | Tolkien (2019) 0.564
+[plot | 2-mid] miss: Casablanca (1943) | got: Wings of Desire (1987) 0.567 | Malena (2000) 0.567 | La Jetée (1962) 0.566
+[plot | 2-mid] miss: Superman (1978) | got: Invasion of the Body Snatchers (1978) 0.604 | 2010 (1984) 0.597 | E.T. the Extra-Terrestrial (1982) 0.594
+[plot | 1-famous] miss: The Great Gatsby (2013) | got: What Happens in Vegas (2008) 0.598 | Under the Silver Lake (2018) 0.579 | Risky Business (1983) 0.578
+[detail | 1-famous] miss: The Pursuit of Happyness (2006) | got: Room (2015) 0.605 | Return (2020) 0.549 | Panic Room (2002) 0.544
+[vibe | 2-mid] miss: Manchester by the Sea (2016) | got: Thanksgiving (2023) 0.547 | The Perfect Storm (2000) 0.540 | The Christmas Chronicles (2018) 0.535
+[plot | 2-mid] miss: Dark City (1998) | got: Secret Obsession (2019) 0.598 | Oxygen (2021) 0.595 | Awake (2021) 0.588
+[detail | 1-famous] miss: Oldboy (2003) | got: Flags of Our Fathers (2006) 0.499 | One Cut of the Dead (2017) 0.494 | Baby Driver (2017) 0.479
+[detail | 3-obscure] miss: Dogville (2003) | got: Hush (2016) 0.595 | I Spit on Your Grave III: Vengeance Is Mine (2015) 0.589 | Lara Croft: Tomb Raider (2001) 0.578
+
+===== bgem3 (bge-m3) | Combined, w=0 | mean score spread top1-top50: 0.095 =====
+Overall           | Top-1:  58.3% (70/120) | Top-5:  78.3% (94/120) | Top-10:  83.3% (100/120) | Recall@50:  90.8% (109/120) | MRR@10: 0.671
+Excl. meta        | Top-1:  56.1% (64/114) | Top-5:  77.2% (88/114) | Top-10:  82.5% (94/114) | Recall@50:  90.4% (103/114) | MRR@10: 0.653
+-- BY TYPE
+detail            | Top-1:  14.3% ( 1/7 ) | Top-5:  42.9% ( 3/7 ) | Top-10:  57.1% ( 4/7 ) | Recall@50:  57.1% ( 4/7 ) | MRR@10: 0.239
+meta              | Top-1: 100.0% ( 6/6 ) | Top-5: 100.0% ( 6/6 ) | Top-10: 100.0% ( 6/6 ) | Recall@50: 100.0% ( 6/6 ) | MRR@10: 1.000
+plot              | Top-1:  56.7% (51/90) | Top-5:  77.8% (70/90) | Top-10:  83.3% (75/90) | Recall@50:  93.3% (84/90) | MRR@10: 0.659
+vibe              | Top-1:  70.6% (12/17) | Top-5:  88.2% (15/17) | Top-10:  88.2% (15/17) | Recall@50:  88.2% (15/17) | MRR@10: 0.794
+-- BY FAME
+1-famous          | Top-1:  50.0% (30/60) | Top-5:  78.3% (47/60) | Top-10:  83.3% (50/60) | Recall@50:  91.7% (55/60) | MRR@10: 0.616
+2-mid             | Top-1:  58.1% (18/31) | Top-5:  74.2% (23/31) | Top-10:  80.6% (25/31) | Recall@50:  83.9% (26/31) | MRR@10: 0.662
+3-obscure         | Top-1:  75.9% (22/29) | Top-5:  82.8% (24/29) | Top-10:  86.2% (25/29) | Recall@50:  96.6% (28/29) | MRR@10: 0.793
+-- BY SPLIT
+test              | Top-1:  68.6% (24/35) | Top-5:  77.1% (27/35) | Top-10:  82.9% (29/35) | Recall@50:  88.6% (31/35) | MRR@10: 0.733
+tune              | Top-1:  54.1% (46/85) | Top-5:  78.8% (67/85) | Top-10:  83.5% (71/85) | Recall@50:  91.8% (78/85) | MRR@10: 0.645
