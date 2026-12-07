@@ -46,3 +46,11 @@ Decision: default `w = 0.08`, revisit after Phase 5 (score scale will change) an
 | 05a | FilmOnly, w=0.08 (exact pool)       | 60.0 | 76.7 | 80.0 | 83.3 | 0.682 |
 | 05b | ChunksOnly (Lead+Plot), w=0.08      | 68.3 | 85.0 | 86.7 | 91.7 | 0.757 |
 | 05c | Combined (min distance), w=0.08     | 68.3 | 86.7 | 86.7 | 93.3 | 0.764 | kept
+
+//6. 120 golden set
+
+| 06a | FilmOnly w=0.00    | 40.0 | 62.5 | 68.3 | 85.0 | 0.499 |
+| 06b | FilmOnly w=0.08    | 45.8 | 65.0 | 71.7 | 85.0 | 0.544 |
+| 06c | ChunksOnly w=0.00  | 59.2 | 80.8 | 82.5 | 92.5 | 0.675 |
+| 06d | Combined w=0.00    | 60.8 | 82.5 | 84.2 | 93.3 | 0.694 | best; test split 0.702
+| 06e | Combined w=0.08    | 51.7 | 75.0 | 80.8 | 93.3 | 0.615 | prior hurts obscure; test 0.433

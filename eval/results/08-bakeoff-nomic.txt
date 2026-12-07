@@ -1,0 +1,25 @@
+Model nomic (nomic-embed-text), 768 dims, mode eval
+[plot | 1-famous] miss: Parasite (2019) | got: The Ladykillers (2004) 0.715 | Ri¢hie Ri¢h (1994) 0.713 | Heartbreaker (2010) 0.713
+[plot | 1-famous] miss: Star Wars (1977) | got: Rebel Moon - Part One: A Child of Fire (2023) 0.746 | Mad Max Beyond Thunderdome (1985) 0.729 | Geostorm (2017) 0.729
+[plot | 2-mid] miss: Superman (1978) | got: Z for Zachariah (2015) 0.750 | PK (2014) 0.742 | Monsters (2010) 0.736
+[plot | 1-famous] miss: The Great Gatsby (2013) | got: Ocean's Twelve (2004) 0.707 | Ransom (1996) 0.700 | Cosmopolis (2012) 0.695
+[detail | 1-famous] miss: The Pursuit of Happyness (2006) | got: Room (2015) 0.699 | Hostel (2006) 0.675 | Shaft (2000) 0.675
+[plot | 2-mid] miss: The Gift (2015) | got: The Nutcracker and the Four Realms (2018) 0.717 | Christmas with the Kranks (2004) 0.717 | The Night Before (2015) 0.716
+[detail | 1-famous] miss: Oldboy (2003) | got: Blazing Saddles (1974) 0.624 | Rush Hour 3 (2007) 0.620 | Dragged Across Concrete (2019) 0.620
+[detail | 3-obscure] miss: Dogville (2003) | got: X (2022) 0.700 | Clue (1985) 0.696 | Kimi (2022) 0.695
+
+===== nomic (nomic-embed-text) | Combined, w=0 | mean score spread top1-top50: 0.073 =====
+Overall           | Top-1:  60.8% (73/120) | Top-5:  82.5% (99/120) | Top-10:  84.2% (101/120) | Recall@50:  93.3% (112/120) | MRR@10: 0.694
+Excl. meta        | Top-1:  59.6% (68/114) | Top-5:  81.6% (93/114) | Top-10:  83.3% (95/114) | Recall@50:  93.0% (106/114) | MRR@10: 0.685
+-- BY TYPE
+detail            | Top-1:  14.3% ( 1/7 ) | Top-5:  42.9% ( 3/7 ) | Top-10:  42.9% ( 3/7 ) | Recall@50:  57.1% ( 4/7 ) | MRR@10: 0.262
+meta              | Top-1:  83.3% ( 5/6 ) | Top-5: 100.0% ( 6/6 ) | Top-10: 100.0% ( 6/6 ) | Recall@50: 100.0% ( 6/6 ) | MRR@10: 0.875
+plot              | Top-1:  62.2% (56/90) | Top-5:  84.4% (76/90) | Top-10:  86.7% (78/90) | Recall@50:  94.4% (85/90) | MRR@10: 0.710
+vibe              | Top-1:  64.7% (11/17) | Top-5:  82.4% (14/17) | Top-10:  82.4% (14/17) | Recall@50: 100.0% (17/17) | MRR@10: 0.725
+-- BY FAME
+1-famous          | Top-1:  56.7% (34/60) | Top-5:  83.3% (50/60) | Top-10:  83.3% (50/60) | Recall@50:  91.7% (55/60) | MRR@10: 0.670
+2-mid             | Top-1:  61.3% (19/31) | Top-5:  77.4% (24/31) | Top-10:  77.4% (24/31) | Recall@50:  93.5% (29/31) | MRR@10: 0.676
+3-obscure         | Top-1:  69.0% (20/29) | Top-5:  86.2% (25/29) | Top-10:  93.1% (27/29) | Recall@50:  96.6% (28/29) | MRR@10: 0.764
+-- BY SPLIT
+test              | Top-1:  62.9% (22/35) | Top-5:  80.0% (28/35) | Top-10:  82.9% (29/35) | Recall@50:  91.4% (32/35) | MRR@10: 0.702
+tune              | Top-1:  60.0% (51/85) | Top-5:  83.5% (71/85) | Top-10:  84.7% (72/85) | Recall@50:  94.1% (80/85) | MRR@10: 0.691

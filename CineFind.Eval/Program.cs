@@ -6,6 +6,7 @@ using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Options;
 using OllamaSharp;
+using Pgvector;
 using Pgvector.EntityFrameworkCore;
 
 var cfg = new ConfigurationBuilder()
@@ -112,6 +113,38 @@ foreach (double weight in weights)
 foreach (var g in recallRuns.GroupBy(r => r.Mode))
     if (g.Select(r => r.Found).Distinct().Count() > 1)
         Console.WriteLine($"WARNING: recall@50 differs across weights in mode {g.Key}: the candidate pool is not fixed.");
+
+
+if (cfg.GetValue("Eval:Diagnose", false))
+{
+    Console.WriteLine("\n========== DIAGNOSE (Combined, w=0) ==========");
+    var svc = new FilmSearchService(db, embedder,
+        Options.Create(new SearchOptions { PopularityWeight = 0, Mode = SearchMode.Combined }));
+
+    foreach (var g in golden)
+    {
+        var hits = await svc.SearchAsync(g.Query, 50, CancellationToken.None);
+        if (hits.Any(h => $"{h.Title} ({h.Year})" == g.Expected)) continue;   // misses only
+
+        var qv = new Vector((await embedder.GenerateAsync([$"search_query: {g.Query}"]))[0].Vector.ToArray());
+        var rows = (await db.Films.AsNoTracking().Where(f => f.Embedding != null)
+            .Select(f => new
+            {
+                f.Title, f.Year, f.WikipediaTitle,
+                Chunks = f.Chunks.Count(),
+                FilmD = f.Embedding!.CosineDistance(qv),
+                ChunkD = f.Chunks.Where(c => c.Embedding != null).Min(c => (double?)c.Embedding!.CosineDistance(qv))
+            }).ToListAsync())
+            .Select(r => (r.Title, r.Year, r.WikipediaTitle, r.Chunks, D: Math.Min(r.FilmD, r.ChunkD ?? r.FilmD)))
+            .OrderBy(r => r.D).ToList();
+
+        int trueRankIndex = rows.FindIndex(r => $"{r.Title} ({r.Year})" == g.Expected);
+        var e = rows[trueRankIndex];
+        Console.WriteLine($"{g.Expected}: true rank {trueRankIndex + 1}/{rows.Count} | chunks {e.Chunks} | article '{e.WikipediaTitle}' | " +
+                          $"best sim {1 - e.D:F3} vs top-1 {1 - rows[0].D:F3} ({rows[0].Title})");
+    }
+}
+
 // ---- helpers ----
 
 static string Fame(int voteRank) =>
