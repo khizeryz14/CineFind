@@ -6,6 +6,7 @@ using Pgvector;
 using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.Json;
 
 namespace CineFind.Ingest;
 
@@ -23,7 +24,15 @@ public class IngestRunner(
 
     private readonly int _targetCount = config.GetValue("Ingest:TargetCount", 5000);
     private readonly AiOptions _ai = config.GetSection("Ai").Get<AiOptions>() ?? new AiOptions();
-    private string _embeddingModel => _ai.EmbeddingModel;  // replaces the old config read
+    private string _embeddingModel => _ai.EmbeddingModel;
+
+    // Curated extras: tmdbId -> source labels (e.g. "hi-top", "afi100").
+    private readonly Dictionary<int, HashSet<string>> _extra = LoadExtra(config["Ingest:ExtraIdsFile"]);
+
+    // FilmId -> Wikipedia Lead text, used as the overview fallback for films with no English overview.
+    private readonly Dictionary<int, string> _leads = new();
+
+    private sealed record ExtraId(int TmdbId, string Source);
 
     public async Task RunAsync(CancellationToken ct = default)
     {
@@ -31,7 +40,7 @@ public class IngestRunner(
 
         var refreshCutoff = DateTime.UtcNow.AddDays(-RefreshDays);
 
-        // STEP 1: Discover candidate movie IDs.
+        // STEP 1: Discover candidate movie IDs (top by votes + curated extras).
         var movieIds = await DiscoverMovieIdsAsync(ct);
         Console.WriteLine($"Discovered {movieIds.Count} unique movies.");
 
@@ -41,10 +50,9 @@ public class IngestRunner(
             .ToDictionaryAsync(f => f.TmdbId, ct);
         Console.WriteLine($"Found {existingFilms.Count} existing database records.");
 
-
         // STEP 3: Process movies.
         var pending = new List<Film>();
-        int processed = 0, skipped = 0, queued = 0, failed = 0, noOverview = 0;
+        int processed = 0, skipped = 0, queued = 0, failed = 0, noOverview = 0, curatedNoOverview = 0;
 
         async Task FlushAsync(CancellationToken token)
         {
@@ -73,15 +81,32 @@ public class IngestRunner(
                 pending.Clear();
             }
 
-            // Also persists metadata-only refreshes.
+            // Also persists metadata-only refreshes (collection tags etc.).
             await db.SaveChangesAsync(token);
         }
-        
-        // STEP 23b: rebuild documents from stored data (no TMDB calls).
+
+        // Rebuild documents from stored data (no TMDB calls).
         // Catches DocumentBuilder changes, which the freshness check below can't see.
-        foreach (var film in existingFilms.Values)
+        var allFilms = await db.Films.ToListAsync(ct);
+        foreach (var f in allFilms) Tag(f);
+
+        var emptyIds = allFilms
+            .Where(f => string.IsNullOrWhiteSpace(f.Overview))
+            .Select(f => f.Id)
+            .ToList();
+        if (emptyIds.Count > 0)
         {
-            var text = DocumentBuilder.Build(film);
+            var found = await db.FilmChunks
+                .Where(c => emptyIds.Contains(c.FilmId) && c.Section == "Lead" && c.ChunkIndex == 0)
+                .ToDictionaryAsync(c => c.FilmId, c => c.Text, ct);
+            foreach (var (k, v) in found) _leads[k] = v;
+        }
+
+        foreach (var film in allFilms)
+        {
+            _leads.TryGetValue(film.Id, out var lead);
+            var text = DocumentBuilder.Build(film, lead);
+            if (string.IsNullOrWhiteSpace(text)) continue;   // nothing embeddable yet
             var hash = GenerateHash(text);
 
             if (hash == film.DocumentHash &&
@@ -131,10 +156,11 @@ public class IngestRunner(
                     continue;
                 }
 
+                // Curated films are kept even without an English overview (Wikipedia Lead fills in later).
                 if (string.IsNullOrWhiteSpace(details.Overview))
                 {
-                    noOverview++;
-                    continue;
+                    if (!_extra.ContainsKey(id)) { noOverview++; continue; }
+                    curatedNoOverview++;
                 }
 
                 // Capture before overwriting, to decide whether re-embedding is needed.
@@ -144,8 +170,11 @@ public class IngestRunner(
 
                 var film = existing ?? new Film();
                 ApplyMovieDetails(film, details);
+                Tag(film);
 
-                film.DocumentText = DocumentBuilder.Build(film);
+                // Id is 0 for new films, so no Lead yet; existing films use the Lead loaded above.
+                _leads.TryGetValue(film.Id, out var lead);
+                film.DocumentText = DocumentBuilder.Build(film, lead);
                 film.DocumentHash = GenerateHash(film.DocumentText);
 
                 if (existing == null)
@@ -155,9 +184,8 @@ public class IngestRunner(
                 }
 
                 bool needsEmbedding =
-                    !hadEmbedding ||
-                    oldHash != film.DocumentHash ||
-                    oldModel != _embeddingModel;
+                    !string.IsNullOrWhiteSpace(film.DocumentText) &&
+                    (!hadEmbedding || oldHash != film.DocumentHash || oldModel != _embeddingModel);
 
                 if (needsEmbedding)
                 {
@@ -186,12 +214,42 @@ public class IngestRunner(
         await FlushAsync(CancellationToken.None);
 
         Console.WriteLine("\n=== Ingestion Finished ===");
-        Console.WriteLine($"Discovered:        {movieIds.Count}");
-        Console.WriteLine($"Fetched:           {processed}");
-        Console.WriteLine($"Skipped (fresh):   {skipped}");
-        Console.WriteLine($"Embedded:          {queued}");
-        Console.WriteLine($"No overview:       {noOverview}");
-        Console.WriteLine($"Failed (re-run):   {failed}");
+        Console.WriteLine($"Discovered:                {movieIds.Count}");
+        Console.WriteLine($"Fetched:                   {processed}");
+        Console.WriteLine($"Skipped (fresh):           {skipped}");
+        Console.WriteLine($"Embedded:                  {queued}");
+        Console.WriteLine($"No overview (skipped):     {noOverview}");
+        Console.WriteLine($"No overview (curated):     {curatedNoOverview}");
+        Console.WriteLine($"Failed (re-run):           {failed}");
+    }
+
+    // EXTRAS
+
+    private static Dictionary<int, HashSet<string>> LoadExtra(string? path)
+    {
+        var map = new Dictionary<int, HashSet<string>>();
+        if (string.IsNullOrWhiteSpace(path)) return map;
+
+        var items = JsonSerializer.Deserialize<List<ExtraId>>(
+                        File.ReadAllText(path),
+                        new JsonSerializerOptions { PropertyNameCaseInsensitive = true })
+                    ?? throw new InvalidOperationException($"{path} is empty or invalid.");
+
+        foreach (var e in items)
+        {
+            if (!map.TryGetValue(e.TmdbId, out var set)) map[e.TmdbId] = set = new();
+            set.Add(e.Source);
+        }
+
+        Console.WriteLine($"Extra ids: {map.Count} unique from {path}");
+        return map;
+    }
+
+    private void Tag(Film f)
+    {
+        if (!_extra.TryGetValue(f.TmdbId, out var src)) return;
+        var merged = f.Collections.Union(src).Order(StringComparer.Ordinal).ToArray();
+        if (!merged.SequenceEqual(f.Collections)) f.Collections = merged;
     }
 
     // DISCOVERY
@@ -217,6 +275,7 @@ public class IngestRunner(
             page++;
         }
 
+        ids.UnionWith(_extra.Keys);   // curated extras ride along with the normal pipeline
         return ids.ToList();
     }
 
@@ -233,7 +292,7 @@ public class IngestRunner(
         film.VoteAverage = d.VoteAverage;
         film.VoteCount = d.VoteCount;
         film.Tagline = d.Tagline;
-        film.Overview = d.Overview!;
+        film.Overview = d.Overview ?? "";
 
         film.Genres = d.Genres?.Select(g => g.Name).Distinct().ToArray() ?? [];
         film.Keywords = d.Keywords?.Keywords?.Select(k => k.Name).Distinct().ToArray() ?? [];

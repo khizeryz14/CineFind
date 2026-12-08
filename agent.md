@@ -11,7 +11,7 @@ CineFind is a semantic film search service ("what's that movie?"): .NET 10 Web A
 Kyz, final-year CS student (UBIT, University of Karachi). Strong in MERN/Next.js/TypeScript; learned C#/.NET through two projects; this is a portfolio project meant to be hireable-looking, with about 1 hour per day available. Working preferences, which override your defaults:
 
 - **Concise, targeted answers.** No syntax lectures; he knows C#, OOP, collections, async, EF Core basics, REST, JWT, SignalR, Docker, GitHub Actions at a working level.
-- **Syntax-level or repetitive code: just write it, complete and paste-ready** (DTOs, controllers, compose files, CI YAML, HTML/JS front-end, test boilerplate). **For genuinely new concepts** (embeddings, retrieval, evaluation, reranking, LLM-driven features): explain briefly, let him write the core logic, then review and correct.
+- **Syntax-level or repetitive code: just write it, complete and paste-ready** (DTOs, controllers, compose files, CI YAML, HTML/JS front-end, test boilerplate). **For genuinely new concepts** (embeddings, retrieval, evaluation, reranking, LLM-driven features): write the core logic, then explain the code.
 - **Ask at most one question at a time; state assumptions and proceed.**
 - **Verify before instructing.** Versions, package names, free tiers, rate limits, model tags, terms of service and API behavior change quickly; search or read current docs instead of answering from memory, and say when something is an estimate or unverified. He dislikes wasted rounds from steps that could have been checked.
 - He pastes errors and logs: find the root cause from them rather than guessing. When he reports numbers, interpret them honestly, including when they contradict a previous recommendation.

@@ -26,14 +26,16 @@ public class FilmSearchService(
         var queryVector = new Vector(result[0].Vector.ToArray());
 
         // Both distances per film, computed in one exact query.
+        var model = ai.Value.EmbeddingModel;
+
         var scored = db.Films.AsNoTracking()
-            .Where(f => f.Embedding != null)
+            .Where(f => f.Embedding != null && f.EmbeddingModel == model)
             .Select(f => new
             {
                 f.TmdbId, f.Title, f.Year, f.VoteCount,
                 FilmDistance = f.Embedding!.CosineDistance(queryVector),
                 ChunkDistance = f.Chunks
-                    .Where(c => c.Embedding != null && sections.Contains(c.Section))
+                    .Where(c => c.Embedding != null && c.EmbeddingModel == model && sections.Contains(c.Section))
                     .Min(c => (double?)c.Embedding!.CosineDistance(queryVector))
             });
 

@@ -73,7 +73,7 @@ Console.WriteLine($"Golden dataset: {golden.Count} queries" +
                   (string.IsNullOrWhiteSpace(splitFilter) ? "" : $" (split: {splitFilter})"));
 
 SearchMode[] modes = [SearchMode.FilmOnly, SearchMode.ChunksOnly, SearchMode.Combined];
-double[] weights = [0.00, 0.02, 0.04, 0.08];
+double[] weights = [0.00, 0.04];
 const int K = 50;
 
 var recallRuns = new List<(SearchMode Mode, double W, int Found)>();

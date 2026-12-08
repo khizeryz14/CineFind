@@ -42,6 +42,7 @@ builder.Services.AddHttpClient<WikipediaClient>(c =>
 builder.Services.AddTransient<WikipediaRunner>();
 builder.Services.AddTransient<IngestRunner>();
 builder.Services.AddTransient<ChunkRunner>();
+builder.Services.AddTransient<ExtrasRunner>();
 
 using var host = builder.Build();
 using var cts = new CancellationTokenSource();
@@ -68,7 +69,10 @@ switch (mode)
         break;
     case "wiki-embed":
         await scope.ServiceProvider.GetRequiredService<ChunkRunner>().EmbedAsync(cts.Token);
-        break;    
+        break;
+    case "extras-build":
+        await scope.ServiceProvider.GetRequiredService<ExtrasRunner>().RunAsync(cts.Token);
+        break;        
     default:
         await scope.ServiceProvider.GetRequiredService<IngestRunner>().RunAsync(cts.Token);
         break;

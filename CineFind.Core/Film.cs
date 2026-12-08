@@ -29,6 +29,6 @@ public class Film
     public string? WikipediaTitle { get; set; }
     public DateTime? WikipediaFetchedAtUtc { get; set; }
     public List<FilmChunk> Chunks { get; set; } = [];
-
+    public string[] Collections { get; set; } = [];   // curated-list tags (e.g. "hi-top", "afi100")
     public DateTime FetchedAtUtc { get; set; }       // for TMDB's refresh requirement
 }

@@ -122,6 +122,8 @@ Golden v2 = 120 queries.
 - LLM-style invented descriptions in the golden set did not match films (D-22).
 - Tuning one parameter (w) on a famous-heavy set produced a value that failed on the blind split (D-19): always check `test` and the fame buckets before adopting a tuned value.
 - Many TMDB titles differ from common spellings (WALL-E with a middle dot, Philosopher's Stone), so labels must be copied from the database.
+- 2 rows stayed on the old embedding model because the rebuild pass only covered the discover window, and search had no model filter (D-29).
+- The first run of the fallback-aware builder re-embedded 38 stored films in the rebuild pass. Cause not identified: the builder is byte-identical for non-empty overviews, so stale hashes from earlier runs are most likely. RESULTS 10a is the check.
 
 ## 8. Open decisions
 
@@ -132,7 +134,12 @@ Golden v2 = 120 queries.
 5. Final form of the popularity prior (additive log vs gated tie-break) once the corpus grows.
 6. Whether to keep the Wikidata-awards phrase idea (D-09).
 7. Letterboxd data source and terms (D-26).
+8. Rows that left the top-5,000 window are never refreshed from TMDB: include all stored ids in the fetch loop, or remove them (D-29).
 
 ## 9. Entries added later
 
-*(Append below: `D-29 ...`)*
+**D-29 Rebuild pass covers every stored film; search scans only the configured model.** After the switch to embeddinggemma, 2 of 5,063 rows were still on `nomic-embed-text`. The rebuild pass loaded only films inside the current discover set (5,002 ids), so rows outside the window were never re-embedded (probable cause; the two films' vote counts were not checked). A nomic vector compared with a gemma query vector gives a meaningless distance, and `FilmSearchService` had no model filter. Fix: the rebuild pass iterates all of `db.Films`; the film and chunk predicates require `EmbeddingModel == Ai:EmbeddingModel`. Result: all 5,063 films on gemma (psql). Eval check: RESULTS 10a. *Open:* rows that dropped out of the window are never refreshed from TMDB (D-27 refresh requirement). *Active.*
+
+**D-30 Curated corpus increment mechanism.** `Ingest:ExtraIdsFile` (JSON `[{tmdbId, source}]`) is unioned into the discover set, so every existing step runs unchanged. `Films.Collections text[]` records source lists, including for films already in the base corpus. Curated films with an empty English overview are kept (base-corpus films are still skipped). `DocumentBuilder.Build(film, overviewFallback)` uses the Wikipedia Lead (`Lead`, chunk 0) as the overview and returns `""` when there is no text. Such a film gets no vector until `wiki-plots` has run and a second `dotnet run` rebuilds it, and without a vector it is invisible to search. The Lead is used at build time only and is never copied into `Overview`. Output is byte-identical to before for any film with a non-empty overview. Films with no overview and no Lead stay unembedded; a SQL query lists them as the unresolved set. *Active.*
+
+**D-31 Extras composition (refines D-26).** TMDB `discover/movie` sorted by vote count with `with_original_language`: hi 500, ta/te/ml/kn 50 each, 700 ids in `data/extra-ids.json` (tags `hi-top`, `ta-top`, ...). Hindi is weighted most heavily because the test users skew that way, which is a larger share than D-26's "fewer than ~600" sketch. Many Hindi ids overlap the base 5,000 and are only tagged; the count of genuinely new films goes in RESULTS 10b. Curated lists (IMDb Top 100, AFI 100, BFI 250) are supported through `data/lists/*.csv` (resolved by `/find` or `/search/movie`, year within 1, exact normalised-title match; failures in `data/extras-unresolved.txt`) but not yet run. Letterboxd is untouched pending its terms. Counts come from `Extras:Counts`. Whether embeddinggemma handles Hindi, Urdu and Roman-script queries is still unverified (D-21); 10c tests it. *Active; lists pending.*
