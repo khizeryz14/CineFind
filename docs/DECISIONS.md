@@ -1,0 +1,138 @@
+# CineFind decision log
+
+Append-only. Each entry: **what was decided**, **why/evidence**, **status**. New decisions go at the bottom of their section or in a new section; superseded decisions are marked `SUPERSEDED by D-nn`, never deleted. Numbers come from `eval/RESULTS.md` and raw outputs in `eval/results/`.
+
+Period covered: Oct-Dec 2026 (Phases 0-5, embedding bake-off, golden set v2).
+
+## 0. Context and constraints
+
+- Owner: final-year CS student (MERN/Next.js background, learned .NET through two earlier projects: an expense API and a deployed fitness-tracker API). Goal: a portfolio-grade project with AI (embeddings, RAG-style retrieval, evaluation) on .NET. Time-boxed to about 1 hour/day.
+- **Free or near-free only.** No Azure spend now (a regular Azure free account starts a 30-day credit clock; reserved for a later flagship project).
+- Hardware: desktop with RTX 3060 12 GB (model serving, Docker); laptop for coding/tests. Windows; Git Bash and PowerShell.
+- Out of scope: model training/fine-tuning, agents, multi-user auth (v1), scraped review text, large embedding models. Target users for testing are South Asian, so Indian cinema matters.
+
+## 1. Platform and architecture
+
+**D-01 .NET 10, not 11.** .NET 10 is LTS (supported to Nov 2028); .NET 11 (released 10 Nov 2026) is STS and ships behavior changes (e.g. OpenAPI 3.2 by default). Also an existing EF Core 10 / Npgsql 10 stack. *Status: active.*
+
+**D-02 Pin all EF-related packages to 10.x.** Unpinned installs resolved EF Core 11 (`NU1202`; "Method not found" at design time from mixed 9/10/11 assemblies; `dotnet-ef` 11 vs 10). Fixed by `--version 10.0.0` for `Microsoft.EntityFrameworkCore*`, `Npgsql.EntityFrameworkCore.PostgreSQL`, and `dotnet-ef 10.0.0`; `Pgvector.EntityFrameworkCore` 0.3.0 (supports EF 9/10). *Active; never run an unpinned `dotnet add package`.*
+
+**D-03 Ollama in Docker (GPU) with `Microsoft.Extensions.AI` + OllamaSharp.** Code depends on `IEmbeddingGenerator<string, Embedding<float>>`, so provider is a config choice. Ollama is *not* in docker-compose (GPU passthrough is machine-specific); apps call it by URL. *Active.*
+
+**D-04 PostgreSQL + pgvector** (`pgvector/pgvector:pg17`, host port 5433). `vector(768)` columns with HNSW cosine indexes. *Active.* The indexes exist but the production query does not use them (see D-18).
+
+**D-05 Solution layout:** `CineFind.Core` (entities, DbContext, builders, search) shared by `Api`, `Ingest`, `Eval`, `Bakeoff`, `Tests`; consoles for jobs. The search service was moved into Core so Eval measures the production code path. *Active.*
+
+## 2. Data
+
+**D-06 Corpus = top 5,000 TMDB films by vote count** (`discover/movie?sort_by=vote_count.desc&language=en-US`, 500-page cap = 10,000 max). Vote count is stable; TMDB `popularity` is recency-driven. Films with an empty English overview are skipped. Actual: 5,039 rows (the ranking shifted slightly between runs). *Active; to be extended by a curated set (D-26).*
+
+**D-07 Idempotent, resumable ingestion.** Per film: `DocumentHash` (SHA-256), `EmbeddingModel`, `FetchedAtUtc` (30-day refresh because TMDB terms require refreshed data). A **rebuild pass** re-derives all documents from stored fields with no network and re-embeds on hash/model change. *Why:* the freshness check alone skipped films whose `DocumentBuilder` output had changed (first experiment appeared to do nothing). *Active.*
+
+**D-08 Film-level text excludes title and year.** Experiment 01 (60 queries, exact pool): title first MRR 0.435 / recall 76.7; title last 0.483 / 76.7; none 0.504 / 83.3. Title words dominated vectors ("hitman" -> *Hit Man*, "28 days" -> *28 Weeks Later*). Title/year stay in columns for display, filters and future lexical search. *Active.*
+
+**D-09 Ratings enter text as a phrase, not a number.** Embedding models handle words better than digits. Tiers on `VoteAverage`: >=8.0 classic, >=7.3 acclaimed, >=6.5 well received, >=5.5 mixed, else poorly received. Tiers are untuned guesses; numeric values remain columns. Awards are planned from Wikidata (CC0), not TMDB (has none). *Active; awards pending.*
+
+**D-10 Wikipedia is the second text source, joined by Wikidata id.** TMDB's `external_ids.wikidata_id` is stored at ingest; `wbgetentities` (50 ids/call) maps it to the English article title. Coverage 5,026/5,039 (99.7%); the rest are multi-part films sharing one article. *Why:* TMDB overviews are short blurbs that omit what people remember (Die Hard's overview never mentions New York, Germans or Christmas; Star Wars' never mentions a farm boy or a rebellion), which capped first-stage recall at 83.3% with 10 of 60 queries missing the top 50. *Active.*
+
+**D-11 Store raw article text (`FilmArticles`).** "Fetch once, interpret many": re-chunking or adding sections costs minutes of local compute instead of ~5,000 rate-limited requests. Measured average 53 kB/article on the 20 most-voted films (so <= ~265 MB for 5k as a ceiling estimate). Needed only for re-chunking: exclude from any size-constrained deployed database. *Active.*
+
+**D-12 Wikimedia access: real contact in User-Agent + owner-only OAuth2 token, sequential requests.** A fake contact (`you@example.com`) with anonymous access returned HTTP 429 after two requests; with the token, 30 sequential probes succeeded (~1 s each, no 429). Stop-and-resume on 429 (exception carries `Retry-After`). Full fetch of 5,026 films completed (~1.25 s/film). Exact quotas were not available to read. *Active.*
+
+**D-13 Only Lead and Plot are searched.** Lead = first paragraph (contains the human-readable premise, often director/stars); Plot = "Plot" or synonyms. Other sections (Production, Reception, Cast) are deferred to cited Q&A and kept out of identification search to avoid polluting it. 23 of 5,026 articles have no Plot (documentaries, reunions, anthologies). *Active.*
+
+**D-14 Chunking: sentence-aware, 180-word target, 30-word overlap.** Plot paragraphs are separated by single `\n` in Wikipedia plain text, so newline counts as a sentence boundary; abbreviations (Mr., Dr., U.S.) do not split. Trial on 20 films: 114 chunks (5.7/film), average Plot chunk 152 words, max 180, all Leads single chunks. Full corpus: 27,418 chunks. A short tail chunk (min 32 words) is tolerated. *Active; chunk size untuned.*
+
+**D-15 Text is normalised to `\n`, never `AppendLine`.** `\r\n` on Windows made hashes differ per OS and added junk to embedded text. *Active.*
+
+**D-16 Embedding prefixes are config, applied at embed time and never stored.** `Ai:DocumentPrefix` / `Ai:QueryPrefix` (`AiOptions`); stored `DocumentText` is prefix-free. Required once models changed (nomic: `search_document: ` / `search_query: `; embeddinggemma: `title: none | text: ` / `task: search result | query: `). Missing prefixes silently degrade results. *Active.*
+
+## 3. Retrieval
+
+**D-17 Combined retrieval: `distance = min(film vector, best Lead/Plot chunk)`.** Golden v1 (60 q, w=0.08): FilmOnly MRR 0.682 / recall@50 83.3; ChunksOnly 0.757 / 91.7; Combined 0.764 / 93.3. Golden v2 (120 q, nomic, w=0): 0.499 / 0.675 / 0.694. The film vector adds little over chunks but is cheap. *Active.*
+
+**D-18 Exact scan, fixed pool, then rerank.** At ~5k films / ~27k chunks exact cosine scans take milliseconds. HNSW with default `hnsw.ef_search` = 40 lost recall (Parasite, Whiplash fell out of the pool; recall 83.3 -> 80.0 at w=0). The candidate pool (50 nearest by distance) is chosen *before* popularity is applied, so recall@50 must be constant across weights; a change means contamination (this was observed once, then fixed). *Active; revisit ANN at ~10x scale.*
+
+**D-19 Popularity prior `score = (1 - distance) + w * log10(votes)`.** History: it was the biggest single gain on thin film-level text (nomic, 60 q: MRR 0.504 -> 0.682 at w=0.08; sweep monotonic to 0.12) because people usually mean the famous film and it fixes sequel/original confusion. On the balanced golden v2 with nomic chunks it hurt (Combined MRR 0.694 -> 0.615; test split 0.702 -> 0.433; obscure top-1 69.0 -> 17.2). With embeddinggemma it helps again. Sweep (Combined, 120 q): w=0 0.856; 0.02 0.891; **0.04 0.902**; 0.08 0.902. **w=0.04 chosen**: same MRR as 0.08 but 0.08 drops obscure top-1 from 82.8% to 72.4% and test MRR from 0.893 to 0.865. Famous/mid/obscure MRR at 0.04: 0.919/0.895/0.874. *Active; the best form (additive log, margin-gated tie-break, etc.) is still open.*
+
+**D-20 Deferred, not rejected:** query rewriting (HyDE-style), LLM reranking, hybrid full-text search, bigger candidate pool. Reason: after the model switch only 3/120 queries miss the top 50 (Superman: "alien on a farm" vs "Kal-El in Kansas"; Oldboy and Dogville: scene-level queries). Revisit if Indian-film/Hinglish queries show a vocabulary gap. *Open.*
+
+**D-21 Embedding model = `embeddinggemma` (768-d).** Bake-off (isolated `bk_*` tables, Combined, w=0, 120 q):
+
+| model | top-1 | top-5 | recall@50 | MRR@10 | test MRR | spread top1-top50 | embed/s |
+|---|---|---|---|---|---|---|---|
+| nomic-embed-text | 60.8 | 82.5 | 93.3 | 0.694 | 0.702 | 0.073 | 61 |
+| bge-m3 | 58.3 | 78.3 | 90.8 | 0.671 | 0.733 | 0.095 | 32 |
+| qwen3-embedding:0.6b | 66.7 | 83.3 | 98.3 | 0.738 | 0.745 | 0.143 | 34 |
+| mxbai-embed-large | 70.8 | 90.0 | 97.5 | 0.789 | 0.785 | 0.127 | 34 |
+| **embeddinggemma** | **78.3** | **95.0** | 97.5 | **0.852** | **0.855** | 0.172 | 41 |
+
+The nomic row reproduced the production baseline exactly (harness validated). A wider score spread mostly tracked better ranking (bge-m3 is the exception). Reasons to pick it: best on every headline metric and on the held-out split, same dimension as the schema (no migration), small, fast, and believed multilingual (**verify with Hinglish/Indian-cinema queries**). Large models (qwen3 4B/8B) were excluded on purpose: this is a learning/portfolio project, not a maximum-quality product, and pgvector indexes cap at about 2,000 dimensions. Caveat: prefixes for non-winning models were taken from third-party docs and may handicap them. *Active; pin the digest from `ollama show embeddinggemma`.*
+
+## 4. Evaluation
+
+**D-22 Golden set v2: 120 queries, hand-labelled.** Fields: `type` (plot/vibe/detail/meta), optional `split` (`test` = blind), fame bucket derived from vote rank (top 500 / 501-2000 / rest). Built after the first 60 (almost all famous films) showed the headline MRR was carried by famous films (famous 0.882 vs mid 0.219 on 8 queries). A draft batch of ~60 new queries was rejected because many descriptions did not match the films (wrong protagonist, setting or plot); label noise makes a correct system look broken. The accepted set was rewritten and checked, and labels absent from the database were removed. *Active; `meta`/`detail` still only 6/7 queries.*
+
+**D-23 Eval rules.** Label guard (aborts on labels not in the DB); never edit the golden set to fit the system; new queries are written from memory without reading the film's TMDB/Wikipedia text; log every experiment in `RESULTS.md`; report counts next to percentages (N is small; <3-5 points is noise); compare only within the same golden version, pool mode (exact vs approximate) and model/prefix. *Active.*
+
+**D-24 Diagnose misses by true rank, not by eyeballing.** On nomic, all 8 misses had correct articles and 5-7 chunks (no data bug) but ranked 64-1283 of 5,039 with similarity gaps of only 0.04-0.09 to the winner (nomic's scores sit in a 0.56-0.75 band). That localised the problem to model quality and motivated the bake-off. *Done.*
+
+## 5. Process and scope
+
+**D-25 Working style.** One concept at a time; for genuinely new ideas (embeddings, retrieval, evaluation) the owner writes the core code and the assistant reviews, for boilerplate the assistant writes directly; verify current facts (versions, terms, rate limits, model tags) before instructing; concise answers.
+
+**D-26 Corpus expansion is gated, not bulk.** Rejected: +2,500 arbitrary films (only more obscurity). Planned: a curated set of fewer than ~600 new films relevant to the test users: Indian-language films (Hindi/Tamil/Telugu/Malayalam/Kannada top 250-500 via TMDB `discover` with `with_original_language`), IMDb Top 100, AFI 100, BFI 250, Letterboxd 500 (check terms first; likely redundant). Resolution: TMDB discover returns ids directly; list titles resolve through TMDB `/find` (IMDb ids) or `/search/movie`. Many overlap the existing corpus. Add ~15 golden queries for Indian films, including Hinglish/Roman Urdu. *Planned.*
+
+**D-27 Licensing posture.** TMDB attribution notice and logo on a credits page; refresh within the allowed window; no training use. Wikipedia text is CC BY-SA 4.0: source link wherever an excerpt is shown; article text not committed (`eval/wiki-samples/` gitignored). IMDb datasets only for personal, non-commercial list building; no scraping. No scraped reviews. *Active; credits page pending.*
+
+**D-28 Explicitly rejected:** fine-tuning an embedding model (60-120 queries is far too little and it would contaminate the eval); large embedding models; Azure now; GitHub Models as a free LLM host (reported retired July 2026; verify before relying on any free hosted-model tier).
+
+## 6. Experiment log (compact)
+
+Golden v1 = 60 queries (exact pool unless noted), nomic-embed-text, K=50.
+
+| id | experiment | top-1 | top-5 | recall@50 | MRR@10 |
+|---|---|---|---|---|---|
+| 00 | film text, title first | 31.7 | 60.0 | 76.7 | 0.435 |
+| 01a | title last | 38.3 | 65.0 | 76.7 | 0.483 |
+| 01b | no title/year | 40.0 | 61.7 | 83.3 | 0.504 |
+| 02 | + popularity w=0.04 / 0.08 / 0.12 | 53.3 / 60.0 / 63.3 | 76.7 / 76.7 / 78.3 | 83.3 | 0.630 / 0.682 / 0.697 |
+| 05 | Combined (w=0.08) | 68.3 | 86.7 | 93.3 | 0.764 |
+
+Golden v2 = 120 queries.
+
+| id | experiment | top-1 | top-5 | recall@50 | MRR@10 |
+|---|---|---|---|---|---|
+| 06a | nomic FilmOnly w=0 / 0.08 | 40.0 / 45.8 | 62.5 / 65.0 | 85.0 | 0.499 / 0.544 |
+| 06c | nomic ChunksOnly w=0 / 0.08 | 59.2 / 51.7 | 80.8 / 71.7 | 92.5 | 0.675 / 0.602 |
+| 06d | nomic Combined w=0 / 0.08 | 60.8 / 51.7 | 82.5 / 75.0 | 93.3 | 0.694 / 0.615 |
+| 08 | embedding bake-off | see D-21 | | | |
+| 09 | gemma Combined w=0 | 79.2 | 95.0 | 97.5 | 0.856 |
+| 09 | gemma Combined w=0.02 | 84.2 | 95.0 | 97.5 | 0.891 |
+| 09 | **gemma Combined w=0.04 (chosen)** | **85.8** | **95.8** | 97.5 | **0.902** (tune 0.906, test 0.893) |
+| 09 | gemma Combined w=0.08 | 86.7 | 95.8 | 97.5 | 0.902 (test 0.865) |
+
+## 7. Incidents and lessons
+
+- EF Core 11 leaked in through unpinned packages (D-02).
+- Builder change did not re-embed because freshness was checked before building (D-07).
+- `AppendLine` produced `\r\n`; hashes differed by OS (D-15).
+- Anonymous/fake-contact Wikimedia traffic was throttled instantly (D-12).
+- Pool contamination: popularity influenced which films entered the pool, making recall vary with weight (D-18). Separately, comparisons across exact and HNSW runs were mistaken for experimental effects.
+- LLM-style invented descriptions in the golden set did not match films (D-22).
+- Tuning one parameter (w) on a famous-heavy set produced a value that failed on the blind split (D-19): always check `test` and the fame buckets before adopting a tuned value.
+- Many TMDB titles differ from common spellings (WALL-E with a middle dot, Philosopher's Stone), so labels must be copied from the database.
+
+## 8. Open decisions
+
+1. Where the query embedder runs in production (free hosts have no GPU; embeddinggemma is small, so CPU-hosted Ollama may be viable; **unverified**), or whether the API runs on the owner's machine behind a tunnel for test users.
+2. Hosted Postgres with pgvector and its size cap (unverified); likely need to exclude `FilmArticles` and possibly the film `DocumentText` from the deployed DB.
+3. Poster images (needs `poster_path` stored; TMDB image terms) and excerpt display (needs best-matching chunk text and source article in the API response).
+4. "I don't know" threshold: needs a raw cosine in `SearchHit` and calibration (gemma scores are lower and more spread than nomic's).
+5. Final form of the popularity prior (additive log vs gated tie-break) once the corpus grows.
+6. Whether to keep the Wikidata-awards phrase idea (D-09).
+7. Letterboxd data source and terms (D-26).
+
+## 9. Entries added later
+
+*(Append below: `D-29 ...`)*

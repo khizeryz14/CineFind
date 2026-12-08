@@ -54,3 +54,8 @@ Decision: default `w = 0.08`, revisit after Phase 5 (score scale will change) an
 | 06c | ChunksOnly w=0.00  | 59.2 | 80.8 | 82.5 | 92.5 | 0.675 |
 | 06d | Combined w=0.00    | 60.8 | 82.5 | 84.2 | 93.3 | 0.694 | best; test split 0.702
 | 06e | Combined w=0.08    | 51.7 | 75.0 | 80.8 | 93.3 | 0.615 | prior hurts obscure; test 0.433
+
+| 09 | gemma Combined w=0 | 79.2 | 95.0 | 97.5 | 0.856 |
+| 09 | gemma Combined w=0.02 | 84.2 | 95.0 | 97.5 | 0.891 |
+| 09 | **gemma Combined w=0.04 (chosen)** | **85.8** | **95.8** | 97.5 | **0.902** (tune 0.906, test 0.893) |
+| 09 | gemma Combined w=0.08 | 86.7 | 95.8 | 97.5 | 0.902 (test 0.865) |
