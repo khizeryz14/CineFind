@@ -112,6 +112,9 @@ Model: embeddinggemma, Combined, w=0.04. Ids: `data/extra-ids.json` (hi 500, ta/
 - The popularity prior was the largest gain on thin film-level text (v1), hurt on the balanced v2 set with nomic, and helps again with gemma. `w=0.04` beat 0.08 on obscure and test numbers.
 - Reranking cannot change recall@50. Any change across a sweep means the pool is not fixed.
 - Scores are not cosines after the boost. A raw `Similarity` is needed before any "I don't know" threshold.
+- Golden v3 (145) adds 10 blind Indian-cinema `test` queries (4 plot/Hinglish, 2 meta, 2 detail, 2 vibe). 8/10 enter the top 50; misses: *Dhoom (2004)* (generic query), *Gangs of Wasseypur - Part 1 (2012)*.
+- By subtraction (assumes the old 35 test queries are unchanged), the new block scores about 4/10 top-1 and MRR 0.50 at w=0, and about 2/10 and 0.37 at w=0.04, while the old 35 test queries gain from w. Obscure top-1 60.4 vs 64.2 (2 queries). Noise-level, same direction as D-19; to be tested in the re-sweep.
+- Famous/mid/obscure MRR at w=0.04: 0.919/0.873/0.669.
 
 ## Known weaknesses (current)
 - 3 of 120 queries miss the top 50: *Superman (1978)* (vocabulary gap), *Oldboy* and *Dogville* (scene-level).
