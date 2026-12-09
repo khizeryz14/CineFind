@@ -81,6 +81,8 @@ Model: embeddinggemma, Combined, w=0.04. Ids: `data/extra-ids.json` (hi 500, ta/
 | 10b | + 700 curated ids, golden v2 (120) | – | pending | | | | | | | test split matches baseline (see 10c) |
 | 10c0 | golden v3 (135), w=0.00 | – | 73.3 (99/135) | 89.6 | 91.1 | 96.3 (130/135) | 0.801 | 0.782 | 0.855 | |
 | 10c | **golden v3 (135), w=0.04** | – | **80.7 (109/135)** | 90.4 | 91.9 | 96.3 (130/135) | **0.851** | 0.836 | 0.893 | 15 new Indian-cinema queries are `tune` (no split tag); test unchanged from baseline |
+| 10d0 | golden v3 (145), w=0.00 | – | 71.0 (103/145) | 87.6 | 89.7 | 95.2 (138/145) | 0.781 | 0.783 | 0.776 | |
+| 10d | **golden v3 (145), w=0.04** | – | **76.6 (111/145)** | 89.0 | 89.7 | 95.2 (138/145) | **0.818** | 0.836 | 0.777 | test split grew 35 to 45; not comparable with earlier test numbers |
 
 ## Model
 

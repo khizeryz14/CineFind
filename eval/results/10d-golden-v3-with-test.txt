@@ -1,0 +1,314 @@
+Embedding model: embeddinggemma
+Ollama URL: http://localhost:11434
+Query prefix: task: search result | query: 
+Golden dataset: 145 queries
+
+========== MODE: FilmOnly | W: 0.00 ==========
+[plot | 2-mid] "An alien grows up in a farm to find love, comfort and heroism amidst a changing world"
+   expected: Superman (1978) | rank: miss
+   got: E.T. the Extra-Terrestrial (1982) 0.429 | Critters (1986) 0.426 | Enemy Mine (1985) 0.405
+
+[detail | 1-famous] "the iconic hallway hammer fight scene shot in a single sideways tracking take"
+   expected: Oldboy (2003) | rank: miss
+   got: Thor: Ragnarok (2017) 0.320 | Lethal Weapon 4 (1998) 0.284 | Running Scared (2006) 0.282
+
+[detail | 3-obscure] "the final shot where a woman holds a bloody hammer at the front door after taking revenge on her tormentors"
+   expected: Dogville (2003) | rank: miss
+   got: Lady Vengeance (2005) 0.384 | Brimstone (2016) 0.377 | Kill Bill: Vol. 2 (2004) 0.374
+
+[detail | 3-obscure] "aik banda jhaaru laga rha hota hai aur koi bhoot peeche se phoonk mar mar ke pattay ura deta hai"
+   expected: Bhoothnath (2008) | rank: miss
+   got: Vivah (2006) 0.274 | Ae Dil Hai Mushkil (2016) 0.272 | R... Rajkumar (2013) 0.271
+
+[detail | 2-mid] "lover hangs out from a running train just to grab the hand of his lover running towards him"
+   expected: Dilwale Dulhania Le Jayenge (1995) | rank: miss
+   got: While You Were Sleeping (1995) 0.372 | KILL (2024) 0.345 | Bodyguard (2011) 0.334
+
+[detail | 3-obscure] "A person starts a conspiracy that the god that a priest is calling to is a wrong number"
+   expected: PK (2014) | rank: miss
+   got: Wake Up Dead Man: A Knives Out Mystery (2025) 0.376 | The Name of the Rose (1986) 0.372 | Calvary (2014) 0.371
+
+[plot | 3-obscure] "ek criminal mastermind ko pakadne ke liye ek mahir police officer aur ek chor saath milte hain"
+   expected: Dhoom (2004) | rank: miss
+   got: The Departed (2006) 0.356 | The Shadow's Edge (2025) 0.344 | Infernal Affairs (2002) 0.335
+
+
+---------- OVERALL ----------
+Overall           | Top-1:  69.0% (100/145) | Top-5:  86.9% (126/145) | Top-10:  90.3% (131/145) | Recall@50:  95.2% (138/145) | MRR@10: 0.769
+Excl. meta        | Top-1:  68.4% (93/136) | Top-5:  86.8% (118/136) | Top-10:  90.4% (123/136) | Recall@50:  94.9% (129/136) | MRR@10: 0.765
+
+---------- BY TYPE ----------
+detail            | Top-1:  35.7% ( 5/14) | Top-5:  64.3% ( 9/14) | Top-10:  64.3% ( 9/14) | Recall@50:  64.3% ( 9/14) | MRR@10: 0.479
+meta              | Top-1:  77.8% ( 7/9 ) | Top-5:  88.9% ( 8/9 ) | Top-10:  88.9% ( 8/9 ) | Recall@50: 100.0% ( 9/9 ) | MRR@10: 0.833
+plot              | Top-1:  72.8% (75/103) | Top-5:  90.3% (93/103) | Top-10:  94.2% (97/103) | Recall@50:  98.1% (101/103) | MRR@10: 0.803
+vibe              | Top-1:  68.4% (13/19) | Top-5:  84.2% (16/19) | Top-10:  89.5% (17/19) | Recall@50: 100.0% (19/19) | MRR@10: 0.768
+
+---------- BY FAME ----------
+1-famous          | Top-1:  75.0% (45/60) | Top-5:  96.7% (58/60) | Top-10:  96.7% (58/60) | Recall@50:  98.3% (59/60) | MRR@10: 0.837
+2-mid             | Top-1:  78.1% (25/32) | Top-5:  87.5% (28/32) | Top-10:  90.6% (29/32) | Recall@50:  93.8% (30/32) | MRR@10: 0.831
+3-obscure         | Top-1:  56.6% (30/53) | Top-5:  75.5% (40/53) | Top-10:  83.0% (44/53) | Recall@50:  92.5% (49/53) | MRR@10: 0.655
+
+---------- BY SPLIT ----------
+test              | Top-1:  73.3% (33/45) | Top-5:  86.7% (39/45) | Top-10:  88.9% (40/45) | Recall@50:  95.6% (43/45) | MRR@10: 0.789
+tune              | Top-1:  67.0% (67/100) | Top-5:  87.0% (87/100) | Top-10:  91.0% (91/100) | Recall@50:  95.0% (95/100) | MRR@10: 0.760
+
+========== MODE: FilmOnly | W: 0.04 ==========
+[plot | 2-mid] "An alien grows up in a farm to find love, comfort and heroism amidst a changing world"
+   expected: Superman (1978) | rank: miss
+   got: E.T. the Extra-Terrestrial (1982) 0.593 | Critters (1986) 0.548 | Man of Steel (2013) 0.546
+
+[detail | 1-famous] "the iconic hallway hammer fight scene shot in a single sideways tracking take"
+   expected: Oldboy (2003) | rank: miss
+   got: Thor: Ragnarok (2017) 0.494 | Baby Driver (2017) 0.441 | Rocky (1976) 0.430
+
+[detail | 3-obscure] "the final shot where a woman holds a bloody hammer at the front door after taking revenge on her tormentors"
+   expected: Dogville (2003) | rank: miss
+   got: Thor: Ragnarok (2017) 0.548 | Kill Bill: Vol. 2 (2004) 0.542 | Lady Vengeance (2005) 0.517
+
+[detail | 3-obscure] "aik banda jhaaru laga rha hota hai aur koi bhoot peeche se phoonk mar mar ke pattay ura deta hai"
+   expected: Bhoothnath (2008) | rank: miss
+   got: Parasite (2019) 0.412 | Shutter (2004) 0.387 | Runaway Bride (1999) 0.387
+
+[detail | 2-mid] "lover hangs out from a running train just to grab the hand of his lover running towards him"
+   expected: Dilwale Dulhania Le Jayenge (1995) | rank: miss
+   got: While You Were Sleeping (1995) 0.505 | Before Sunrise (1995) 0.477 | KILL (2024) 0.455
+
+[detail | 3-obscure] "A person starts a conspiracy that the god that a priest is calling to is a wrong number"
+   expected: PK (2014) | rank: miss
+   got: Wake Up Dead Man: A Knives Out Mystery (2025) 0.516 | The Name of the Rose (1986) 0.514 | Angels & Demons (2009) 0.499
+
+[plot | 3-obscure] "ek criminal mastermind ko pakadne ke liye ek mahir police officer aur ek chor saath milte hain"
+   expected: Dhoom (2004) | rank: miss
+   got: The Departed (2006) 0.525 | The Usual Suspects (1995) 0.489 | Inception (2010) 0.488
+
+
+---------- OVERALL ----------
+Overall           | Top-1:  71.7% (104/145) | Top-5:  87.6% (127/145) | Top-10:  90.3% (131/145) | Recall@50:  95.2% (138/145) | MRR@10: 0.789
+Excl. meta        | Top-1:  71.3% (97/136) | Top-5:  87.5% (119/136) | Top-10:  90.4% (123/136) | Recall@50:  94.9% (129/136) | MRR@10: 0.786
+
+---------- BY TYPE ----------
+detail            | Top-1:  35.7% ( 5/14) | Top-5:  64.3% ( 9/14) | Top-10:  64.3% ( 9/14) | Recall@50:  64.3% ( 9/14) | MRR@10: 0.479
+meta              | Top-1:  77.8% ( 7/9 ) | Top-5:  88.9% ( 8/9 ) | Top-10:  88.9% ( 8/9 ) | Recall@50: 100.0% ( 9/9 ) | MRR@10: 0.833
+plot              | Top-1:  76.7% (79/103) | Top-5:  91.3% (94/103) | Top-10:  94.2% (97/103) | Recall@50:  98.1% (101/103) | MRR@10: 0.833
+vibe              | Top-1:  68.4% (13/19) | Top-5:  84.2% (16/19) | Top-10:  89.5% (17/19) | Recall@50: 100.0% (19/19) | MRR@10: 0.761
+
+---------- BY FAME ----------
+1-famous          | Top-1:  83.3% (50/60) | Top-5:  98.3% (59/60) | Top-10:  98.3% (59/60) | Recall@50:  98.3% (59/60) | MRR@10: 0.903
+2-mid             | Top-1:  78.1% (25/32) | Top-5:  87.5% (28/32) | Top-10:  90.6% (29/32) | Recall@50:  93.8% (30/32) | MRR@10: 0.827
+3-obscure         | Top-1:  54.7% (29/53) | Top-5:  75.5% (40/53) | Top-10:  81.1% (43/53) | Recall@50:  92.5% (49/53) | MRR@10: 0.638
+
+---------- BY SPLIT ----------
+test              | Top-1:  73.3% (33/45) | Top-5:  86.7% (39/45) | Top-10:  86.7% (39/45) | Recall@50:  95.6% (43/45) | MRR@10: 0.779
+tune              | Top-1:  71.0% (71/100) | Top-5:  88.0% (88/100) | Top-10:  92.0% (92/100) | Recall@50:  95.0% (95/100) | MRR@10: 0.794
+
+========== MODE: ChunksOnly | W: 0.00 ==========
+[plot | 2-mid] "An alien grows up in a farm to find love, comfort and heroism amidst a changing world"
+   expected: Superman (1978) | rank: miss
+   got: Elio (2025) 0.458 | A Quiet Place (2018) 0.453 | Critters (1986) 0.453
+
+[detail | 1-famous] "the scene where a struggling father and his young son sleep locked inside a subway station bathroom"
+   expected: The Pursuit of Happyness (2006) | rank: miss
+   got: The Road (2009) 0.412 | Bao (2018) 0.411 | If Anything Happens I Love You (2020) 0.406
+
+[detail | 1-famous] "the iconic hallway hammer fight scene shot in a single sideways tracking take"
+   expected: Oldboy (2003) | rank: miss
+   got: Jackass 3D (2010) 0.329 | Cliffhanger (1993) 0.326 | The Blair Witch Project (1999) 0.320
+
+[detail | 3-obscure] "the final shot where a woman holds a bloody hammer at the front door after taking revenge on her tormentors"
+   expected: Dogville (2003) | rank: miss
+   got: Antichrist (2009) 0.505 | Un Chien Andalou (1929) 0.504 | Haunt (2019) 0.480
+
+[plot | 3-obscure] "ek middle-class aadmi apne parivar ko ek police officer ke bete ke murder ke ilzaam se bachane ke liye saboot chupata hai"
+   expected: Drishyam (2015) | rank: miss
+   got: Dhuruvangal Pathinaaru (2016) 0.501 | Raat Akeli Hai (2020) 0.490 | The Gangster, the Cop, the Devil (2019) 0.461
+
+[detail | 3-obscure] "aik banda jhaaru laga rha hota hai aur koi bhoot peeche se phoonk mar mar ke pattay ura deta hai"
+   expected: Bhoothnath (2008) | rank: miss
+   got: Chamatkar (1992) 0.311 | Ek Villain (2014) 0.299 | Piku (2015) 0.290
+
+[plot | 3-obscure] "ek criminal mastermind ko pakadne ke liye ek mahir police officer aur ek chor saath milte hain"
+   expected: Dhoom (2004) | rank: miss
+   got: Khakee (2004) 0.413 | Mardaani (2014) 0.401 | The Dark Knight (2008) 0.401
+
+[vibe | 3-obscure] "dark, gritty small-town gang war with raw violence, swagger and generational revenge"
+   expected: Gangs of Wasseypur - Part 1 (2012) | rank: miss
+   got: Assault on Precinct 13 (1976) 0.450 | Zatoichi (2003) 0.444 | Garuda Gamana Vrishabha Vahana (2021) 0.432
+
+[vibe | 3-obscure] "nostalgic, dreamy, rain-soaked 1970s retro romance with tragic heartbreak and reincarnation"
+   expected: Om Shanti Om (2007) | rank: miss
+   got: Monster (2023) 0.384 | Past Lives (2023) 0.378 | Sleepless in Seattle (1993) 0.368
+
+
+---------- OVERALL ----------
+Overall           | Top-1:  66.2% (96/145) | Top-5:  82.8% (120/145) | Top-10:  86.9% (126/145) | Recall@50:  93.8% (136/145) | MRR@10: 0.735
+Excl. meta        | Top-1:  65.4% (89/136) | Top-5:  82.4% (112/136) | Top-10:  86.8% (118/136) | Recall@50:  93.4% (127/136) | MRR@10: 0.731
+
+---------- BY TYPE ----------
+detail            | Top-1:  21.4% ( 3/14) | Top-5:  50.0% ( 7/14) | Top-10:  64.3% ( 9/14) | Recall@50:  71.4% (10/14) | MRR@10: 0.348
+meta              | Top-1:  77.8% ( 7/9 ) | Top-5:  88.9% ( 8/9 ) | Top-10:  88.9% ( 8/9 ) | Recall@50: 100.0% ( 9/9 ) | MRR@10: 0.806
+plot              | Top-1:  69.9% (72/103) | Top-5:  87.4% (90/103) | Top-10:  90.3% (93/103) | Recall@50:  97.1% (100/103) | MRR@10: 0.776
+vibe              | Top-1:  73.7% (14/19) | Top-5:  78.9% (15/19) | Top-10:  84.2% (16/19) | Recall@50:  89.5% (17/19) | MRR@10: 0.770
+
+---------- BY FAME ----------
+1-famous          | Top-1:  68.3% (41/60) | Top-5:  91.7% (55/60) | Top-10:  93.3% (56/60) | Recall@50:  96.7% (58/60) | MRR@10: 0.786
+2-mid             | Top-1:  71.9% (23/32) | Top-5:  81.2% (26/32) | Top-10:  87.5% (28/32) | Recall@50:  96.9% (31/32) | MRR@10: 0.752
+3-obscure         | Top-1:  60.4% (32/53) | Top-5:  73.6% (39/53) | Top-10:  79.2% (42/53) | Recall@50:  88.7% (47/53) | MRR@10: 0.668
+
+---------- BY SPLIT ----------
+test              | Top-1:  66.7% (30/45) | Top-5:  80.0% (36/45) | Top-10:  84.4% (38/45) | Recall@50:  88.9% (40/45) | MRR@10: 0.721
+tune              | Top-1:  66.0% (66/100) | Top-5:  84.0% (84/100) | Top-10:  88.0% (88/100) | Recall@50:  96.0% (96/100) | MRR@10: 0.742
+
+========== MODE: ChunksOnly | W: 0.04 ==========
+[plot | 2-mid] "An alien grows up in a farm to find love, comfort and heroism amidst a changing world"
+   expected: Superman (1978) | rank: miss
+   got: A Quiet Place (2018) 0.622 | Signs (2002) 0.591 | Elio (2025) 0.581
+
+[detail | 1-famous] "the scene where a struggling father and his young son sleep locked inside a subway station bathroom"
+   expected: The Pursuit of Happyness (2006) | rank: miss
+   got: Room (2015) 0.564 | The Road (2009) 0.558 | Stalker (1979) 0.543
+
+[detail | 1-famous] "the iconic hallway hammer fight scene shot in a single sideways tracking take"
+   expected: Oldboy (2003) | rank: miss
+   got: Iron Man 2 (2010) 0.476 | The Shining (1980) 0.471 | The Blair Witch Project (1999) 0.471
+
+[detail | 3-obscure] "the final shot where a woman holds a bloody hammer at the front door after taking revenge on her tormentors"
+   expected: Dogville (2003) | rank: miss
+   got: Antichrist (2009) 0.644 | Un Chien Andalou (1929) 0.631 | Hush (2016) 0.619
+
+[plot | 3-obscure] "ek middle-class aadmi apne parivar ko ek police officer ke bete ke murder ke ilzaam se bachane ke liye saboot chupata hai"
+   expected: Drishyam (2015) | rank: miss
+   got: The Gangster, the Cop, the Devil (2019) 0.589 | Dhuruvangal Pathinaaru (2016) 0.581 | Memories of Murder (2003) 0.579
+
+[detail | 3-obscure] "aik banda jhaaru laga rha hota hai aur koi bhoot peeche se phoonk mar mar ke pattay ura deta hai"
+   expected: Bhoothnath (2008) | rank: miss
+   got: Lawless (2012) 0.424 | Ace Ventura: When Nature Calls (1995) 0.423 | Just My Luck (2006) 0.419
+
+[plot | 3-obscure] "ek criminal mastermind ko pakadne ke liye ek mahir police officer aur ek chor saath milte hain"
+   expected: Dhoom (2004) | rank: miss
+   got: The Dark Knight (2008) 0.584 | M (1931) 0.535 | The Batman (2022) 0.530
+
+[vibe | 3-obscure] "dark, gritty small-town gang war with raw violence, swagger and generational revenge"
+   expected: Gangs of Wasseypur - Part 1 (2012) | rank: miss
+   got: City of God (2002) 0.577 | Assault on Precinct 13 (1976) 0.574 | Zatoichi (2003) 0.565
+
+[vibe | 3-obscure] "nostalgic, dreamy, rain-soaked 1970s retro romance with tragic heartbreak and reincarnation"
+   expected: Om Shanti Om (2007) | rank: miss
+   got: The Notebook (2004) 0.524 | The Curious Case of Benjamin Button (2008) 0.515 | Past Lives (2023) 0.514
+
+
+---------- OVERALL ----------
+Overall           | Top-1:  70.3% (102/145) | Top-5:  84.8% (123/145) | Top-10:  87.6% (127/145) | Recall@50:  93.8% (136/145) | MRR@10: 0.770
+Excl. meta        | Top-1:  69.9% (95/136) | Top-5:  85.3% (116/136) | Top-10:  87.5% (119/136) | Recall@50:  93.4% (127/136) | MRR@10: 0.768
+
+---------- BY TYPE ----------
+detail            | Top-1:  35.7% ( 5/14) | Top-5:  57.1% ( 8/14) | Top-10:  57.1% ( 8/14) | Recall@50:  71.4% (10/14) | MRR@10: 0.443
+meta              | Top-1:  77.8% ( 7/9 ) | Top-5:  77.8% ( 7/9 ) | Top-10:  88.9% ( 8/9 ) | Recall@50: 100.0% ( 9/9 ) | MRR@10: 0.796
+plot              | Top-1:  73.8% (76/103) | Top-5:  89.3% (92/103) | Top-10:  92.2% (95/103) | Recall@50:  97.1% (100/103) | MRR@10: 0.810
+vibe              | Top-1:  73.7% (14/19) | Top-5:  84.2% (16/19) | Top-10:  84.2% (16/19) | Recall@50:  89.5% (17/19) | MRR@10: 0.781
+
+---------- BY FAME ----------
+1-famous          | Top-1:  83.3% (50/60) | Top-5:  95.0% (57/60) | Top-10:  96.7% (58/60) | Recall@50:  96.7% (58/60) | MRR@10: 0.885
+2-mid             | Top-1:  68.8% (22/32) | Top-5:  87.5% (28/32) | Top-10:  90.6% (29/32) | Recall@50:  96.9% (31/32) | MRR@10: 0.763
+3-obscure         | Top-1:  56.6% (30/53) | Top-5:  71.7% (38/53) | Top-10:  75.5% (40/53) | Recall@50:  88.7% (47/53) | MRR@10: 0.644
+
+---------- BY SPLIT ----------
+test              | Top-1:  62.2% (28/45) | Top-5:  80.0% (36/45) | Top-10:  84.4% (38/45) | Recall@50:  88.9% (40/45) | MRR@10: 0.706
+tune              | Top-1:  74.0% (74/100) | Top-5:  87.0% (87/100) | Top-10:  89.0% (89/100) | Recall@50:  96.0% (96/100) | MRR@10: 0.798
+
+========== MODE: Combined | W: 0.00 ==========
+[plot | 2-mid] "An alien grows up in a farm to find love, comfort and heroism amidst a changing world"
+   expected: Superman (1978) | rank: miss
+   got: Elio (2025) 0.458 | A Quiet Place (2018) 0.453 | Critters (1986) 0.453
+
+[detail | 1-famous] "the iconic hallway hammer fight scene shot in a single sideways tracking take"
+   expected: Oldboy (2003) | rank: miss
+   got: Jackass 3D (2010) 0.329 | Cliffhanger (1993) 0.326 | The Blair Witch Project (1999) 0.320
+
+[detail | 3-obscure] "the final shot where a woman holds a bloody hammer at the front door after taking revenge on her tormentors"
+   expected: Dogville (2003) | rank: miss
+   got: Antichrist (2009) 0.505 | Un Chien Andalou (1929) 0.504 | Haunt (2019) 0.480
+
+[plot | 3-obscure] "ek middle-class aadmi apne parivar ko ek police officer ke bete ke murder ke ilzaam se bachane ke liye saboot chupata hai"
+   expected: Drishyam (2015) | rank: miss
+   got: Dhuruvangal Pathinaaru (2016) 0.501 | Raat Akeli Hai (2020) 0.490 | The Gangster, the Cop, the Devil (2019) 0.461
+
+[detail | 3-obscure] "aik banda jhaaru laga rha hota hai aur koi bhoot peeche se phoonk mar mar ke pattay ura deta hai"
+   expected: Bhoothnath (2008) | rank: miss
+   got: Chamatkar (1992) 0.311 | Ek Villain (2014) 0.299 | Piku (2015) 0.290
+
+[plot | 3-obscure] "ek criminal mastermind ko pakadne ke liye ek mahir police officer aur ek chor saath milte hain"
+   expected: Dhoom (2004) | rank: miss
+   got: Khakee (2004) 0.413 | Mardaani (2014) 0.401 | The Dark Knight (2008) 0.401
+
+[vibe | 3-obscure] "dark, gritty small-town gang war with raw violence, swagger and generational revenge"
+   expected: Gangs of Wasseypur - Part 1 (2012) | rank: miss
+   got: The Outsiders (1983) 0.485 | Last Man Standing (1996) 0.457 | Straight Outta Compton (2015) 0.456
+
+
+---------- OVERALL ----------
+Overall           | Top-1:  71.0% (103/145) | Top-5:  87.6% (127/145) | Top-10:  89.7% (130/145) | Recall@50:  95.2% (138/145) | MRR@10: 0.781
+Excl. meta        | Top-1:  70.6% (96/136) | Top-5:  87.5% (119/136) | Top-10:  89.7% (122/136) | Recall@50:  94.9% (129/136) | MRR@10: 0.778
+
+---------- BY TYPE ----------
+detail            | Top-1:  35.7% ( 5/14) | Top-5:  64.3% ( 9/14) | Top-10:  71.4% (10/14) | Recall@50:  78.6% (11/14) | MRR@10: 0.471
+meta              | Top-1:  77.8% ( 7/9 ) | Top-5:  88.9% ( 8/9 ) | Top-10:  88.9% ( 8/9 ) | Recall@50: 100.0% ( 9/9 ) | MRR@10: 0.833
+plot              | Top-1:  74.8% (77/103) | Top-5:  91.3% (94/103) | Top-10:  93.2% (96/103) | Recall@50:  97.1% (100/103) | MRR@10: 0.817
+vibe              | Top-1:  73.7% (14/19) | Top-5:  84.2% (16/19) | Top-10:  84.2% (16/19) | Recall@50:  94.7% (18/19) | MRR@10: 0.789
+
+---------- BY FAME ----------
+1-famous          | Top-1:  71.7% (43/60) | Top-5:  96.7% (58/60) | Top-10:  96.7% (58/60) | Recall@50:  98.3% (59/60) | MRR@10: 0.819
+2-mid             | Top-1:  81.2% (26/32) | Top-5:  90.6% (29/32) | Top-10:  93.8% (30/32) | Recall@50:  96.9% (31/32) | MRR@10: 0.855
+3-obscure         | Top-1:  64.2% (34/53) | Top-5:  75.5% (40/53) | Top-10:  79.2% (42/53) | Recall@50:  90.6% (48/53) | MRR@10: 0.693
+
+---------- BY SPLIT ----------
+test              | Top-1:  68.9% (31/45) | Top-5:  88.9% (40/45) | Top-10:  88.9% (40/45) | Recall@50:  93.3% (42/45) | MRR@10: 0.776
+tune              | Top-1:  72.0% (72/100) | Top-5:  87.0% (87/100) | Top-10:  90.0% (90/100) | Recall@50:  96.0% (96/100) | MRR@10: 0.783
+
+========== MODE: Combined | W: 0.04 ==========
+[plot | 2-mid] "An alien grows up in a farm to find love, comfort and heroism amidst a changing world"
+   expected: Superman (1978) | rank: miss
+   got: A Quiet Place (2018) 0.622 | E.T. the Extra-Terrestrial (1982) 0.593 | Signs (2002) 0.591
+
+[detail | 1-famous] "the iconic hallway hammer fight scene shot in a single sideways tracking take"
+   expected: Oldboy (2003) | rank: miss
+   got: Thor: Ragnarok (2017) 0.494 | Iron Man 2 (2010) 0.476 | The Shining (1980) 0.471
+
+[detail | 3-obscure] "the final shot where a woman holds a bloody hammer at the front door after taking revenge on her tormentors"
+   expected: Dogville (2003) | rank: miss
+   got: Antichrist (2009) 0.644 | Un Chien Andalou (1929) 0.631 | Hush (2016) 0.619
+
+[plot | 3-obscure] "ek middle-class aadmi apne parivar ko ek police officer ke bete ke murder ke ilzaam se bachane ke liye saboot chupata hai"
+   expected: Drishyam (2015) | rank: miss
+   got: The Gangster, the Cop, the Devil (2019) 0.589 | Dhuruvangal Pathinaaru (2016) 0.581 | Memories of Murder (2003) 0.579
+
+[detail | 3-obscure] "aik banda jhaaru laga rha hota hai aur koi bhoot peeche se phoonk mar mar ke pattay ura deta hai"
+   expected: Bhoothnath (2008) | rank: miss
+   got: Lawless (2012) 0.424 | Ace Ventura: When Nature Calls (1995) 0.423 | Just My Luck (2006) 0.419
+
+[plot | 3-obscure] "ek criminal mastermind ko pakadne ke liye ek mahir police officer aur ek chor saath milte hain"
+   expected: Dhoom (2004) | rank: miss
+   got: The Dark Knight (2008) 0.584 | M (1931) 0.535 | The Batman (2022) 0.530
+
+[vibe | 3-obscure] "dark, gritty small-town gang war with raw violence, swagger and generational revenge"
+   expected: Gangs of Wasseypur - Part 1 (2012) | rank: miss
+   got: The Outsiders (1983) 0.614 | Straight Outta Compton (2015) 0.601 | A Bronx Tale (1993) 0.586
+
+
+---------- OVERALL ----------
+Overall           | Top-1:  76.6% (111/145) | Top-5:  89.0% (129/145) | Top-10:  89.7% (130/145) | Recall@50:  95.2% (138/145) | MRR@10: 0.818
+Excl. meta        | Top-1:  76.5% (104/136) | Top-5:  89.0% (121/136) | Top-10:  89.7% (122/136) | Recall@50:  94.9% (129/136) | MRR@10: 0.817
+
+---------- BY TYPE ----------
+detail            | Top-1:  42.9% ( 6/14) | Top-5:  71.4% (10/14) | Top-10:  71.4% (10/14) | Recall@50:  78.6% (11/14) | MRR@10: 0.517
+meta              | Top-1:  77.8% ( 7/9 ) | Top-5:  88.9% ( 8/9 ) | Top-10:  88.9% ( 8/9 ) | Recall@50: 100.0% ( 9/9 ) | MRR@10: 0.833
+plot              | Top-1:  79.6% (82/103) | Top-5:  92.2% (95/103) | Top-10:  93.2% (96/103) | Recall@50:  97.1% (100/103) | MRR@10: 0.853
+vibe              | Top-1:  84.2% (16/19) | Top-5:  84.2% (16/19) | Top-10:  84.2% (16/19) | Recall@50:  94.7% (18/19) | MRR@10: 0.842
+
+---------- BY FAME ----------
+1-famous          | Top-1:  86.7% (52/60) | Top-5:  98.3% (59/60) | Top-10:  98.3% (59/60) | Recall@50:  98.3% (59/60) | MRR@10: 0.919
+2-mid             | Top-1:  84.4% (27/32) | Top-5:  93.8% (30/32) | Top-10:  93.8% (30/32) | Recall@50:  96.9% (31/32) | MRR@10: 0.873
+3-obscure         | Top-1:  60.4% (32/53) | Top-5:  75.5% (40/53) | Top-10:  77.4% (41/53) | Recall@50:  90.6% (48/53) | MRR@10: 0.669
+
+---------- BY SPLIT ----------
+test              | Top-1:  68.9% (31/45) | Top-5:  88.9% (40/45) | Top-10:  88.9% (40/45) | Recall@50:  93.3% (42/45) | MRR@10: 0.777
+tune              | Top-1:  80.0% (80/100) | Top-5:  89.0% (89/100) | Top-10:  90.0% (90/100) | Recall@50:  96.0% (96/100) | MRR@10: 0.836
