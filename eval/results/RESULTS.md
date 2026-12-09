@@ -72,8 +72,8 @@ The nomic row reproduces 06d exactly (harness check). Per-model prefixes for the
 
 Model digest: **not recorded.** Run `docker exec ollama ollama show embeddinggemma` and paste it here.
 
-## 3. Corpus increment (golden v2 unless stated)
-Model: embeddinggemma, Combined, w=0.04. Ids: `data/extra-ids.json` (hi 500, ta/te/ml/kn 50 each = 700). Rules: label guard passes; recall@50 compared with 10a; tune and test compared separately.
+## 3. Corpus increment (golden v3 unless stated)
+Model: embeddinggemma, Combined, w=0.04. Ids: `data/extra-ids.json` (hi 500, ta/te/ml/kn 50 each = 700 + AFI100 and BFI250). Rules: label guard passes; recall@50 compared with 10a; tune and test compared separately.
 
 | id | change | films | top-1 | top-5 | top-10 | recall@50 | MRR@10 | tune | test | verdict |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -84,6 +84,7 @@ Model: embeddinggemma, Combined, w=0.04. Ids: `data/extra-ids.json` (hi 500, ta/
 | 10d0 | golden v3 (145), w=0.00 | – | 71.0 (103/145) | 87.6 | 89.7 | 95.2 (138/145) | 0.781 | 0.783 | 0.776 | |
 | 10d | **golden v3 (145), w=0.04** | – | **76.6 (111/145)** | 89.0 | 89.7 | 95.2 (138/145) | **0.818** | 0.836 | 0.777 | test split grew 35 to 45; not comparable with earlier test numbers |
 | 11a | golden v3 (145), w=0.04, + AFI 100 and BFI 250 | 5,756 | 76.6 | 89.0 | 89.7 | 95.2 | 0.818 | 0.836 | 0.777 | w=0.04 kept (D-34) |
+| 12a | 8.2 refactor (Reranker extracted, GoldenSet shared), golden v3 (145), w=0.04 | 5,756 | 76.6 | 89.0 | 89.7 | 95.2 | 0.818 | 0.836 | 0.777 | identical to 11a: refactor is behavior-neutral |
 
 
 

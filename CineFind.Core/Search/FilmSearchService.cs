@@ -49,21 +49,9 @@ public class FilmSearchService(
 
         var candidates = await ordered.Take(pool).ToListAsync(ct);
 
-        // Rerank the fixed pool: similarity + weight * log10(votes).
-        return candidates
-            .Select(x =>
-            {
-                double distance = opt.Mode switch
-                {
-                    SearchMode.FilmOnly => x.FilmDistance,
-                    SearchMode.ChunksOnly => x.ChunkDistance!.Value,
-                    _ => Math.Min(x.FilmDistance, x.ChunkDistance ?? x.FilmDistance)
-                };
-                double score = (1.0 - distance) + opt.PopularityWeight * Math.Log10(Math.Max(x.VoteCount, 1));
-                return new SearchHit(x.TmdbId, x.Title, x.Year, score);
-            })
-            .OrderByDescending(h => h.Score)
-            .Take(limit)
-            .ToList();
+        // Rerank the fixed pool (pure function; see Reranker).
+        return Reranker.Rerank(
+            candidates.Select(x => new Candidate(x.TmdbId, x.Title, x.Year, x.VoteCount, x.FilmDistance, x.ChunkDistance)),
+            opt.Mode, opt.PopularityWeight, limit);
     }
 }

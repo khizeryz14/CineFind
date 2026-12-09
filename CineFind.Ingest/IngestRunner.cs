@@ -105,13 +105,11 @@ public class IngestRunner(
         foreach (var film in allFilms)
         {
             _leads.TryGetValue(film.Id, out var lead);
+            
             var text = DocumentBuilder.Build(film, lead);
-            if (string.IsNullOrWhiteSpace(text)) continue;   // nothing embeddable yet
             var hash = GenerateHash(text);
-
-            if (hash == film.DocumentHash &&
-                film.Embedding != null &&
-                film.EmbeddingModel == _embeddingModel)
+            if (!IngestRules.NeedsEmbedding(text, film.DocumentHash, hash,
+                    film.Embedding != null, film.EmbeddingModel, _embeddingModel))
                 continue;
 
             film.DocumentText = text;
@@ -134,9 +132,9 @@ public class IngestRunner(
                 existingFilms.TryGetValue(id, out var existing);
 
                 // Fresh, same model, embedded: nothing to do.
-                if (existing is { Embedding: not null } &&
-                    existing.FetchedAtUtc >= refreshCutoff &&
-                    existing.EmbeddingModel == _embeddingModel)
+                if (existing is not null && IngestRules.CanSkipFetch(
+                        existing.Embedding != null, existing.FetchedAtUtc, refreshCutoff,
+                        existing.EmbeddingModel, _embeddingModel))
                 {
                     skipped++;
                     continue;
@@ -183,9 +181,8 @@ public class IngestRunner(
                     existingFilms[id] = film;
                 }
 
-                bool needsEmbedding =
-                    !string.IsNullOrWhiteSpace(film.DocumentText) &&
-                    (!hadEmbedding || oldHash != film.DocumentHash || oldModel != _embeddingModel);
+                bool needsEmbedding = IngestRules.NeedsEmbedding(
+                    film.DocumentText, oldHash, film.DocumentHash, hadEmbedding, oldModel, _embeddingModel);
 
                 if (needsEmbedding)
                 {

@@ -8,81 +8,128 @@ CineFind is a semantic film search service ("what's that movie?"): .NET 10 Web A
 
 ## 2. The person you are working with
 
-Kyz, final-year CS student (UBIT, University of Karachi). Strong in MERN/Next.js/TypeScript; learned C#/.NET through two projects; this is a portfolio project meant to be hireable-looking, with about 1 hour per day available. Working preferences, which override your defaults:
+Kzz, final-year CS student. Strong in MERN/Next.js/TypeScript; learned C#/.NET through two projects; this is a portfolio project meant to be hireable-looking, with about 1 hour per day available. Working preferences, which override your defaults:
 
 - **Concise, targeted answers.** No syntax lectures; he knows C#, OOP, collections, async, EF Core basics, REST, JWT, SignalR, Docker, GitHub Actions at a working level.
+
 - **Syntax-level or repetitive code: just write it, complete and paste-ready** (DTOs, controllers, compose files, CI YAML, HTML/JS front-end, test boilerplate). **For genuinely new concepts** (embeddings, retrieval, evaluation, reranking, LLM-driven features): write the core logic, then explain the code.
+
 - **Ask at most one question at a time; state assumptions and proceed.**
+
 - **Verify before instructing.** Versions, package names, free tiers, rate limits, model tags, terms of service and API behavior change quickly; search or read current docs instead of answering from memory, and say when something is an estimate or unverified. He dislikes wasted rounds from steps that could have been checked.
+
 - He pastes errors and logs: find the root cause from them rather than guessing. When he reports numbers, interpret them honestly, including when they contradict a previous recommendation.
+
 - Windows desktop (RTX 3060 12 GB, Docker Desktop, Ollama in a container) and a laptop (code + unit tests only). He uses Git Bash and PowerShell; give commands in Git Bash syntax and mention PowerShell differences when they matter.
+
 - **Never ask for, accept or echo secrets** (TMDB token, Wikimedia token, connection strings). They live in `dotnet user-secrets` / environment variables / CI secrets.
 
 ## 3. Hard constraints
 
 1. **Free or near-free** infrastructure only. No paid services; no Azure signup (the 30-day credit clock is reserved for a later project).
+
 2. **No model training or fine-tuning**, no large embedding models (keep to small/medium models runnable on 12 GB; embeddinggemma is the choice).
+
 3. **Pin packages to 10.x** (`Microsoft.EntityFrameworkCore*`, `Npgsql.EntityFrameworkCore.PostgreSQL`, `dotnet-ef` 10.0.0, `Pgvector.EntityFrameworkCore` 0.3.0). EF Core 11 is on NuGet and breaks the build. Never run an unpinned `dotnet add package`. Stay on .NET 10 (`global.json` pinning the SDK is recommended).
+
 4. **Embedding dimension is 768** (`vector(768)`, `ExpectedDims` hard-coded in the runners). Another dimension means a migration and code changes; do not do it casually.
+
 5. **Licensing:** TMDB attribution notice + logo on a credits page; Wikipedia text is CC BY-SA (link the source article wherever excerpts appear; never commit article text; `eval/wiki-samples/` stays gitignored); no scraped reviews/scripts/subtitles; IMDb datasets only for personal non-commercial list building; check Letterboxd terms before touching it.
+
 6. **Wikimedia etiquette:** real contact in the User-Agent, owner-only OAuth token, sequential requests, stop on 429.
+
+7. **Use `docker exec` git bash syntax to query the psql DB** so that the user can directly copy and paste in the bash terminal.
+
+8. **Test packages are pinned too**: `Testcontainers.PostgreSql` 4.17.0, `Microsoft.AspNetCore.Mvc.Testing` 10.x. Container images go in the builder constructor.
 
 ## 4. Invariants: do not break these
 
 - `DocumentBuilder` output is prefix-free, title/year-free, uses `\n` only (never `AppendLine`). Prefixes are applied at embed/query time from `AiOptions`.
+
 - **Any change to `DocumentBuilder`, prefixes, chunking or the embedding model requires re-embedding** (`dotnet run` in Ingest for film vectors via the rebuild pass; `--Mode=wiki-embed` for chunks; re-chunk via `FilmArticles`, no network) and then a full eval run.
+
 - Every `DbContext`/`NpgsqlDataSource` calls `UseVector()`.
+
 - **Search pool is fixed before popularity is applied.** Popularity may only reorder the pool. recall@50 must be constant across weights when `PoolSize` equals the evaluated K.
+- The rerank formula lives in `Reranker` (pure); the pool is chosen in SQL by distance only. Do not inline popularity into the pool query. The invariant is guarded by `RerankerTests` and `SearchIntegrationTests`; a red test means the invariant broke, not that the test is outdated.
+
 - The production search query is an **exact scan**. Do not "optimize" it into an HNSW (ANN) query without re-running the eval and recording the recall change (default `hnsw.ef_search` 40 lost real recall).
+
 - `SearchHit.Score` currently includes the popularity boost; do not use it as a similarity threshold. Add a raw `Similarity` first.
+
 - Ingestion stays idempotent and resumable; long jobs must handle Ctrl+C and 429 without losing finished work.
+
 - Do not edit `eval/golden.json` to make results look better. Fix labels only when provably wrong (verify against the film's Wikipedia lead); never move queries between `tune` and `test` after seeing results.
+
 - Search scans only rows whose EmbeddingModel equals Ai:EmbeddingModel (films and chunks)." and "The ingest rebuild pass covers every stored film, not only the discover window.
 
 ## 5. Eval discipline (every retrieval change)
 
 1. Run `dotnet run --project CineFind.Eval -- eval/golden.json | tee eval/results/<id>-<name>.txt` from the repo root before and after the change.
+
 2. Check: label guard passes; recall@50 invariant holds; compare **tune and test** separately; look at the by-fame and by-type tables, not just overall MRR (a past "improvement" collapsed on the test split and on obscure films).
+
 3. N is small: treat differences under about 3-5 points as noise; prefer the simpler option when equal.
+
 4. Append a row to `eval/RESULTS.md` and, for any decision, an entry to `docs/DECISIONS.md`. Record the model digest (`ollama show embeddinggemma`).
+
 5. New golden queries: written from memory without reading the film's TMDB/Wikipedia text, tagged `type` (plot/vibe/detail/meta) and `split`, each verified to describe the film accurately and distinctively. Keep at least ~10 each of `meta` and `detail`.
 
 ## 6. Commands
 
 ```bash
-docker compose up -d                                              # Postgres + pgvector (host 5433)
+
+docker compose up -d                                              # Postgres + pgvector (host 5433)
+
 docker exec ollama ollama pull embeddinggemma
+
 dotnet build ; dotnet test
-dotnet ef migrations add <Name> -p CineFind.Core -s CineFind.Api  # desktop only; EF tools 10.0.0
-dotnet ef database update      -p CineFind.Core -s CineFind.Api
+
+dotnet ef migrations add <Name> -p CineFind.Core -s CineFind.Api  # desktop only; EF tools 10.0.0
+
+dotnet ef database update      -p CineFind.Core -s CineFind.Api
+
 cd CineFind.Ingest
-dotnet run                                    # TMDB ingest + film vectors (add: -- --Ingest:TargetCount=40 for a trial)
+
+dotnet run                                    # TMDB ingest + film vectors (add: -- --Ingest:TargetCount=40 for a trial)
+
 dotnet run -- --Mode=wiki-titles
-dotnet run -- --Mode=wiki-plots               # add: --Plots:Limit=20 for a trial
+
+dotnet run -- --Mode=wiki-plots               # add: --Plots:Limit=20 for a trial
+
 dotnet run -- --Mode=wiki-embed
+
 cd ..
-dotnet run --project CineFind.Eval -- eval/golden.json            # Eval__Split=tune|test, Eval__Diagnose=true
-Mode=embed Bakeoff__Model=<slug> dotnet run --project CineFind.Bakeoff   # then Mode=eval
+
+dotnet run --project CineFind.Eval -- eval/golden.json            # Eval__Split=tune|test, Eval__Diagnose=true
+
+Mode=embed Bakeoff__Model=<slug> dotnet run --project CineFind.Bakeoff   # then Mode=eval
+
 dotnet run --project CineFind.Api
+
 ```
+
+`dotnet test`   # container tests skip without Docker; desktop: `dotnet test --filter "FullyQualifiedName~SearchIntegrationTests"`.
 
 Unit tests run on the laptop (no GPU/DB needed). Everything that touches Postgres or Ollama needs the desktop.
 
 ## 7. Conventions
 
 - Layout and style follow the existing code: controllers + services + DTOs, services depend on interfaces, `DbContext` used directly (no repository layer), entities never returned from the API, config via `IConfiguration`/options classes, secrets via user-secrets.
-- Tests: xUnit; fakes for `IEmbeddingGenerator` and `TimeProvider`-style dependencies; hand-written fixtures only.
+
+- Tests: xUnit; fakes for `IEmbeddingGenerator`/`IFilmSearchService`; hand-written fixtures only; container tests use [DockerFact]/[DockerTheory]; `golden.json` is linked into the test output and validated by `GoldenSetTests`, so any `golden.json` edit must keep `dotnet test` green.
+
 - Commit messages: `Phase <n><letter>: <what and why>` or `<area>: <what>`; tag meaningful milestones (`phase5c`, `exp8-bakeoff`, `golden-v2`).
+
 - Write complete files when asked for a file; keep reply text short; no postambles.
+
 - Update `README.md` (what exists), `docs/DECISIONS.md` (why), `eval/RESULTS.md` (numbers) in the same change that alters behavior. These are append-friendly: add to Changelog / new decision entries / new result rows.
 
 ## 8. v1 backlog (to get live), in suggested order
 
-**8.1 Corpus increment (gated).** Plan in DECISIONS D-26. Implement `Ingest:ExtraIdsFile` (JSON list of TMDB ids with a source label) merged into the discover set before the fetch loop, so existing steps run unchanged. Sources: TMDB `discover/movie` with `with_original_language` in `hi, ta, te, ml, kn` sorted by vote count (top 250-500 combined); IMDb Top 100, AFI 100, BFI 250 resolved via TMDB `/find` (IMDb ids) or `/search/movie` (title+year) with an **unresolved-titles report** for manual fixing; Letterboxd 500 only if terms allow. Consider a `Collections string[]` column (migration) so results can be filtered by collection later. **Watch:** Curated films with an empty English overview are kept; `DocumentBuilder.Build(film, lead)` uses the Wikipedia Lead and returns `""` if there is none. A second ingest run after wiki-plots embeds them. 
+**8.1 Corpus increment (DONE).** Plan in DECISIONS D-26. Implement `Ingest:ExtraIdsFile` (JSON list of TMDB ids with a source label) merged into the discover set before the fetch loop, so existing steps run unchanged. Sources: TMDB `discover/movie` with `with_original_language` in `hi, ta, te, ml, kn` sorted by vote count (top 250-500 combined); IMDb Top 100, AFI 100, BFI 250 resolved via TMDB `/find` (IMDb ids) or `/search/movie` (title+year) with an **unresolved-titles report** for manual fixing; Letterboxd 500 only if terms allow. Consider a `Collections string[]` column (migration) so results can be filtered by collection later. **Watch:** Curated films with an empty English overview are kept; `DocumentBuilder.Build(film, lead)` uses the Wikipedia Lead and returns `""` if there is none. A second ingest run after wiki-plots embeds them. 
 
-Done: ExtraIdsFile, Collections, Lead fallback, extras-build, 700 language ids. Pending: ingest and wiki runs, evals 10a-10c, about 15 golden queries, curated lists, unresolved report.
-
-**8.2 Tests.** `DocumentBuilder` (empty fields, caps, reception tiers at 5.5/6.5/7.3/8.0, no `\r`), extract the rerank formula into a pure function and test it, ingest decision logic (skip/re-embed rules) extracted from `IngestRunner`, golden-label validation, `PlotExtractor`/`Chunker` additions (heading edge cases from the 23 no-plot films), API tests with `WebApplicationFactory` and a fake embedder, one integration test with a `pgvector/pgvector:pg17` container and deterministic fake vectors (checks the exact-scan query, pool fixing and rerank). *Done when:* `dotnet test` is green locally and in CI; retrieval logic has tests that fail if the pool-fixing invariant is broken.
+**8.2 Tests (DONE, tag phase8-2)** `DocumentBuilder` (empty fields, caps, reception tiers at 5.5/6.5/7.3/8.0, no `\r`), extract the rerank formula into a pure function and test it, ingest decision logic (skip/re-embed rules) extracted from `IngestRunner`, golden-label validation, `PlotExtractor`/`Chunker` additions (heading edge cases from the 23 no-plot films), API tests with `WebApplicationFactory` and a fake embedder, one integration test with a `pgvector/pgvector:pg17` container and deterministic fake vectors (checks the exact-scan query, pool fixing and rerank). *Done when:* `dotnet test` is green locally and in CI; retrieval logic has tests that fail if the pool-fixing invariant is broken. Open: PlotExtractor/Chunker heading edge cases (no-plot films); run suite in CI (8.5).
 
 **8.3 API hardening.** `GET /health`; global exception handler (`IExceptionHandler`, ProblemDetails); CORS from config; built-in rate limiter on `/api/search`; request validation; logging of latency and result counts (no query storage unless disclosed); register `Configure<SearchOptions>` and `Configure<AiOptions>` (verify); set `PopularityWeight` default to 0.04 in code and config; extend the response: `Similarity` (raw cosine), `Genres`, `Directors`, `Overview`, `MatchedSection`, `MatchedExcerpt` (best-matching chunk text) and `WikipediaTitle` for the source link, and `PosterPath` if stored (needs a column and a migration; follow TMDB image terms). Multi-stage non-root Dockerfile for the API (config via environment variables, e.g. `Ai__OllamaUrl`, `ConnectionStrings__Default`). Add a root `docker-compose` profile that runs API + Postgres with Ollama on the host (`host.docker.internal`).
 
@@ -99,23 +146,38 @@ Done: ExtraIdsFile, Collections, Lead fallback, extras-build, 700 language ids. 
 ## 9. v2 backlog (do not start before v1 is live)
 
 - **FindSimilar:** from a TMDB id, use the film vector (or the centroid of its Lead/Plot chunks), nearest films excluding itself and optionally its franchise/remakes, optional popularity damping. Needs its own small golden set (known similar pairs) and a metric.
+
 - **TasteMatch:** accept a Letterboxd or IMDb ratings CSV export; resolve rows to TMDB ids (title+year against `Films`; IMDb ids via TMDB `/find`); build a taste vector as a rating-weighted mean of film vectors (positives minus negatives, centered on the user's mean rating); recommend unseen films; explain recommendations from retrieved text. Process uploads ephemerally and say so; do not persist user data without explicit consent. Evaluate with held-out ratings.
+
 - **Mood finder:** LLM (`qwen3:8b` via Ollama) extracts structured filters (year, runtime, genre, language, cast/director names) as validated JSON; retrieval runs under those filters (exact scan handles filters well); cast/director matched by keyword search (embeddings are weak at names); explanations use only retrieved text; never return a film that is not in the database.
+
 - **Cited Q&A + spoiler-safe mode:** chunk the other Wikipedia sections from `FilmArticles` (no network), keep them in separate section-filtered searches, answer only from retrieved text with the section and article cited; spoiler-safe = exclude `Plot`; refuse when retrieval is weak (needs the raw-cosine threshold).
+
 - Other ideas: abstention ("I don't know") calibration, hybrid full-text search, query rewriting/LLM reranking if the eval shows a need, Wikidata awards phrase, TMDB refresh job (`BackgroundService`).
 
 ## 10. Known pitfalls (learned the hard way)
 
 - EF Core version mixing (see 3.3); `dotnet-ef` must be 10.x.
+
 - A fake or missing Wikimedia contact leads to instant 429s.
+
 - Windows line endings change hashes and embedded text.
+
 - The first experiment "did nothing" because the freshness check preceded document building; the rebuild pass exists for this.
+
 - Comparing exact-scan results with HNSW results looks like an experimental effect; it is an index artifact.
+
 - Tuning a parameter on a famous-heavy set fails on blind/obscure queries; always read the test split and fame buckets.
+
 - LLM-written golden queries invented plots; verify every label-query pair.
+
 - TMDB titles differ from common spellings; copy labels from the database; duplicates of `Title (Year)` exist.
+
 - The `.NET 10` Web API template ships no Swagger UI by default.
+
 - A rebuild pass limited to the discover window left rows on an old model; search must filter by EmbeddingModel." and "A film with Embedding IS NULL is invisible to search even if its chunks are embedded.
+- Parameterless Testcontainers module builders are obsolete; xUnit 2.9.3 has no runtime skip, so use `DockerFact`.
+- A default interface method that throws hides missing implementations; keep interfaces abstract.
 
 ## 11. Facts that may be stale: verify before relying on them
 

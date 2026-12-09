@@ -1,5 +1,4 @@
-﻿using System.Text.Json;
-using CineFind.Core;
+﻿using CineFind.Core;
 using CineFind.Core.Search;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.AI;
@@ -32,9 +31,7 @@ Console.WriteLine($"Ollama URL: {aiOptions.OllamaUrl}");
 Console.WriteLine($"Query prefix: {aiOptions.QueryPrefix}");
 
 var goldenPath = args.FirstOrDefault() ?? "eval/golden.json";
-var golden = JsonSerializer.Deserialize<List<GoldenItem>>(
-    File.ReadAllText(goldenPath),
-    new JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? [];
+var golden = GoldenSet.Load(goldenPath);
 
 // Vote-count rank of every film, used both to validate labels and to bucket by fame.
 var allFilms = await db.Films.AsNoTracking()
@@ -73,7 +70,7 @@ Console.WriteLine($"Golden dataset: {golden.Count} queries" +
                   (string.IsNullOrWhiteSpace(splitFilter) ? "" : $" (split: {splitFilter})"));
 
 SearchMode[] modes = [SearchMode.Combined];
-double[] weights = [0.00, 0.01, 0.02, 0.03, 0.04];
+double[] weights = [0.00, 0.04];
 const int K = 50;
 
 var recallRuns = new List<(SearchMode Mode, double W, int Found)>();
@@ -232,7 +229,4 @@ static void PrintMetrics(string label, List<EvalResult> data)
     Console.WriteLine(
         $"{label,-17} | Top-1: {P(top1)} | Top-5: {P(top5)} | Top-10: {P(top10)} | Recall@50: {P(top50)} | MRR@10: {mrr,5:F3}");
 }
-
-record GoldenItem(string Query, string Expected, string? Type, string? Split);
-
 record EvalResult(GoldenItem Item, int? Rank, string Fame);
