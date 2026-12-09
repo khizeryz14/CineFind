@@ -83,6 +83,7 @@ Model: embeddinggemma, Combined, w=0.04. Ids: `data/extra-ids.json` (hi 500, ta/
 | 10c | golden v3 draft (135), w=0.04 | 5,756 | … | superseded by 10d; 15 new queries in `tune` |
 | 10d0 | golden v3 (145), w=0.00 | – | 71.0 (103/145) | 87.6 | 89.7 | 95.2 (138/145) | 0.781 | 0.783 | 0.776 | |
 | 10d | **golden v3 (145), w=0.04** | – | **76.6 (111/145)** | 89.0 | 89.7 | 95.2 (138/145) | **0.818** | 0.836 | 0.777 | test split grew 35 to 45; not comparable with earlier test numbers |
+| 11a | + AFI 100 (2007) and BFI S&S 2022 critics' 250 via `extras-build` | pending | | | | | | | | |
 
 ## Model
 
