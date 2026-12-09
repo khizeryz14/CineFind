@@ -79,30 +79,14 @@ Model: embeddinggemma, Combined, w=0.04. Ids: `data/extra-ids.json` (hi 500, ta/
 |---|---|---|---|---|---|---|---|---|---|---|
 | 10a | baseline: all rows on gemma, model-guarded search (golden v2) | – | pending | | | | | | | |
 | 10b | + 700 curated ids, golden v2 (120) | – | pending | | | | | | | test split matches baseline (see 10c) |
-| 10c0 | golden v3 (135), w=0.00 | – | 73.3 (99/135) | 89.6 | 91.1 | 96.3 (130/135) | 0.801 | 0.782 | 0.855 | |
-| 10c | **golden v3 (135), w=0.04** | – | **80.7 (109/135)** | 90.4 | 91.9 | 96.3 (130/135) | **0.851** | 0.836 | 0.893 | 15 new Indian-cinema queries are `tune` (no split tag); test unchanged from baseline |
+| 10c0 | golden v3 draft (135), w=0.00 | 5,756 | … | superseded by 10d0 |
+| 10c | golden v3 draft (135), w=0.04 | 5,756 | … | superseded by 10d; 15 new queries in `tune` |
 | 10d0 | golden v3 (145), w=0.00 | – | 71.0 (103/145) | 87.6 | 89.7 | 95.2 (138/145) | 0.781 | 0.783 | 0.776 | |
 | 10d | **golden v3 (145), w=0.04** | – | **76.6 (111/145)** | 89.0 | 89.7 | 95.2 (138/145) | **0.818** | 0.836 | 0.777 | test split grew 35 to 45; not comparable with earlier test numbers |
 
 ## Model
 
--    architecture        gemma3     
--    parameters          307.58M    
--    context length      2048       
--    embedding length    768        
--    quantization        BF16      
-
--  Capabilities
-    embedding    
-
--  Parameters
-    num_batch    2048    
-    num_ctx      2048    
-
--  License
-    Gemma Terms of Use               
-    Last modified: March 24, 2025    
-    ...
+Model: `embeddinggemma`, digest `85462619ee72` (gemma3 architecture, 307.58M parameters, 768-d, context 2048, BF16, Gemma Terms of Use, last modified 2025-03-24). Recorded 2026-12-09.
 
 
 ## Findings
@@ -115,14 +99,16 @@ Model: embeddinggemma, Combined, w=0.04. Ids: `data/extra-ids.json` (hi 500, ta/
 - Golden v3 (145) adds 10 blind Indian-cinema `test` queries (4 plot/Hinglish, 2 meta, 2 detail, 2 vibe). 8/10 enter the top 50; misses: *Dhoom (2004)* (generic query), *Gangs of Wasseypur - Part 1 (2012)*.
 - By subtraction (assumes the old 35 test queries are unchanged), the new block scores about 4/10 top-1 and MRR 0.50 at w=0, and about 2/10 and 0.37 at w=0.04, while the old 35 test queries gain from w. Obscure top-1 60.4 vs 64.2 (2 queries). Noise-level, same direction as D-19; to be tested in the re-sweep.
 - Famous/mid/obscure MRR at w=0.04: 0.919/0.873/0.669.
+- Corpus increment (`extras-build`, 700 ids): films 5,063 to 5,756 (+693; 7 of the 700 were already present). Chunks 27,418 to 31,273 (+3,855, about 5.6 per new film). 0 films have an empty overview, so the Wikipedia-Lead fallback never ran: all 700 had English overviews. 16 films have no English Wikipedia title. All rows on embeddinggemma, 0 without a vector.
 
 ## Known weaknesses (current)
 - 3 of 120 queries miss the top 50: *Superman (1978)* (vocabulary gap), *Oldboy* and *Dogville* (scene-level).
 - `detail` and `meta` queries number only 7 and 6. Fame buckets are coarse.
-- Indian cinema, Hinglish and Roman Urdu are untested until 10c.
+- Indian cinema ranks lower than English-language films: 5 of 25 Indian-cinema queries miss the top 50 or rank below the top 10 (see 10d). Cause not separated between language, popularity weight and query specificity.
+- The Lead fallback for films with no English overview is untested end to end.
 
 ## Next
-1. Record 10a-10c. Re-sweep `w` (0, 0.02, 0.04, 0.08) on the enlarged corpus.
+1. Re-sweep `w` (0, 0.02, 0.04, 0.08) on the enlarged corpus.
 2. Raw cosine `Similarity` in `SearchHit`, then calibrate abstention.
 3. Curated lists (IMDb Top 100, AFI 100, BFI 250), then re-run.
 4. Hybrid full-text search or query rewriting only if 10c shows a vocabulary gap (D-20).
