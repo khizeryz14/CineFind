@@ -77,9 +77,31 @@ Model: embeddinggemma, Combined, w=0.04. Ids: `data/extra-ids.json` (hi 500, ta/
 
 | id | change | films | top-1 | top-5 | top-10 | recall@50 | MRR@10 | tune | test | verdict |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 10a | baseline: all rows on gemma, model-guarded search | 5,063 | pending | | | | | | | |
-| 10b | + 700 curated ids ingested, same 120 queries | pending | | | | | | | | |
-| 10c | + N Indian-cinema queries (blind, `test`) | pending | | | | | | | | |
+| 10a | baseline: all rows on gemma, model-guarded search (golden v2) | – | pending | | | | | | | |
+| 10b | + 700 curated ids, golden v2 (120) | – | pending | | | | | | | test split matches baseline (see 10c) |
+| 10c0 | golden v3 (135), w=0.00 | – | 73.3 (99/135) | 89.6 | 91.1 | 96.3 (130/135) | 0.801 | 0.782 | 0.855 | |
+| 10c | **golden v3 (135), w=0.04** | – | **80.7 (109/135)** | 90.4 | 91.9 | 96.3 (130/135) | **0.851** | 0.836 | 0.893 | 15 new Indian-cinema queries are `tune` (no split tag); test unchanged from baseline |
+
+## Model
+
+-    architecture        gemma3     
+-    parameters          307.58M    
+-    context length      2048       
+-    embedding length    768        
+-    quantization        BF16      
+
+-  Capabilities
+    embedding    
+
+-  Parameters
+    num_batch    2048    
+    num_ctx      2048    
+
+-  License
+    Gemma Terms of Use               
+    Last modified: March 24, 2025    
+    ...
+
 
 ## Findings
 - Removing the title from the embedded text helped (nomic, v1). With the title first, word overlap dominated ("hitman" returned *Hit Man*).
@@ -93,7 +115,6 @@ Model: embeddinggemma, Combined, w=0.04. Ids: `data/extra-ids.json` (hi 500, ta/
 - 3 of 120 queries miss the top 50: *Superman (1978)* (vocabulary gap), *Oldboy* and *Dogville* (scene-level).
 - `detail` and `meta` queries number only 7 and 6. Fame buckets are coarse.
 - Indian cinema, Hinglish and Roman Urdu are untested until 10c.
-- Model digest unrecorded.
 
 ## Next
 1. Record 10a-10c. Re-sweep `w` (0, 0.02, 0.04, 0.08) on the enlarged corpus.

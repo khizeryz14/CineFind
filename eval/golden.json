@@ -633,5 +633,80 @@
     "expected": "Barton Fink (1991)",
     "type": "plot",
     "split": "test"
+  },
+  { 
+    "query": "teen dost engineering college mein padhte hain aur ek dost unki soch badal deta hai",
+    "expected": "3 Idiots (2009)", 
+    "type": "plot" 
+  },
+  { 
+    "query": "ek mahashaktishali yodha apni ma ke badle ke liye ek zalim raja se ladta hai", 
+    "expected": "Bāhubali: The Beginning (2015)", 
+    "type": "plot" 
+  },
+  { 
+    "query": "ek former wrestler apni betiyon ko common wealth games mein gold medal jeetne ke liye train karta hai", 
+    "expected": "Dangal (2016)", 
+    "type": "plot" 
+  },
+  { 
+    "query": "ek chote gaon ka ladka laal chandan ki smuggling karte karte mafia boss ban jata hai", 
+    "expected": "Pushpa: The Rise (2021)", 
+    "type": "plot" 
+  },
+  { 
+    "query": "do krantikari dost British raj ke khilaf alag alag maqsad se ladte hain aur milkar angrezon ko harate hain", 
+    "expected": "RRR (2022)", 
+    "type": "plot" 
+  },
+  { 
+    "query": "ek gareeb ladka Mumbai ki jhopadpatti se nikal kar rap star banta hai", 
+    "expected": "Gully Boy (2019)", 
+    "type": "plot" 
+  },
+  { 
+    "query": "do retired daku ek gaon ko khunkhar daku Gabbar Singh se bachane ke liye hire kiye jate hain", 
+    "expected": "Sholay (1975)", 
+    "type": "plot" 
+  },
+  { 
+    "query": "ek andha pianist ek murder dekh leta hai aur phir khud khatre mein phas jata hai", 
+    "expected": "Andhadhun (2018)", 
+    "type": "plot" 
+  },
+  { 
+    "query": "ek middle-class aadmi apne parivar ko ek police officer ke bete ke murder ke ilzaam se bachane ke liye saboot chupata hai", 
+    "expected": "Drishyam (2015)", 
+    "type": "plot" 
+  },
+  { 
+    "query": "ek bhola bhala insaan ek Pakistani choti bachi ko wapas uske ghar chhodne border paar jata hai", 
+    "expected": "Bajrangi Bhaijaan (2015)", 
+    "type": "plot" 
+  },
+  { 
+    "query": "Salman Khan as an undercover cop", 
+    "expected": "Wanted (2009)", 
+    "type": "meta" 
+  },
+  { 
+    "query": "aik banda jhaaru laga rha hota hai aur koi bhoot peeche se phoonk mar mar ke pattay ura deta hai", 
+    "expected": "Bhoothnath (2008)", 
+    "type": "detail" 
+  },
+  { 
+    "query": "lover hangs out from a running train just to grab the hand of his lover running towards him", 
+    "expected": "Dilwale Dulhania Le Jayenge (1995)", 
+    "type": "detail" 
+  },
+  { 
+    "query": "A person starts a conspiracy that the god that a priest is calling to is a wrong number", 
+    "expected": "PK (2014)", 
+    "type": "detail" 
+  },
+  { 
+    "query": "Amitabh Bacchan plays a father abandoned by his sons", 
+    "expected": "Baghban (2003)", 
+    "type": "detail" 
   }
 ]

@@ -1,0 +1,637 @@
+[
+  {
+    "query": "a thief enters people's dreams to plant an idea",
+    "expected": "Inception (2010)",
+    "type": "plot"
+  },
+  {
+    "query": "a banker is wrongfully convicted of murdering his wife and befriends a fellow inmate over decades",
+    "expected": "The Shawshank Redemption (1994)",
+    "type": "plot"
+  },
+  {
+    "query": "a computer hacker discovers reality is a simulated world created by sentient machines",
+    "expected": "The Matrix (1999)",
+    "type": "plot"
+  },
+  {
+    "query": "a billionaire industrialist builds a powered suit of armor after being captured by terrorists",
+    "expected": "Iron Man (2008)",
+    "type": "plot"
+  },
+  {
+    "query": "two detectives hunt a serial killer who uses the seven deadly sins as motifs",
+    "expected": "Se7en (1995)",
+    "type": "plot"
+  },
+  {
+    "query": "a clownfish searches the ocean for his abducted son with the help of a forgetful blue tang",
+    "expected": "Finding Nemo (2003)",
+    "type": "plot"
+  },
+  {
+    "query": "an insomniac office worker and a charismatic soap maker form an underground brawling club",
+    "expected": "Fight Club (1999)",
+    "type": "plot"
+  },
+  {
+    "query": "astronauts travel through a wormhole near Saturn to find a new habitable planet for humanity",
+    "expected": "Interstellar (2014)",
+    "type": "plot"
+  },
+  {
+    "query": "a poor family infiltrates a wealthy household by posing as unrelated highly qualified workers",
+    "expected": "Parasite (2019)",
+    "type": "plot"
+  },
+  {
+    "query": "a Roman general is betrayed, enslaved, and rises through the ranks of the Colosseum to seek revenge",
+    "expected": "Gladiator (2000)",
+    "type": "plot"
+  },
+  {
+    "query": "a young boy discovers he is a wizard and attends a magical boarding school",
+    "expected": "Harry Potter and the Philosopher's Stone (2001)",
+    "type": "plot"
+  },
+  {
+    "query": "a slow-witted but kind-hearted man from Alabama witnesses and influences major 20th-century historical events",
+    "expected": "Forrest Gump (1994)",
+    "type": "plot"
+  },
+  {
+    "query": "a teenager accidentally travels 30 years into the past in a time-traveling DeLorean",
+    "expected": "Back to the Future (1985)",
+    "type": "plot"
+  },
+  {
+    "query": "a small-town police chief, a marine biologist, and a shark hunter track a giant great white shark",
+    "expected": "Jaws (1975)",
+    "type": "plot"
+  },
+  {
+    "query": "an FBI trainee seeks the help of an imprisoned cannibalistic psychiatrist to catch another serial killer",
+    "expected": "The Silence of the Lambs (1991)",
+    "type": "plot"
+  },
+  {
+    "query": "a theme park populated by cloned dinosaurs suffers a catastrophic power failure",
+    "expected": "Jurassic Park (1993)",
+    "type": "plot"
+  },
+  {
+    "query": "a hobbit inherits a powerful evil ring and sets out on a quest to destroy it in Mount Doom",
+    "expected": "The Lord of the Rings: The Fellowship of the Ring (2001)",
+    "type": "plot"
+  },
+  {
+    "query": "an aging mafia boss transfers control of his clandestine empire to his reluctant youngest son",
+    "expected": "The Godfather (1972)",
+    "type": "plot"
+  },
+  {
+    "query": "a vigilante hero faces an anarchic criminal mastermind who wants to plunge Gotham into chaos",
+    "expected": "The Dark Knight (2008)",
+    "type": "plot"
+  },
+  {
+    "query": "a lion cub flees his kingdom after his uncle frames him for his father's death",
+    "expected": "The Lion King (1994)",
+    "type": "plot"
+  },
+  {
+    "query": "a cowboy doll feels threatened when a space ranger action figure becomes his owner's new favorite toy",
+    "expected": "Toy Story (1995)",
+    "type": "plot"
+  },
+  {
+    "query": "an ogre goes on a quest to rescue a princess in order to reclaim his swamp from fairytale creatures",
+    "expected": "Shrek (2001)",
+    "type": "plot"
+  },
+  {
+    "query": "a stranded astronaut uses science and botany to survive alone on Mars after being presumed dead",
+    "expected": "The Martian (2015)",
+    "type": "plot"
+  },
+  {
+    "query": "a linguist is recruited by the military to communicate with twelve extraterrestrial spacecraft that appear around Earth",
+    "expected": "Arrival (2016)",
+    "type": "plot"
+  },
+  {
+    "query": "a young jazz drummer endures the abusive teaching methods of an obsessed conservatory instructor",
+    "expected": "Whiplash (2014)",
+    "type": "plot"
+  },
+  {
+    "query": "a Harvard sophomore creates a social networking website and faces lawsuits from his co-founders",
+    "expected": "The Social Network (2010)",
+    "type": "plot"
+  },
+  {
+    "query": "a Black photographer uncovers a disturbing secret when he meets his white girlfriend's family for a weekend",
+    "expected": "Get Out (2017)",
+    "type": "plot"
+  },
+  {
+    "query": "a retired hitman goes on a violent rampage after gangsters steal his car and kill his puppy",
+    "expected": "John Wick (2014)",
+    "type": "plot"
+  },
+  {
+    "query": "a man lives his entire life inside a massive television studio without knowing everyone around him is an actor",
+    "expected": "The Truman Show (1998)",
+    "type": "plot"
+  },
+  {
+    "query": "a U.S. Marshal investigates the disappearance of a patient from a psychiatric facility on an isolated island",
+    "expected": "Shutter Island (2010)",
+    "type": "plot"
+  },
+  {
+    "query": "a cyborg assassin is sent back in time to kill the mother of the future human resistance leader",
+    "expected": "The Terminator (1984)",
+    "type": "plot"
+  },
+  {
+    "query": "two aristocrats from different social classes fall in love aboard a doomed luxury ocean liner",
+    "expected": "Titanic (1997)",
+    "type": "plot"
+  },
+  {
+    "query": "a girl wanders into a magical spirit world where her parents are turned into pigs and she must work at a bathhouse",
+    "expected": "Spirited Away (2001)",
+    "type": "plot"
+  },
+  {
+    "query": "a rat with culinary talent forms an alliance with a young garbage boy at a famous Parisian restaurant",
+    "expected": "Ratatouille (2007)",
+    "type": "plot"
+  },
+  {
+    "query": "a waste-collecting robot on an abandoned Earth falls in love with a sleek reconnaissance probe",
+    "expected": "WALL·E (2008)",
+    "type": "plot"
+  },
+  {
+    "query": "a paraplegic Marine is sent to a lush alien moon and becomes torn between following orders and protecting the indigenous people",
+    "expected": "Avatar (2009)",
+    "type": "plot"
+  },
+  {
+    "query": "a farm boy joins a rebellion to rescue a princess and destroy a planet-destroying space station",
+    "expected": "Star Wars (1977)",
+    "type": "plot"
+  },
+  {
+    "query": "the lives of two mob hitmen, a boxer, and a gangster's wife intertwine in non-chronological tales of crime",
+    "expected": "Pulp Fiction (1994)",
+    "type": "plot"
+  },
+  {
+    "query": "a disillusioned stockbroker builds a massive penny-stock empire fueled by corruption, drugs, and excess",
+    "expected": "The Wolf of Wall Street (2013)",
+    "type": "plot"
+  },
+  {
+    "query": "a man with short-term memory loss uses Polaroids and tattoos to hunt down his wife's killer",
+    "expected": "Memento (2000)",
+    "type": "plot"
+  },
+  {
+    "query": "a former special forces operative uses his tracking skills to rescue his kidnapped daughter in Paris",
+    "expected": "Taken (2008)",
+    "type": "plot"
+  },
+  {
+    "query": "an eccentric billionaire invites five children on a tour of his magical confectionery factory",
+    "expected": "Willy Wonka & the Chocolate Factory (1971)",
+    "type": "plot"
+  },
+  {
+    "query": "a group of unlikely allies bands together to stop an alien warlord from collecting six powerful stones",
+    "expected": "Avengers: Infinity War (2018)",
+    "type": "plot"
+  },
+  {
+    "query": "a young boy accidentally left behind at Christmas defends his house from two bumbling burglars",
+    "expected": "Home Alone (1990)",
+    "type": "plot"
+  },
+  {
+    "query": "a New York cop battles German terrorists who have taken hostages in a Los Angeles skyscraper on Christmas Eve",
+    "expected": "Die Hard (1988)",
+    "type": "plot"
+  },
+  {
+    "query": "a rebellious woman and a desert drifter flee a tyrannical warlord across a post-apocalyptic wasteland in a war rig",
+    "expected": "Mad Max: Fury Road (2015)",
+    "type": "plot"
+  },
+  {
+    "query": "a squad of soldiers goes behind enemy lines in World War II to find a paratrooper whose brothers have all been killed",
+    "expected": "Saving Private Ryan (1998)",
+    "type": "plot"
+  },
+  {
+    "query": "an elderly widower ties thousands of balloons to his house to fulfill his dream of visiting South America",
+    "expected": "Up (2009)",
+    "type": "plot"
+  },
+  {
+    "query": "a troubled teenager is plagued by visions of a giant demonic rabbit that tells him the world will end in 28 days",
+    "expected": "Donnie Darko (2001)",
+    "type": "plot"
+  },
+  {
+    "query": "a street urchin finds a magic lamp containing a genie and uses his wishes to woo a princess",
+    "expected": "Aladdin (1992)",
+    "type": "plot"
+  },
+  {
+    "query": "Daughters growing up in a small town face the challenge of a conservative strict family and the lack of real human connection beyond romanticisation ",
+    "expected": "The Virgin Suicides (2000)",
+    "type": "vibe"
+  },
+  {
+    "query": "A group of people are trapped in an elevator and forced to come to terms with their actions",
+    "expected": "Devil (2010)",
+    "type": "plot"
+  },
+  {
+    "query": "A love-triangle forms in the safe-haven of a North African city amidst the terrors of the second World War",
+    "expected": "Casablanca (1943)",
+    "type": "plot"
+  },
+  {
+    "query": "A woman lusted after her looks faces discrimination, objectifcation and scandals after her husband's disappearance during the War",
+    "expected": "Malena (2000)",
+    "type": "vibe"
+  },
+  {
+    "query": "A woman rents a motel alone and witnesses disturbing things before being murdered in her shower",
+    "expected": "Psycho (1960)",
+    "type": "detail"
+  },
+  {
+    "query": "An alien grows up in a farm to find love, comfort and heroism amidst a changing world",
+    "expected": "Superman (1978)",
+    "type": "plot"
+  },
+  {
+    "query": "a French boy living in a railway station secretly maintains the clocks and becomes involved in uncovering the mystery of an old filmmaker's forgotten past",
+    "expected": "Hugo (2011)",
+    "type": "plot"
+  },
+  {
+    "query": "A rural town in Argentina witnesses an evil which corrupts and annihilates the town's children and the adults who try to protect them",
+    "expected": "When Evil Lurks (2023)",
+    "type": "plot"
+  },
+  {
+    "query": "a woman in France is forced to defend herself against the allegations of murdering her husband uncovering reality of a complex relationship as mere courtroom facts",
+    "expected": "Anatomy of a Fall (2023)",
+    "type": "plot"
+  },
+  {
+    "query": "A couple going through a difficult romantic period are invited to an orgy to reignite their relationship",
+    "expected": "The Invite (2026)",
+    "type": "plot"
+  },
+  {
+    "query": "a brilliant mathematician struggles with paranoid schizophrenia while doing cryptography work",
+    "expected": "A Beautiful Mind (2001)",
+    "type": "plot",
+    "split": "test"
+  },
+  {
+    "query": "a bittersweet musical romance about an aspiring actress and a jazz pianist chasing dreams in Los Angeles",
+    "expected": "La La Land (2016)",
+    "type": "vibe",
+    "split": "test"
+  },
+  {
+    "query": "a mysterious millionaire throws extravagant Long Island parties to win back his lost love across the bay",
+    "expected": "The Great Gatsby (2013)",
+    "type": "plot",
+    "split": "test"
+  },
+  {
+    "query": "the scene where a struggling father and his young son sleep locked inside a subway station bathroom",
+    "expected": "The Pursuit of Happyness (2006)",
+    "type": "detail",
+    "split": "test"
+  },
+  {
+    "query": "a young journalism graduate lands a grueling assistant job under a ruthless fashion magazine editor",
+    "expected": "The Devil Wears Prada (2006)",
+    "type": "plot",
+    "split": "test"
+  },
+  {
+    "query": "2011 David Fincher mystery thriller starring Daniel Craig and Rooney Mara set in snowy Sweden",
+    "expected": "The Girl with the Dragon Tattoo (2011)",
+    "type": "meta",
+    "split": "test"
+  },
+  {
+    "query": "a lonely boy in 1980s London befriends a friendly giant who captures dreams in jars and blows them into bedrooms",
+    "expected": "The BFG (2016)",
+    "type": "plot",
+    "split": "test"
+  },
+  {
+    "query": "a washed-up superhero actor stages a Broadway play in continuous-shot manic anxiety to reclaim artistic relevance",
+    "expected": "Birdman or (The Unexpected Virtue of Ignorance) (2014)",
+    "type": "vibe",
+    "split": "test"
+  },
+  {
+    "query": "a quiet, melancholic romance about two lonely Americans drifting through neon-lit Tokyo hotels and karaoke bars",
+    "expected": "Lost in Translation (2003)",
+    "type": "vibe",
+    "split": "test"
+  },
+  {
+    "query": "the twist ending where a child psychologist realizes he was shot and killed in the opening scene",
+    "expected": "The Sixth Sense (1999)",
+    "type": "detail",
+    "split": "test"
+  },
+  {
+    "query": "a father and son push a shopping cart south along an ash-covered post-apocalyptic road",
+    "expected": "The Road (2009)",
+    "type": "plot"
+  },
+  {
+    "query": "a devout mother keeps her photosensitive children behind locked curtains in a foggy Jersey mansion",
+    "expected": "The Others (2001)",
+    "type": "plot"
+  },
+  {
+    "query": "a grieving husband constructs a massive wooden storm shelter in his backyard after vivid apocalyptic nightmares",
+    "expected": "Take Shelter (2011)",
+    "type": "plot"
+  },
+  {
+    "query": "an insomniac factory worker wastes away to skin and bones while haunted by cryptic Post-it notes",
+    "expected": "The Machinist (2004)",
+    "type": "detail"
+  },
+  {
+    "query": "1960s Hong Kong neighbors in cramped apartments slowly fall in love after realizing their spouses are having an affair",
+    "expected": "In the Mood for Love (2000)",
+    "type": "vibe"
+  },
+  {
+    "query": "a comet passing overhead causes eight friends at a dinner party to encounter parallel-reality versions of themselves",
+    "expected": "Coherence (2014)",
+    "type": "plot"
+  },
+  {
+    "query": "a surveillance audio expert in San Francisco becomes paranoid that a couple he recorded will be murdered",
+    "expected": "The Conversation (1974)",
+    "type": "plot"
+  },
+  {
+    "query": "2002 psychological thriller directed by Christopher Nolan starring Al Pacino and Robin Williams in Alaska",
+    "expected": "Insomnia (2002)",
+    "type": "meta"
+  },
+  {
+    "query": "a deaf writer living alone in a secluded cabin in the woods must outsmart a masked crossbow killer",
+    "expected": "Hush (2016)",
+    "type": "plot"
+  },
+  {
+    "query": "a newlywed couple's marriage turns sinister when a childhood acquaintance keeps leaving uninvited gifts",
+    "expected": "The Gift (2015)",
+    "type": "plot"
+  },
+  {
+    "query": "a lonely, awkward man falls in love with a life-sized synthetic doll he treats like a real girlfriend",
+    "expected": "Lars and the Real Girl (2007)",
+    "type": "plot"
+  },
+  {
+    "query": "a young boy raised inside a single locked shed sees the outside world for the first time after escaping in a rug",
+    "expected": "Room (2015)",
+    "type": "detail",
+    "split": "test"
+  },
+  {
+    "query": "a bitter Korean War veteran bonds with his Hmong teenager neighbor over a vintage 1972 Ford coupe",
+    "expected": "Gran Torino (2008)",
+    "type": "plot",
+    "split": "test"
+  },
+  {
+    "query": "a widow uncovers hidden architectural blueprints of her late husband's lake house that mirror it in reverse",
+    "expected": "The Night House (2021)",
+    "type": "plot",
+    "split": "test"
+  },
+  {
+    "query": "a tense Iranian domestic drama where a couple's divorce spirals into moral crisis over an elderly father and a caretaker",
+    "expected": "A Separation (2011)",
+    "type": "vibe",
+    "split": "test"
+  },
+  {
+    "query": "2003 South Korean crime thriller directed by Bong Joon-ho about two detectives botching a rural serial murder case",
+    "expected": "Memories of Murder (2003)",
+    "type": "meta",
+    "split": "test"
+  },
+  {
+    "query": "a disgraced surgeon kidnaps the young man he believes caused his son's death and forces an impossible family sacrifice",
+    "expected": "The Killing of a Sacred Deer (2017)",
+    "type": "plot",
+    "split": "test"
+  },
+  {
+    "query": "an aging retired legal counselor in Buenos Aires reopens a decades-old rape and murder case while writing a novel",
+    "expected": "The Secret in Their Eyes (2009)",
+    "type": "plot",
+    "split": "test"
+  },
+  {
+    "query": "an elderly man rides a John Deere lawnmower hundreds of miles across the Midwest to visit his estranged sick brother",
+    "expected": "The Straight Story (1999)",
+    "type": "plot",
+    "split": "test"
+  },
+  {
+    "query": "a high school girl discovers she can jump backward in time and uses it to fix awkward everyday moments",
+    "expected": "The Girl Who Leapt Through Time (2006)",
+    "type": "plot",
+    "split": "test"
+  },
+  {
+    "query": "a gruff, unsentimental look at working-class grief and guilt in a snowy Massachusetts coastal town",
+    "expected": "Manchester by the Sea (2016)",
+    "type": "vibe",
+    "split": "test"
+  },
+  {
+    "query": "a struggling folk singer couch-surfs through freezing 1961 Greenwich Village with an orange cat",
+    "expected": "Inside Llewyn Davis (2013)",
+    "type": "vibe",
+    "split": "test"
+  },
+  {
+    "query": "a meek man rents a Paris apartment whose previous tenant jumped out the window and slowly loses his mind",
+    "expected": "The Tenant (1976)",
+    "type": "plot"
+  },
+  {
+    "query": "a devout Scottish police sergeant visits a remote Hebridean island to search for a missing girl and finds pagan rituals",
+    "expected": "The Wicker Man (1973)",
+    "type": "plot"
+  },
+  {
+    "query": "a woman wakes up with amnesia in a bleak futuristic hospital and is hunted through a city where people never sleep",
+    "expected": "Dark City (1998)",
+    "type": "plot"
+  },
+  {
+    "query": "a group of strangers trapped in an endless maze of deadly booby-trapped cubic rooms must work together to escape",
+    "expected": "Cube (1998)",
+    "type": "plot"
+  },
+  {
+    "query": "a Korean gangster boss survives a brutal assassination attempt and teams up with a detective to catch the serial killer",
+    "expected": "The Gangster, the Cop, the Devil (2019)",
+    "type": "plot"
+  },
+  {
+    "query": "two lighthouse keepers slowly descend into madness on a remote, storm-lashed New England island in black and white",
+    "expected": "The Lighthouse (2019)",
+    "type": "vibe"
+  },
+  {
+    "query": "1997 David Lynch neo-noir mystery starring Bill Pullman and Patricia Arquette involving a jazz saxophonist and a video tape",
+    "expected": "Lost Highway (1997)",
+    "type": "meta"
+  },
+  {
+    "query": "a high-school teen discovers a mysterious time-loop cave in the woods while searching for a missing friend",
+    "expected": "Time Trap (2017)",
+    "type": "plot"
+  },
+  {
+    "query": "a quiet, naturalistic portrait of a young Black man growing up in Miami told across three chapters of his life",
+    "expected": "Moonlight (2016)",
+    "type": "vibe"
+  },
+  {
+    "query": "a quiet, sun-dappled portrait of a single mother and her young daughter living in a budget motel near Disney World",
+    "expected": "The Florida Project (2017)",
+    "type": "vibe"
+  },
+  {
+    "query": "a lone astronaut nearing the end of his three-year helium-3 mining contract on the far side of the Moon meets his clone",
+    "expected": "Moon (2009)",
+    "type": "plot"
+  },
+  {
+    "query": "the iconic hallway hammer fight scene shot in a single sideways tracking take",
+    "expected": "Oldboy (2003)",
+    "type": "detail"
+  },
+  {
+    "query": "a couple invites a mysterious hitchhiker into their car on a lonely highway, triggering a deadly cat-and-mouse game",
+    "expected": "The Hitcher (1986)",
+    "type": "plot"
+  },
+  {
+    "query": "a disillusioned young man becomes a night-shift paramedic in chaotic 1990s New York City",
+    "expected": "Bringing Out the Dead (1999)",
+    "type": "vibe"
+  },
+  {
+    "query": "a reporter investigates bizarre sightings of a winged creature in a West Virginia town after his wife's death",
+    "expected": "The Mothman Prophecies (2002)",
+    "type": "plot",
+    "split": "test"
+  },
+  {
+    "query": "a family dinner celebrating a patriarch's sixtieth birthday erupts when his eldest son exposes dark abuse secrets",
+    "expected": "The Celebration (1998)",
+    "type": "plot",
+    "split": "test"
+  },
+  {
+    "query": "a repressed Vienna conservatory professor enters a masochistic affair with a young male student",
+    "expected": "The Piano Teacher (2001)",
+    "type": "plot",
+    "split": "test"
+  },
+  {
+    "query": "two teenage best friends in suburban Connecticut plot to murder one girl's domineering stepfather",
+    "expected": "Thoroughbreds (2018)",
+    "type": "plot",
+    "split": "test"
+  },
+  {
+    "query": "a claustrophobic, dread-soaked Korean horror mystery about a stranger arriving in a remote mountain village hit by sickness",
+    "expected": "The Wailing (2016)",
+    "type": "vibe",
+    "split": "test"
+  },
+  {
+    "query": "2006 Richard Linklater rotoscoped sci-fi thriller starring Keanu Reeves and Robert Downey Jr. about undercover narcotics surveillance",
+    "expected": "A Scanner Darkly (2006)",
+    "type": "meta",
+    "split": "test"
+  },
+  {
+    "query": "an aging, cynical New York theater critic is hired to direct an amateur play in a small town",
+    "expected": "Synecdoche, New York (2008)",
+    "type": "plot",
+    "split": "test"
+  },
+  {
+    "query": "artistic journey of a young, gifted Indian boy growing up with dyslexia in a pressure-cooker environment",
+    "expected": "Like Stars on Earth (2007)",
+    "type": "vibe",
+    "split": "test"
+  },
+  {
+    "query": "the final shot where a woman holds a bloody hammer at the front door after taking revenge on her tormentors",
+    "expected": "Dogville (2003)",
+    "type": "detail",
+    "split": "test"
+  },
+  {
+    "query": "a grieving couple mourning their drowned daughter encounter two eerie elderly sisters in wintertime Venice",
+    "expected": "Don't Look Now (1973)",
+    "type": "vibe",
+    "split": "test"
+  },
+  {
+    "query": "a high-school detective in California investigates his ex-girlfriend's murder using classic hardboiled noir dialogue",
+    "expected": "Brick (2006)",
+    "type": "meta",
+    "split": "test"
+  },
+  {
+    "query": "a couple investigates a remote forest cult whose members worship an ancient monstrous deity",
+    "expected": "The Ritual (2017)",
+    "type": "plot",
+    "split": "test"
+  },
+  {
+    "query": "a young boy in rural Russia wanders through the aftermath of World War II atrocities with haunted, shell-shocked eyes",
+    "expected": "Come and See (1985)",
+    "type": "vibe",
+    "split": "test"
+  },
+  {
+    "query": "a struggling writer moves into a cheap hotel room next to a towering wall and becomes obsessed with a mysterious neighbor",
+    "expected": "Barton Fink (1991)",
+    "type": "plot",
+    "split": "test"
+  }
+]

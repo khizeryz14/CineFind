@@ -37,6 +37,7 @@ Kyz, final-year CS student (UBIT, University of Karachi). Strong in MERN/Next.js
 - `SearchHit.Score` currently includes the popularity boost; do not use it as a similarity threshold. Add a raw `Similarity` first.
 - Ingestion stays idempotent and resumable; long jobs must handle Ctrl+C and 429 without losing finished work.
 - Do not edit `eval/golden.json` to make results look better. Fix labels only when provably wrong (verify against the film's Wikipedia lead); never move queries between `tune` and `test` after seeing results.
+- Search scans only rows whose EmbeddingModel equals Ai:EmbeddingModel (films and chunks)." and "The ingest rebuild pass covers every stored film, not only the discover window.
 
 ## 5. Eval discipline (every retrieval change)
 
@@ -77,7 +78,9 @@ Unit tests run on the laptop (no GPU/DB needed). Everything that touches Postgre
 
 ## 8. v1 backlog (to get live), in suggested order
 
-**8.1 Corpus increment (gated).** Plan in DECISIONS D-26. Implement `Ingest:ExtraIdsFile` (JSON list of TMDB ids with a source label) merged into the discover set before the fetch loop, so existing steps run unchanged. Sources: TMDB `discover/movie` with `with_original_language` in `hi, ta, te, ml, kn` sorted by vote count (top 250-500 combined); IMDb Top 100, AFI 100, BFI 250 resolved via TMDB `/find` (IMDb ids) or `/search/movie` (title+year) with an **unresolved-titles report** for manual fixing; Letterboxd 500 only if terms allow. Consider a `Collections string[]` column (migration) so results can be filtered by collection later. **Watch:** `IngestRunner` skips films whose English TMDB overview is empty; many Indian-language films may be skipped; for curated films fall back to the Wikipedia Lead as the overview. Then run `wiki-titles`, `wiki-plots`, `wiki-embed`. Add about 15 golden queries for Indian cinema, including Hinglish/Roman Urdu (blind, `test` split), check that embeddinggemma handles them (multilingual support is **believed, not verified**), re-run eval, re-sweep `w` (fame buckets are recomputed from vote rank). *Done when:* every listed film is either ingested or in the unresolved report; eval shows no regression on the existing 120; new Indian-cinema queries are scored and recorded.
+**8.1 Corpus increment (gated).** Plan in DECISIONS D-26. Implement `Ingest:ExtraIdsFile` (JSON list of TMDB ids with a source label) merged into the discover set before the fetch loop, so existing steps run unchanged. Sources: TMDB `discover/movie` with `with_original_language` in `hi, ta, te, ml, kn` sorted by vote count (top 250-500 combined); IMDb Top 100, AFI 100, BFI 250 resolved via TMDB `/find` (IMDb ids) or `/search/movie` (title+year) with an **unresolved-titles report** for manual fixing; Letterboxd 500 only if terms allow. Consider a `Collections string[]` column (migration) so results can be filtered by collection later. **Watch:** Curated films with an empty English overview are kept; `DocumentBuilder.Build(film, lead)` uses the Wikipedia Lead and returns `""` if there is none. A second ingest run after wiki-plots embeds them. 
+
+Done: ExtraIdsFile, Collections, Lead fallback, extras-build, 700 language ids. Pending: ingest and wiki runs, evals 10a-10c, about 15 golden queries, curated lists, unresolved report.
 
 **8.2 Tests.** `DocumentBuilder` (empty fields, caps, reception tiers at 5.5/6.5/7.3/8.0, no `\r`), extract the rerank formula into a pure function and test it, ingest decision logic (skip/re-embed rules) extracted from `IngestRunner`, golden-label validation, `PlotExtractor`/`Chunker` additions (heading edge cases from the 23 no-plot films), API tests with `WebApplicationFactory` and a fake embedder, one integration test with a `pgvector/pgvector:pg17` container and deterministic fake vectors (checks the exact-scan query, pool fixing and rerank). *Done when:* `dotnet test` is green locally and in CI; retrieval logic has tests that fail if the pool-fixing invariant is broken.
 
@@ -112,6 +115,7 @@ Unit tests run on the laptop (no GPU/DB needed). Everything that touches Postgre
 - LLM-written golden queries invented plots; verify every label-query pair.
 - TMDB titles differ from common spellings; copy labels from the database; duplicates of `Title (Year)` exist.
 - The `.NET 10` Web API template ships no Swagger UI by default.
+- A rebuild pass limited to the discover window left rows on an old model; search must filter by EmbeddingModel." and "A film with Embedding IS NULL is invisible to search even if its chunks are embedded.
 
 ## 11. Facts that may be stale: verify before relying on them
 
