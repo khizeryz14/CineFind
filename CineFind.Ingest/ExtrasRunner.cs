@@ -58,6 +58,9 @@ public class ExtrasRunner(TmdbClient tmdb, IConfiguration config)
                     int? year = cells.Count > 1 && int.TryParse(cells[1], out var y) ? y : null;
                     var imdb = cells.Count > 2 && cells[2].Length > 0 ? cells[2] : null;
 
+                    int? forcedId = cells.Count > 3 && int.TryParse(cells[3], out var tid) ? tid : null;
+                    if (forcedId is { } fid) { entries.Add((fid, source)); ok++; continue; }
+
                     (int? Id, string Note) r;
                     try { r = await ResolveAsync(title, year, imdb, ct); }
                     catch (HttpRequestException ex) { r = (null, $"HTTP error: {ex.Message}"); }

@@ -72,8 +72,8 @@ if (!string.IsNullOrWhiteSpace(splitFilter))
 Console.WriteLine($"Golden dataset: {golden.Count} queries" +
                   (string.IsNullOrWhiteSpace(splitFilter) ? "" : $" (split: {splitFilter})"));
 
-SearchMode[] modes = [SearchMode.FilmOnly, SearchMode.ChunksOnly, SearchMode.Combined];
-double[] weights = [0.00, 0.04];
+SearchMode[] modes = [SearchMode.Combined];
+double[] weights = [0.00, 0.01, 0.02, 0.03, 0.04];
 const int K = 50;
 
 var recallRuns = new List<(SearchMode Mode, double W, int Found)>();

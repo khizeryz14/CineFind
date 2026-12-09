@@ -83,7 +83,16 @@ Model: embeddinggemma, Combined, w=0.04. Ids: `data/extra-ids.json` (hi 500, ta/
 | 10c | golden v3 draft (135), w=0.04 | 5,756 | … | superseded by 10d; 15 new queries in `tune` |
 | 10d0 | golden v3 (145), w=0.00 | – | 71.0 (103/145) | 87.6 | 89.7 | 95.2 (138/145) | 0.781 | 0.783 | 0.776 | |
 | 10d | **golden v3 (145), w=0.04** | – | **76.6 (111/145)** | 89.0 | 89.7 | 95.2 (138/145) | **0.818** | 0.836 | 0.777 | test split grew 35 to 45; not comparable with earlier test numbers |
-| 11a | + AFI 100 (2007) and BFI S&S 2022 critics' 250 via `extras-build` | pending | | | | | | | | |
+| 11a | golden v3 (145), w=0.04, + AFI 100 and BFI 250 | 5,756 | 76.6 | 89.0 | 89.7 | 95.2 | 0.818 | 0.836 | 0.777 | w=0.04 kept (D-34) |
+
+
+
+### 3.1 Weight re-sweep on the enlarged corpus (golden v3, 145; Combined, gemma)
+w	top-1	top-5	recall@50	MRR@10	tune	test	obscure top-1
+0.00	71.0	87.6	95.2	0.778	72.0	68.9	64.2
+0.02	75.2	87.6	95.2	0.810	79.0	66.7	60.4
+0.03	74.5	87.6	95.2	0.806	79.0	64.4	58.5
+**0.04**	**76.6**	**89.0**	95.2	**0.818**	**80.0**	68.9	60.4
 
 ## Model
 
@@ -101,6 +110,9 @@ Model: `embeddinggemma`, digest `85462619ee72` (gemma3 architecture, 307.58M par
 - By subtraction (assumes the old 35 test queries are unchanged), the new block scores about 4/10 top-1 and MRR 0.50 at w=0, and about 2/10 and 0.37 at w=0.04, while the old 35 test queries gain from w. Obscure top-1 60.4 vs 64.2 (2 queries). Noise-level, same direction as D-19; to be tested in the re-sweep.
 - Famous/mid/obscure MRR at w=0.04: 0.919/0.873/0.669.
 - Corpus increment (`extras-build`, 700 ids): films 5,063 to 5,756 (+693; 7 of the 700 were already present). Chunks 27,418 to 31,273 (+3,855, about 5.6 per new film). 0 films have an empty overview, so the Wikipedia-Lead fallback never ran: all 700 had English overviews. 16 films have no English Wikipedia title. All rows on embeddinggemma, 0 without a vector.
+- Curated lists: AFI 100 (2007) resolved 98/100 and BFI S&S 2022 critics' list 246/263 on the first pass. The 19 failures were fixed with explicit ids (14 TMDB ids, 4 IMDb-id rows covering 3 films); *Histoire(s) du Cinéma* was dropped because TMDB splits it into parts. Final lists: 100 + 262 rows. Unresolved after the fix: ‹n›.
+- 0 films have an empty English overview, so the Wikipedia-Lead fallback never ran; untested end to end.
+- Corpus: ‹films› films, ‹chunks› chunks, all on embeddinggemma, 0 without a vector.
 
 ## Known weaknesses (current)
 - 3 of 120 queries miss the top 50: *Superman (1978)* (vocabulary gap), *Oldboy* and *Dogville* (scene-level).
@@ -109,7 +121,6 @@ Model: `embeddinggemma`, digest `85462619ee72` (gemma3 architecture, 307.58M par
 - The Lead fallback for films with no English overview is untested end to end.
 
 ## Next
-1. Re-sweep `w` (0, 0.02, 0.04, 0.08) on the enlarged corpus.
-2. Raw cosine `Similarity` in `SearchHit`, then calibrate abstention.
-3. Curated lists (IMDb Top 100, AFI 100, BFI 250), then re-run.
-4. Hybrid full-text search or query rewriting only if 10c shows a vocabulary gap (D-20).
+1. Per-language eval table (`lang` field in golden.json) and a per-block `w` check.
+2. Raw cosine `Similarity` in `SearchHit`, then abstention calibration.
+3. Hybrid full-text or query rewriting only if a vocabulary gap persists (D-20).
