@@ -16,12 +16,12 @@ namespace CineFind.Tests;
 public class SearchIntegrationTests(PgFixture pg) : IClassFixture<PgFixture>
 {
     private async Task<IReadOnlyList<SearchHit>> Hits(
-        SearchMode mode, double w, int pool = 50, int limit = 50, string model = PgFixture.Model)
+        SearchMode mode, double w, int pool = 50, int limit = 50, string model = PgFixture.Model, bool details = false)
     {
         await using var db = pg.NewDb();
         var svc = new FilmSearchService(
             db, new FixedEmbedder(),
-            Options.Create(new SearchOptions { Mode = mode, PopularityWeight = w, PoolSize = pool }),
+            Options.Create(new SearchOptions { Mode = mode, PopularityWeight = w, PoolSize = pool, IncludeDetails = details }),
             Options.Create(new AiOptions { EmbeddingModel = model, QueryPrefix = "" }));
         return await svc.SearchAsync("any query", limit, CancellationToken.None);
     }
@@ -81,5 +81,40 @@ public class SearchIntegrationTests(PgFixture pg) : IClassFixture<PgFixture>
 
         // cos(15 deg) + 0.04 * log10(100000)
         Assert.Equal(Math.Cos(15 * Math.PI / 180) + 0.04 * 5, b.Score, 3);
+    }
+
+        [DockerFact]
+    public async Task Details_UseBestChunk_AndFilmMetadata_WhenEnabled()
+    {
+        var d = (await Hits(SearchMode.Combined, 0, details: true)).Single(h => h.TmdbId == 4);
+
+        Assert.Equal("Lead", d.MatchedSection);                 // 2 deg beats the 30 deg Plot chunk
+        Assert.Equal("best lead chunk", d.MatchedExcerpt);
+        Assert.Equal("D (film)", d.WikipediaTitle);
+        Assert.Equal(new[] { "Drama" }, d.Genres);
+        Assert.Equal(new[] { "Dir D" }, d.Directors);
+        Assert.Equal("Overview D.", d.Overview);
+    }
+
+    [DockerFact]
+    public async Task Details_FilmWithoutChunks_HasMetadataButNoExcerpt()
+    {
+        var b = (await Hits(SearchMode.Combined, 0, details: true)).Single(h => h.TmdbId == 2);
+
+        Assert.Null(b.MatchedExcerpt);
+        Assert.Null(b.MatchedSection);
+        Assert.Null(b.Overview);          // blank overview becomes null
+        Assert.Empty(b.Genres!);
+    }
+
+    [DockerFact]
+    public async Task Details_AreOffByDefault_AndSimilarityIsRawCosine()
+    {
+        var hits = await Hits(SearchMode.Combined, 0.04, pool: 3, limit: 3);
+        Assert.All(hits, h => { Assert.Null(h.MatchedExcerpt); Assert.Null(h.Genres); });
+
+        var b = hits.Single(h => h.TmdbId == 2);
+        Assert.Equal(Math.Cos(15 * Math.PI / 180), b.Similarity, 3);   // not boosted
+        Assert.True(b.Score > b.Similarity);
     }
 }

@@ -15,16 +15,18 @@ public sealed class FakeSearch : IFilmSearchService
     public string? LastQuery { get; private set; }
     public int LastLimit { get; private set; }
     public IReadOnlyList<SearchHit> Result { get; set; } = [];
+    public Exception? Throw { get; set; }
 
     public Task<IReadOnlyList<SearchHit>> SearchAsync(string query, int limit, CancellationToken ct)
     {
         Calls++;
+        if (Throw is not null) throw Throw;
         LastQuery = query;
         LastLimit = limit;
         return Task.FromResult(Result);
     }
 
-    public void Reset() { Calls = 0; LastQuery = null; LastLimit = 0; Result = []; }
+    public void Reset() { Calls = 0; LastQuery = null; LastLimit = 0; Result = []; Throw = null;}
 }
 
 public sealed class ApiFactory : WebApplicationFactory<Program>
@@ -36,6 +38,7 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
         {
             s.RemoveAll<IFilmSearchService>();
             s.AddSingleton<IFilmSearchService>(Search);
+            s.Configure<CineFind.Api.RateLimitSettings>(o => o.PermitLimit = 10_000);
         });
 }
 
@@ -153,5 +156,24 @@ public class SearchApiTests : IClassFixture<ApiFactory>
         var hits = await (await _client.GetAsync(Url("q"))).Content.ReadFromJsonAsync<List<SearchHit>>();
 
         Assert.Null(hits![0].Year);
+    }
+
+    [Fact]
+    public async Task Success_JsonContract_IncludesDetailFields()
+    {
+        _factory.Search.Result =
+        [
+            new SearchHit(1, "Inception", 2010, 1.04, 0.9, ["Drama"], ["Dir"], "Ov", "Inception", "Lead", "excerpt")
+        ];
+
+        var json = await (await _client.GetAsync(Url("q"))).Content.ReadAsStringAsync();
+
+        Assert.Contains("\"similarity\":0.9", json);
+        Assert.Contains("\"genres\":[\"Drama\"]", json);
+        Assert.Contains("\"directors\":[\"Dir\"]", json);
+        Assert.Contains("\"overview\":\"Ov\"", json);
+        Assert.Contains("\"wikipediaTitle\":\"Inception\"", json);
+        Assert.Contains("\"matchedSection\":\"Lead\"", json);
+        Assert.Contains("\"matchedExcerpt\":\"excerpt\"", json);
     }
 }

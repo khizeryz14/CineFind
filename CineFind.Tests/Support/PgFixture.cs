@@ -101,15 +101,18 @@ public sealed class PgFixture : IAsyncLifetime
         FetchedAtUtc = DateTime.UtcNow
     };
 
-    private static FilmChunk C(string section, double angle, string model = Model) => new()
+    private static FilmChunk C(string section, double angle, string model = Model, string text = "t") => new()
     {
-        Section = section, ChunkIndex = 0, Text = "t", TextHash = "t",
+        Section = section, ChunkIndex = 0, Text = text, TextHash = text,
         EmbeddingModel = model, Embedding = Angle(angle)
     };
 
     private static async Task SeedAsync(CineFindDbContext db)
     {
-        var d = F(4, "D Chunk Rescued", 50, 80);          d.Chunks.Add(C("Lead", 2));
+        var d = F(4, "D Chunk Rescued", 50, 80);
+        d.Genres = ["Drama"]; d.Directors = ["Dir D"]; d.Overview = "Overview D."; d.WikipediaTitle = "D (film)";
+        d.Chunks.Add(C("Lead", 2, text: "best lead chunk"));
+        d.Chunks.Add(C("Plot", 30, text: "far plot chunk"));
         var e = F(5, "E Cast Chunk Ignored", 50, 70);     e.Chunks.Add(C("Cast", 0));
         var g = F(7, "G No Film Vector", 50, null);       g.Chunks.Add(C("Lead", 0));
         var h = F(8, "H Other-Model Chunk", 50, 75);      h.Chunks.Add(C("Lead", 0, "other"));

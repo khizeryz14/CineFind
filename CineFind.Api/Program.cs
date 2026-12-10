@@ -1,40 +1,92 @@
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Design;
-using Microsoft.Extensions.AI;
-using CineFind.Core.Search;
-using OllamaSharp;
+using System.Threading.RateLimiting;
+using CineFind.Api;
 using CineFind.Core;
+using CineFind.Core.Search;
+using Microsoft.AspNetCore.Cors.Infrastructure;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.AI;
+using Microsoft.Extensions.Options;
+using OllamaSharp;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.Configure<AiOptions>(builder.Configuration.GetSection("Ai"));
-
-// Add services to the container.
+builder.Services.Configure<SearchOptions>(builder.Configuration.GetSection("Search"));
+builder.Services.PostConfigure<SearchOptions>(o => o.IncludeDetails = true);   // API returns excerpts; Eval leaves it off
+builder.Services.Configure<RateLimitSettings>(builder.Configuration.GetSection("RateLimit"));
 
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
-builder.Services.AddDbContext<CineFind.Core.CineFindDbContext>(o =>
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddHealthChecks();
+
+// CORS: only origins listed in Cors:AllowedOrigins (empty = none; same-origin needs no CORS).
+// Read lazily from IConfiguration so environment variables and tests can override it.
+builder.Services.AddCors();
+builder.Services.AddOptions<CorsOptions>().Configure<IConfiguration>((o, cfg) =>
+{
+    var origins = cfg.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
+    if (origins.Length > 0)
+        o.AddDefaultPolicy(p => p.WithOrigins(origins).WithMethods("GET").WithHeaders("Content-Type"));
+});
+
+builder.Services.AddRateLimiter(o =>
+{
+    o.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+
+    o.AddPolicy("search", ctx =>
+    {
+        var s = ctx.RequestServices.GetRequiredService<IOptions<RateLimitSettings>>().Value;
+        return RateLimitPartition.GetFixedWindowLimiter(
+            ctx.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = s.PermitLimit,
+                Window = TimeSpan.FromSeconds(s.WindowSeconds),
+                QueueLimit = 0
+            });
+    });
+
+    o.OnRejected = async (ctx, ct) =>
+    {
+        var seconds = ctx.Lease.TryGetMetadata(MetadataName.RetryAfter, out var retry)
+            ? (int)Math.Ceiling(retry.TotalSeconds) : 60;
+        ctx.HttpContext.Response.Headers["Retry-After"] = seconds.ToString();
+        ctx.HttpContext.Response.StatusCode = StatusCodes.Status429TooManyRequests;
+        await ctx.HttpContext.Response.WriteAsJsonAsync(
+            new ProblemDetails { Status = 429, Title = "Too many requests. Slow down." },
+            options: null, contentType: "application/problem+json", cancellationToken: ct);
+    };
+});
+
+builder.Services.AddDbContext<CineFindDbContext>(o =>
     o.UseNpgsql(builder.Configuration.GetConnectionString("Default"), n => n.UseVector()));
 
-builder.Services.AddSingleton<IEmbeddingGenerator<string, Embedding<float>>>(_ =>
-    new OllamaApiClient(
-        new Uri(builder.Configuration["Ai:OllamaUrl"]!),
-        builder.Configuration["Ai:EmbeddingModel"]!));
-builder.Services.AddScoped<IFilmSearchService, FilmSearchService>();    
-    
+builder.Services.AddSingleton<IEmbeddingGenerator<string, Embedding<float>>>(sp =>
+{
+    var ai = sp.GetRequiredService<IOptions<AiOptions>>().Value;   // code defaults apply if config is missing
+    return new OllamaApiClient(new Uri(ai.OllamaUrl), ai.EmbeddingModel);
+});
+builder.Services.AddScoped<IFilmSearchService, FilmSearchService>();
+
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+app.UseExceptionHandler();
+
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
 
 app.UseHttpsRedirection();
-
+app.UseCors();
+app.UseRateLimiter();
 app.UseAuthorization();
 
+app.MapHealthChecks("/health");
 app.MapControllers();
 
 app.Run();

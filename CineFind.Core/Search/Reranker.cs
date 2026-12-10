@@ -18,9 +18,11 @@ public static class Reranker
 
     /// Reorders an already-chosen pool. It never adds candidates; popularity cannot change pool membership.
     public static List<SearchHit> Rerank(IEnumerable<Candidate> pool, SearchMode mode, double weight, int limit) =>
-        pool.Select(c => new SearchHit(
-                c.TmdbId, c.Title, c.Year,
-                Score(Distance(mode, c.FilmDistance, c.ChunkDistance), c.VoteCount, weight)))
+        pool.Select(c =>
+            {
+                var d = Distance(mode, c.FilmDistance, c.ChunkDistance);
+                return new SearchHit(c.TmdbId, c.Title, c.Year, Score(d, c.VoteCount, weight), 1.0 - d);
+            })
             .OrderByDescending(h => h.Score)
             .Take(limit)
             .ToList();
