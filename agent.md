@@ -63,6 +63,8 @@ Kzz, final-year CS student. Strong in MERN/Next.js/TypeScript; learned C#/.NET t
 
 - Search scans only rows whose EmbeddingModel equals Ai:EmbeddingModel (films and chunks)." and "The ingest rebuild pass covers every stored film, not only the discover window.
 
+- Eval must leave Search:IncludeDetails off; the API forces it on in Program.cs. Never log query text; keep Microsoft.AspNetCore.Hosting.Diagnostics at Warning (its request log includes the query string)
+
 ## 5. Eval discipline (every retrieval change)
 
 1. Run `dotnet run --project CineFind.Eval -- eval/golden.json | tee eval/results/<id>-<name>.txt` from the repo root before and after the change.
@@ -107,6 +109,8 @@ Mode=embed Bakeoff__Model=<slug> dotnet run --project CineFind.Bakeoff   # then
 
 dotnet run --project CineFind.Api
 
+docker compose --profile app up -d --build   # API + Postgres; Ollama on the host
+
 ```
 
 `dotnet test`   # container tests skip without Docker; desktop: `dotnet test --filter "FullyQualifiedName~SearchIntegrationTests"`.
@@ -131,7 +135,7 @@ Unit tests run on the laptop (no GPU/DB needed). Everything that touches Postgre
 
 **8.2 Tests (DONE, tag phase8-2)** `DocumentBuilder` (empty fields, caps, reception tiers at 5.5/6.5/7.3/8.0, no `\r`), extract the rerank formula into a pure function and test it, ingest decision logic (skip/re-embed rules) extracted from `IngestRunner`, golden-label validation, `PlotExtractor`/`Chunker` additions (heading edge cases from the 23 no-plot films), API tests with `WebApplicationFactory` and a fake embedder, one integration test with a `pgvector/pgvector:pg17` container and deterministic fake vectors (checks the exact-scan query, pool fixing and rerank). *Done when:* `dotnet test` is green locally and in CI; retrieval logic has tests that fail if the pool-fixing invariant is broken. Open: PlotExtractor/Chunker heading edge cases (no-plot films); run suite in CI (8.5).
 
-**8.3 API hardening.** `GET /health`; global exception handler (`IExceptionHandler`, ProblemDetails); CORS from config; built-in rate limiter on `/api/search`; request validation; logging of latency and result counts (no query storage unless disclosed); register `Configure<SearchOptions>` and `Configure<AiOptions>` (verify); set `PopularityWeight` default to 0.04 in code and config; extend the response: `Similarity` (raw cosine), `Genres`, `Directors`, `Overview`, `MatchedSection`, `MatchedExcerpt` (best-matching chunk text) and `WikipediaTitle` for the source link, and `PosterPath` if stored (needs a column and a migration; follow TMDB image terms). Multi-stage non-root Dockerfile for the API (config via environment variables, e.g. `Ai__OllamaUrl`, `ConnectionStrings__Default`). Add a root `docker-compose` profile that runs API + Postgres with Ollama on the host (`host.docker.internal`).
+**8.3 API hardening (DONE except PosterPath -> 8.4, forwarded headers -> 8.6)** `GET /health`; global exception handler (`IExceptionHandler`, ProblemDetails); CORS from config; built-in rate limiter on `/api/search`; request validation; logging of latency and result counts (no query storage unless disclosed); register `Configure<SearchOptions>` and `Configure<AiOptions>` (verify); set `PopularityWeight` default to 0.04 in code and config; extend the response: `Similarity` (raw cosine), `Genres`, `Directors`, `Overview`, `MatchedSection`, `MatchedExcerpt` (best-matching chunk text) and `WikipediaTitle` for the source link, and `PosterPath` if stored (needs a column and a migration; follow TMDB image terms). Multi-stage non-root Dockerfile for the API (config via environment variables, e.g. `Ai__OllamaUrl`, `ConnectionStrings__Default`). Add a root `docker-compose` profile that runs API + Postgres with Ollama on the host (`host.docker.internal`). 
 
 **8.4 Front-end (preferred over Swagger).** One static `index.html` (no build step; vanilla JS, or a CDN library pinned to an exact version) served from the API (`wwwroot` + `UseDefaultFiles`/`UseStaticFiles`). A search box, example queries, result cards (poster if available, title/year, genres, director, matched excerpt with a link to the Wikipedia source and CC BY-SA note), loading/empty/error states, responsive and light/dark, a credits view with the TMDB notice + logo and Wikipedia attribution. No API keys in the page.
 
@@ -176,8 +180,12 @@ Unit tests run on the laptop (no GPU/DB needed). Everything that touches Postgre
 - The `.NET 10` Web API template ships no Swagger UI by default.
 
 - A rebuild pass limited to the discover window left rows on an old model; search must filter by EmbeddingModel." and "A film with Embedding IS NULL is invisible to search even if its chunks are embedded.
+
 - Parameterless Testcontainers module builders are obsolete; xUnit 2.9.3 has no runtime skip, so use `DockerFact`.
+
 - A default interface method that throws hides missing implementations; keep interfaces abstract.
+
+- Official aspnet images have no curl and listen on 8080. A default-on HTTPS redirect warns in HTTP-only containers.
 
 ## 11. Facts that may be stale: verify before relying on them
 

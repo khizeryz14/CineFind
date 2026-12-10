@@ -168,6 +168,21 @@ PowerShell note: set environment variables with `$env:Name="value"` instead of `
 
 ---
 
+## Run with Docker
+
+```
+dotnet build ; dotnet test        # laptop and desktop
+# desktop: stop any `dotnet run` of the API first (port 5112), Ollama container running
+docker compose --profile app up -d --build
+curl.exe -i http://localhost:5112/health
+curl.exe -G "http://localhost:5112/api/search" --data-urlencode "q=a thief enters dreams to plant an idea" --data-urlencode "limit=2"
+docker compose --profile app exec api id -u      # expect a non-zero number (non-root)
+docker compose --profile app logs api --tail 20  # no query text in logs
+docker compose --profile app down                # keeps pgdata
+```
+
+---
+
 ## Configuration reference
 
 Configuration is .NET `IConfiguration`: user-secrets, environment variables (`Section__Key`) and command-line (`--Section:Key=value`; Ingest only). **Verify defaults against the code.**
@@ -197,6 +212,11 @@ Configuration is .NET `IConfiguration`: user-secrets, environment variables (`Se
 | `Extras:Counts` | `hi=300,ta=50,te=50,ml=50,kn=50` | Ingest (`extras-build`) | films per original language |
 | `Extras:ListsDir` | `../data/lists` | Ingest (`extras-build`) | curated CSV lists |
 | `Extras:Output` / `Extras:Unresolved` | `../data/extra-ids.json` / `../data/extras-unresolved.txt` | Ingest (`extras-build`) | output files |
+| `RateLimit:PermitLimit` | `30` | Api | max requests per window |
+| `RateLimit:WindowSeconds` | `60` | Api | rate-limit window length in seconds |
+| `Cors:AllowedOrigins` | none | Api | allowed cross-origin origins |
+| `HttpsRedirection` | `true` | Api | redirect HTTP requests to HTTPS |
+| `Search:IncludeDetails` | `false` | Api | include extra film details in search results (forced on by the API) |
 
 ---
 
@@ -273,11 +293,13 @@ Only films and chunks whose EmbeddingModel equals Ai:EmbeddingModel are scanned.
 `CineFind.Api` (controllers). Registers `CineFindDbContext`, the Ollama embedder (`IEmbeddingGenerator<string, Embedding<float>>`), `IFilmSearchService` and the `Search`/`Ai` options **(verify the API registers `Configure<SearchOptions>` and `Configure<AiOptions>`; without it the code defaults apply)**.
 
 ```
-GET /api/search?q=<text>&limit=<1-20, default 5>
-200 [ { "tmdbId": 27205, "title": "Inception", "year": 2010, "score": 1.04 } ]
-400 when q is empty
+
+GET /api/search?q=<text>&limit=<1-20, default 5>        (q required, max 500 chars)
+200 [ { tmdbId, title, year, score, similarity, genres[], directors[], overview, wikipediaTitle, matchedSection, matchedExcerpt } ]
+400 application/problem+json (validation)  429 (rate limit, Retry-After)  503 (Ollama/DB unavailable)  500
+GET /health   liveness
+
 ```
-Not implemented yet: CORS, rate limiting, health endpoint, global exception handler, Dockerfile, auth. The .NET 10 template has no Swagger UI by default.
 
 ---
 
@@ -343,12 +365,11 @@ Still missing: `PlotExtractor`/`Chunker` heading edge cases from the no-plot fil
 
 ## Known limitations
 
-- Corpus is the top 5,000 TMDB films by vote count: "obscure" here is relative; truly obscure films are absent. Expansion to a curated set (Indian-language films, IMDb Top 100, AFI 100, BFI 250) is planned.
+- Corpus is the top 5,000 TMDB films. Extended by an addition of ~700 Indian cinema films and a gated inclusion of BFI250 and AFI100 lists: "obscure" here is relative; truly obscure films are absent.
 - 23 films have no Plot section (documentaries, reunions, anthologies) and ~13 have no English article; they rely on TMDB text and the Lead chunk.
 - Scene-level (`detail`) queries are weak (plot summaries rarely contain them). Queries with a large vocabulary gap ("alien on a farm" vs "Kal-El in Kansas") can miss.
-- English-centric evaluation; Hinglish/Roman Urdu/Indian-cinema queries are untested.
 - `SearchHit.Score` is not a cosine; no abstention ("I don't know") yet.
-- No auth, rate limiting, CORS, health check, Dockerfile, CI, front-end.
+- No auth, CI or front-end yet.
 - Duplicate `Title (Year)` pairs exist in the corpus; label matching uses the first by vote count.
 - Films with no English overview and no Wikipedia Lead stay unembedded and are invisible to search.
 - Rows that left the top-5,000 window are not refreshed from TMDB.
@@ -367,6 +388,7 @@ v1 (live): corpus increment, tests (done), API hardening and container, single-p
 
 ## Changelog
 
+- 2026-11-25: initial project scaffolding and Scratch experiment.
 - 2026-12-07: initial documentation of the retrieval core (Phases 0-5, bake-off, golden v2).
 - 2026-12-09: curated corpus increment: `ExtraIdsFile`, `Films.Collections`, Wikipedia-Lead overview fallback, `extras-build` (700 ids: hi 500, ta/te/ml/kn 50); rebuild pass over all stored films; search restricted to the configured model. D-29 to D-31; RESULTS 10a-10c pending.
 - 2026-12-10: Phase 8.1 complete: AFI100 and BFI250 inclusion in the corpus; golden v3 (145), model-guarded search; D-29 to D-34.
@@ -378,3 +400,6 @@ v1 (live): corpus increment, tests (done), API hardening and container, single-p
   - Tests: `DocumentBuilderTests` (layout, caps, tiers at 5.5/6.5/7.3/8.0, no `\r`, fallback), `RerankerTests`, `IngestRulesTests`, `GoldenSetTests` (validates the real `golden.json`), `SearchApiTests` (fake search service), `SearchIntegrationTests` (pgvector container, deterministic vectors: exact scan, pool fixing, rerank, model and section filters, real migrations).
   - New test packages: `Microsoft.AspNetCore.Mvc.Testing` (10.x), `Testcontainers.PostgreSql` 4.17.0. Container tests skip when Docker is unavailable.
   - Not done: `PlotExtractor`/`Chunker` heading edge cases from the 23 no-plot films; CI run of the suite (8.5).
+- 2026-12-11: Phase 8.3a: /health, ProblemDetails exception handler (503 for Ollama/DB failures), config-driven CORS, rate limiter on /api/search, query validation (max 500), latency/count logging without query text, Configure<SearchOptions>, SearchHit.Similarity plus details (genres, directors, overview, wikipediaTitle, matchedSection, matchedExcerpt).
+
+- 2026-12-11: Phase 8.3b: multi-stage non-root Dockerfile, .dockerignore, compose profile app (API + Postgres, Ollama on host), HttpsRedirection switch.

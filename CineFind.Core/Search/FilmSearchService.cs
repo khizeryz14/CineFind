@@ -67,7 +67,7 @@ public class FilmSearchService(
 
         var films = await db.Films.AsNoTracking()
             .Where(f => tmdbIds.Contains(f.TmdbId))
-            .Select(f => new { f.Id, f.TmdbId, f.Genres, f.Directors, f.Overview, f.WikipediaTitle })
+            .Select(f => new { f.Id, f.TmdbId, f.Genres, f.Directors, f.Overview, f.WikipediaTitle, f.PosterPath })
             .ToListAsync(ct);
 
         var filmIds = films.Select(f => f.Id).ToList();
@@ -96,6 +96,7 @@ public class FilmSearchService(
             {
                 Genres = f.Genres,
                 Directors = f.Directors,
+                PosterPath = f.PosterPath,
                 Overview = string.IsNullOrWhiteSpace(f.Overview) ? null : f.Overview,
                 WikipediaTitle = f.WikipediaTitle,
                 MatchedSection = chunk?.Section,

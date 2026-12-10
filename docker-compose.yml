@@ -7,5 +7,27 @@ services:
       POSTGRES_DB: cinefind
     ports: ["5433:5432"]
     volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cinefind -d cinefind"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    profiles: ["app"]
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__Default: "Host=db;Port=5432;Database=cinefind;Username=cinefind;Password=cinefind"
+      Ai__OllamaUrl: "http://host.docker.internal:11434"   # Ollama container published on the host
+      HttpsRedirection: "false"                            # TLS is terminated outside the container
+    extra_hosts:
+      - "host.docker.internal:host-gateway"                # needed on Linux; harmless on Docker Desktop
+    ports: ["5112:8080"]
+
 volumes:
   pgdata:

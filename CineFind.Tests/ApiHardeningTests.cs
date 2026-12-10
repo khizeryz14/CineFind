@@ -175,4 +175,28 @@ public class ApiHardeningTests
         Assert.Contains(all, m => m.Contains("1 results") && m.Contains(" ms"));
         Assert.DoesNotContain(all, m => m.Contains("zebra"));
     }
+
+    [Fact]
+    public async Task Root_ServesFrontEnd()
+    {
+        using var f = new TestFactory();
+        var res = await f.CreateClient().GetAsync("/");
+
+        Assert.Equal(HttpStatusCode.OK, res.StatusCode);
+        Assert.Equal("text/html", res.Content.Headers.ContentType?.MediaType);
+        Assert.Contains("CineFind", await res.Content.ReadAsStringAsync());
+    }
+
+    [Fact]
+    public async Task FrontEnd_CarriesRequiredAttribution()
+    {
+        using var f = new TestFactory();
+        var html = await (await f.CreateClient().GetAsync("/")).Content.ReadAsStringAsync();
+
+        Assert.Contains("not endorsed, certified, or otherwise approved by TMDB", html);
+        Assert.Contains("https://www.themoviedb.org", html);
+        Assert.Contains("CC BY-SA 4.0", html);
+        Assert.Contains("tmdb-logo.svg", html);
+    }
+    
 }

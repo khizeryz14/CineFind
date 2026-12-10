@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CineFind - describe a film, find its name</title>
+<meta name="description" content="Semantic film search. Describe a half-remembered plot, scene or mood and get ranked matches.">
+<meta name="theme-color" content="#14181c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2340bcf4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='3' rx='2'/%3E%3Cpath d='M7 3v18M17 3v18M3 12h18M3 7.5h4M3 16.5h4M17 7.5h4M17 16.5h4'/%3E%3C/svg%3E">
+<script>
+// Set the theme before first paint (no flash). Falls back to dark.
+(function () {
+  try {
+    var t = localStorage.getItem('cf-theme');
+    if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t;
+  } catch (e) {}
+})();
+</script>
+<style>
+:root{
+  --font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+/* Film palette: Letterboxd-style slate surfaces, TMDB-style teal/green accent */
+[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#14181c; --surface:#1b2127; --surface-2:#242c34; --line:#2c3640;
+  --text:#e6edf3; --muted:#8a9bab;
+  --accent:#40bcf4; --accent-ink:#06222e;
+  --grad:linear-gradient(90deg,#90cea1,#01b4e4);
+  --warn:#ff8000; --shadow:0 8px 24px rgba(0,0,0,.35);
+}
+[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f3f5f7; --surface:#ffffff; --surface-2:#eaeef2; --line:#d9e0e6;
+  --text:#14181c; --muted:#5b6b79;
+  --accent:#0a7fae; --accent-ink:#ffffff;
+  --grad:linear-gradient(90deg,#4aa86a,#0a8fc0);
+  --warn:#b85c00; --shadow:0 6px 18px rgba(20,24,28,.10);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--font);transition:background-color .25s,color .25s}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+.icon{width:1.1em;height:1.1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* header */
+.top{position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px)}
+.hbar{display:flex;align-items:center;gap:12px;height:56px}
+.brand{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:1.1rem;letter-spacing:-.01em;color:var(--text)}
+.brand:hover{text-decoration:none}
+.brand .icon{color:var(--accent);width:22px;height:22px}
+nav{display:flex;gap:4px;margin-left:8px}
+.navlink{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:8px;color:var(--muted);font-size:.92rem}
+a.navlink:hover{color:var(--text);text-decoration:none}
+.navlink[aria-current="page"]{color:var(--text);background:var(--surface-2)}
+.navlink.planned{opacity:.45;cursor:default}
+.spacer{flex:1}
+.iconbtn{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;transition:border-color .2s,transform .15s}
+.iconbtn:hover{border-color:var(--accent)}
+.iconbtn:active{transform:scale(.94)}
+
+/* search */
+.hero{padding:44px 0 8px}
+.hero h1{margin:0 0 6px;font-size:clamp(1.7rem,4vw,2.3rem);letter-spacing:-.02em;line-height:1.15}
+.sub{margin:0 0 20px;color:var(--muted)}
+.search{display:flex;gap:10px;align-items:flex-end;padding:10px 10px 10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;transition:border-color .2s,box-shadow .2s}
+.search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.search textarea{flex:1;min-height:3.2em;padding:4px 0;border:0;outline:0;background:transparent;color:var(--text);font:inherit;resize:none}
+.search textarea::placeholder{color:var(--muted)}
+.go{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font:600 .95rem var(--font);cursor:pointer;transition:transform .15s,filter .15s}
+.go:hover{filter:brightness(1.08)}
+.go:active{transform:scale(.97)}
+.hint{display:flex;justify-content:space-between;gap:12px;margin:8px 4px 0;min-height:1.3em;color:var(--muted);font-size:.82rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);font:inherit;font-size:.85rem;cursor:pointer;transition:color .2s,border-color .2s}
+.chip:hover{color:var(--text);border-color:var(--accent)}
+
+/* results */
+#out{margin:22px 0 56px}
+.status{margin:0 2px 12px;color:var(--muted);font-size:.9rem}
+.list{display:grid;gap:14px}
+.card{display:flex;gap:16px;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;animation:rise .45s var(--ease) both;animation-delay:calc(var(--i,0) * 60ms);transition:border-color .2s,box-shadow .2s}
+.card:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:var(--shadow)}
+.poster{flex:none;align-self:flex-start;display:grid;place-items:center;width:104px;aspect-ratio:2/3;border-radius:8px;overflow:hidden;background:var(--surface-2);color:var(--muted)}
+.poster img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s var(--ease)}
+.card:hover .poster img{transform:scale(1.04)}
+.poster .icon{width:28px;height:28px}
+.body{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
+.head{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px}
+.rank{padding:1px 6px;border:1px solid var(--line);border-radius:6px;color:var(--muted);font:600 .78rem var(--mono)}
+.title{margin:0;font-size:1.15rem;line-height:1.25;letter-spacing:-.01em}
+.year{margin-left:6px;color:var(--muted);font-weight:400}
+.ext{display:inline-flex;align-items:center;gap:4px;margin-left:auto;font-size:.82rem}
+.meta{color:var(--muted);font-size:.9rem}
+.meta b{color:var(--text);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{padding:2px 9px;border-radius:999px;background:var(--surface-2);color:var(--muted);font-size:.75rem}
+.overview{margin:0;font-size:.92rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sim{display:flex;align-items:center;gap:10px;color:var(--muted);font:.78rem var(--mono)}
+.meter{flex:1;max-width:220px;height:4px;border-radius:4px;background:var(--surface-2);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:4px;background:var(--grad);transform-origin:left;animation:grow .7s var(--ease) both;animation-delay:calc(var(--i,0) * 60ms + 150ms)}
+.passage{padding-top:8px;border-top:1px solid var(--line)}
+.passage summary{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.85rem;cursor:pointer;list-style:none;user-select:none}
+.passage summary::-webkit-details-marker{display:none}
+.passage summary:hover{color:var(--text)}
+.chev{margin-left:auto;transition:transform .2s}
+.passage[open] .chev{transform:rotate(180deg)}
+.badge{padding:1px 6px;border:1px solid var(--line);border-radius:5px;font-size:.7rem}
+.badge.warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 50%,var(--line))}
+.passage blockquote{margin:10px 0 6px;padding-left:12px;border-left:2px solid var(--accent);font-size:.9rem}
+.src{margin:0;color:var(--muted);font-size:.78rem}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.actions:empty{display:none}
+
+/* states */
+.note{display:flex;gap:12px;align-items:flex-start;padding:16px;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
+.note.err{border-style:solid;border-color:color-mix(in srgb,var(--warn) 55%,var(--line))}
+.note .icon{width:22px;height:22px;margin-top:2px}
+.note strong{display:block;color:var(--text)}
+.skel .poster,.skel .line{background:linear-gradient(100deg,var(--surface-2) 30%,color-mix(in srgb,var(--surface-2) 55%,var(--surface)) 50%,var(--surface-2) 70%);background-size:200% 100%;animation:shimmer 1.3s linear infinite}
+.skel .line{height:12px;border-radius:6px}
+
+/* credits */
+.prose{max-width:680px;padding:36px 0 56px}
+.prose h1{margin:0 0 8px;font-size:1.8rem;letter-spacing:-.02em}
+.prose h2{margin:28px 0 6px;font-size:1.05rem}
+.prose p,.prose li{color:var(--muted)}
+.prose b{color:var(--text)}
+.prose ul{padding-left:20px}
+.tmdb-row{display:flex;align-items:center;gap:14px;margin:10px 0}
+.tmdb-row img{height:16px;width:auto}
+
+.foot{display:flex;justify-content:space-between;gap:12px;padding-top:18px;padding-bottom:28px;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
+
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@media (max-width:540px){
+  .poster{width:84px}.card{gap:12px;padding:12px}
+  .go span,.ext span{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap hbar">
+    <a class="brand" href="#/" aria-label="CineFind home"><span id="brandIcon"></span><span>CineFind</span></a>
+    <nav id="nav" aria-label="Main"></nav>
+    <span class="spacer"></span>
+    <button id="themeBtn" class="iconbtn" type="button"></button>
+  </div>
+</header>
+<main class="wrap" id="mount" tabindex="-1"><noscript>CineFind needs JavaScript.</noscript></main>
+<footer class="wrap foot">
+  <span>Film data from TMDB. Passages from Wikipedia.</span>
+  <a href="#/credits">Credits</a>
+</footer>
+
+<script>
+(() => {
+'use strict';
+
+/* ---------- config ---------- */
+const TMDB_IMG = 'https://image.tmdb.org/t/p';
+const MAX_QUERY = 500;            // keep in sync with SearchController.MaxQueryLength
+const RESULT_LIMIT = 8;           // API clamps to 20
+const SHOW_PLANNED = false;       // set true to preview planned v2 nav items (disabled)
+const TMDB_NOTICE = 'This website uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.';
+const EXAMPLES = [
+  'a thief enters people\u2019s dreams to plant an idea',
+  'two lonely strangers drifting through Tokyo hotels and karaoke bars',
+  'a man relives the same day over and over until he gets it right',
+  'a ship hits an iceberg, rich girl and poor artist fall in love',
+  'three friends on a road trip in Spain, Hindi film'
+];
+
+/* ---------- icons (inline SVG, Lucide-style paths) ---------- */
+const PATHS = {
+  film:'<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18M17 3v18M3 12h18M3 7.5h4M3 16.5h4M17 7.5h4M17 16.5h4"/>',
+  search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+  moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+  alert:'<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>',
+  clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  ext:'<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+  chev:'<path d="m6 9 6 6 6-6"/>'
+};
+const icon = (name, cls = '') =>
+  `<svg class="icon ${cls}" viewBox="0 0 24 24" aria-hidden="true">${PATHS[name] || ''}</svg>`;
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g,
+  c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wikiUrl = t => 'https://en.wikipedia.org/wiki/' + encodeURIComponent(String(t).replace(/ /g, '_'));
+
+/* ---------- API client (one place to add v2 endpoints) ---------- */
+class ApiError extends Error {
+  constructor(status, title, detail, retryAfter) {
+    super(title || `HTTP ${status}`);
+    this.status = status; this.detail = detail; this.retryAfter = retryAfter;
+  }
+  static async from(res) {
+    let title = '', detail = '';
+    try {
+      const p = await res.json();
+      title = p.title || '';
+      detail = p.errors ? Object.values(p.errors).flat().join(' ') : '';
+    } catch {}
+    return new ApiError(res.status, title, detail, Number(res.headers.get('Retry-After')) || 0);
+  }
+}
+const api = {
+  async search(q, { limit = RESULT_LIMIT, signal } = {}) {
+    const res = await fetch(`/api/search?q=${encodeURIComponent(q)}&limit=${limit}`,
+      { signal, headers: { accept: 'application/json' } });
+    if (res.ok) return res.json();
+    throw await ApiError.from(res);
+  }
+  // v2: similar(tmdbId), tasteMatch(csvFile), mood(text), ask(question, tmdbId)
+};
+
+/* ---------- extension points ---------- */
+// Views: add an entry here and it gets a route and (if nav:true) a nav link.
+const VIEWS = {
+  '/':        { label: 'Search',  icon: 'search', nav: true, render: renderSearch },
+  '/credits': { label: 'Credits', icon: 'info',   nav: true, render: renderCredits }
+  // planned (v2): '/similar', '/taste', '/mood', '/ask'
+};
+const PLANNED = ['Similar', 'Taste match', 'Mood', 'Ask'];
+// Result-card actions: each becomes a button in the card's action slot.
+// e.g. { id:'similar', label:'Find similar', icon:'film', run: hit => go('/similar', new URLSearchParams({ id: hit.tmdbId })) }
+const CARD_ACTIONS = [];
+
+/* ---------- theme ---------- */
+const themeBtn = document.getElementById('themeBtn');
+function setTheme(t, persist) {
+  document.documentElement.dataset.theme = t;
+  document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#14181c' : '#f3f5f7';
+  themeBtn.innerHTML = icon(t === 'dark' ? 'sun' : 'moon');
+  themeBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+  if (persist) { try { localStorage.setItem('cf-theme', t); } catch {} }
+}
+themeBtn.addEventListener('click', () =>
+  setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', true));
+
+/* ---------- router (hash-based; the query stays in the hash, never sent to the server) ---------- */
+const mount = document.getElementById('mount');
+const navEl = document.getElementById('nav');
+let current = null;
+
+function parseHash() {
+  const raw = location.hash.replace(/^#/, '') || '/';
+  const [path, qs = ''] = raw.split('?');
+  return { path: path || '/', params: new URLSearchParams(qs) };
+}
+function go(path, params) {
+  const qs = params && [...params].length ? '?' + params : '';
+  const h = '#' + path + qs;
+  if (location.hash === h) route(); else location.hash = h;
+}
+function renderNav(active) {
+  navEl.innerHTML =
+    Object.entries(VIEWS).filter(([, v]) => v.nav).map(([p, v]) =>
+      `<a class="navlink" href="#${p}"${p === active ? ' aria-current="page"' : ''}>${icon(v.icon)}<span>${v.label}</span></a>`).join('') +
+    (SHOW_PLANNED ? PLANNED.map(l => `<span class="navlink planned" title="Planned">${l}</span>`).join('') : '');
+}
+function route() {
+  const { path, params } = parseHash();
+  const key = VIEWS[path] ? path : '/';
+  if (key !== current) {
+    current = key;
+    VIEWS[key].render(mount);
+    renderNav(key);
+    document.title = key === '/' ? 'CineFind - describe a film, find its name' : `${VIEWS[key].label} - CineFind`;
+    window.scrollTo(0, 0);
+  }
+  if (key === '/') applyQuery(params);
+}
+addEventListener('hashchange', route);
+
+/* ---------- search view ---------- */
+let ui = null, ctl = null, lastHits = [];
+
+function renderSearch(root) {
+  root.innerHTML = `
+    <section class="hero">
+      <h1>What\u2019s that movie?</h1>
+      <p class="sub">Describe a plot, a scene or a mood. CineFind matches meaning, not titles.</p>
+      <form class="search" id="form" role="search">
+        <label class="sr" for="q">Describe the film</label>
+        <textarea id="q" rows="2" maxlength="${MAX_QUERY}" autocomplete="off"
+          placeholder="a thief enters people\u2019s dreams to plant an idea..."></textarea>
+        <button class="go" type="submit">${icon('search')}<span>Search</span></button>
+      </form>
+      <div class="hint"><span>Enter to search, Shift+Enter for a new line</span><span id="count"></span></div>
+      <div class="chips" aria-label="Example searches">
+        ${EXAMPLES.map(e => `<button class="chip" type="button">${esc(e)}</button>`).join('')}
+      </div>
+    </section>
+    <section id="out" aria-live="polite" aria-busy="false"></section>`;
+
+  ui = {
+    form: root.querySelector('#form'), input: root.querySelector('#q'),
+    count: root.querySelector('#count'), out: root.querySelector('#out')
+  };
+
+  ui.form.addEventListener('submit', e => { e.preventDefault(); submit(ui.input.value); });
+  ui.input.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); ui.form.requestSubmit(); }
+  });
+  ui.input.addEventListener('input', updateCount);
+  root.querySelectorAll('.chip').forEach(c =>
+    c.addEventListener('click', () => { ui.input.value = c.textContent; submit(c.textContent); }));
+  ui.out.addEventListener('click', e => {
+    const b = e.target.closest('[data-action]');
+    if (!b) return;
+    const action = CARD_ACTIONS.find(a => a.id === b.dataset.action);
+    const hit = lastHits.find(h => String(h.tmdbId) === b.dataset.id);
+    if (action && hit) action.run(hit);
+  });
+}
+function updateCount() {
+  const n = ui.input.value.length;
+  ui.count.textContent = n > MAX_QUERY * 0.8 ? `${n}/${MAX_QUERY}` : '';
+}
+function submit(text) {
+  const q = text.trim();
+  if (q) go('/', new URLSearchParams({ q }));
+}
+function applyQuery(params) {
+  const q = (params.get('q') || '').trim();
+  ui.input.value = q;
+  updateCount();
+  if (q) runSearch(q); else { ctl?.abort(); ui.out.innerHTML = ''; }
+}
+async function runSearch(q) {
+  ctl?.abort();
+  ctl = new AbortController();
+  const signal = ctl.signal;
+  ui.out.setAttribute('aria-busy', 'true');
+  ui.out.innerHTML = skeleton(4);
+  try {
+    const hits = await api.search(q, { signal });
+    if (signal.aborted) return;
+    showResults(hits);
+  } catch (e) {
+    if (e.name === 'AbortError') return;
+    ui.out.innerHTML = errorView(e);
+  } finally {
+    if (!signal.aborted) ui.out.setAttribute('aria-busy', 'false');
+  }
+}
+function showResults(hits) {
+  lastHits = hits;
+  if (!hits.length) {
+    ui.out.innerHTML = `<div class="note">${icon('search')}<div><strong>No matches</strong>Try describing the plot, the setting or the mood in a full sentence.</div></div>`;
+    return;
+  }
+  const maxSim = Math.max(...hits.map(h => h.similarity || 0));
+  ui.out.innerHTML =
+    `<p class="status">${hits.length} matches, best first</p>` +
+    `<div class="list">${hits.map((h, i) => cardHtml(h, i, maxSim)).join('')}</div>`;
+  ui.out.querySelectorAll('.poster img').forEach(img =>
+    img.addEventListener('error', () => {
+      const p = img.parentElement;
+      p.innerHTML = icon('film');
+    }, { once: true }));
+}
+
+function posterHtml(h, url) {
+  const label = `Open ${esc(h.title)} on TMDB`;
+  const inner = h.posterPath
+    ? `<img src="${TMDB_IMG}/w342${esc(h.posterPath)}"
+            srcset="${TMDB_IMG}/w185${esc(h.posterPath)} 185w, ${TMDB_IMG}/w342${esc(h.posterPath)} 342w"
+            sizes="104px" width="104" height="156" loading="lazy" decoding="async"
+            alt="Poster of ${esc(h.title)}">`
+    : icon('film');
+  return `<a class="poster" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${label}">${inner}</a>`;
+}
+function passageHtml(h) {
+  if (!h.matchedExcerpt) return '';
+  const plot = h.matchedSection === 'Plot';
+  const badge = plot
+    ? '<span class="badge warn">Plot, may contain spoilers</span>'
+    : `<span class="badge">${h.matchedSection === 'Lead' ? 'Intro' : esc(h.matchedSection || 'Text')}</span>`;
+  const src = h.wikipediaTitle
+    ? `<p class="src">Source: <a href="${wikiUrl(h.wikipediaTitle)}" target="_blank" rel="noopener noreferrer">Wikipedia, ${esc(h.wikipediaTitle)}</a>,
+       text available under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</p>`
+    : '';
+  return `<details class="passage"><summary>Matched passage ${badge}${icon('chev', 'chev')}</summary>
+    <blockquote>${esc(h.matchedExcerpt)}</blockquote>${src}</details>`;
+}
+function cardHtml(h, i, maxSim) {
+  const url = `https://www.themoviedb.org/movie/${encodeURIComponent(h.tmdbId)}`;
+  const dirs = (h.directors || []).slice(0, 2).map(esc).join(', ');
+  const tags = (h.genres || []).slice(0, 4).map(g => `<span class="tag">${esc(g)}</span>`).join('');
+  const sim = typeof h.similarity === 'number' ? h.similarity : 0;
+  const w = maxSim > 0 ? Math.max(6, Math.round(sim / maxSim * 100)) : 0;
+  const actions = CARD_ACTIONS.map(a =>
+    `<button class="chip" type="button" data-action="${esc(a.id)}" data-id="${esc(h.tmdbId)}">${icon(a.icon)}<span>${esc(a.label)}</span></button>`).join('');
+  return `<article class="card" style="--i:${i}">
+    ${posterHtml(h, url)}
+    <div class="body">
+      <div class="head">
+        <span class="rank" aria-label="Rank ${i + 1}">${i + 1}</span>
+        <h2 class="title">${esc(h.title)}${h.year ? `<span class="year">${esc(h.year)}</span>` : ''}</h2>
+        <a class="ext" href="${url}" target="_blank" rel="noopener noreferrer"><span>TMDB</span>${icon('ext')}</a>
+      </div>
+      ${dirs ? `<div class="meta">Directed by <b>${dirs}</b></div>` : ''}
+      ${tags ? `<div class="tags">${tags}</div>` : ''}
+      ${h.overview ? `<p class="overview">${esc(h.overview)}</p>` : ''}
+      <div class="sim" title="Raw cosine similarity between your text and the best-matching passage or film description. The bar is relative to the best result.">
+        <div class="meter"><i style="width:${w}%"></i></div><span>sim ${sim.toFixed(2)}</span>
+      </div>
+      ${passageHtml(h)}
+      <div class="actions" data-slot="actions">${actions}</div>
+    </div>
+  </article>`;
+}
+const skeleton = n => Array.from({ length: n }, (_, i) =>
+  `<article class="card skel" style="--i:${i}"><div class="poster"></div><div class="body">
+     <div class="line" style="width:45%"></div><div class="line" style="width:30%"></div>
+     <div class="line" style="width:90%"></div><div class="line" style="width:75%"></div></div></article>`).join('');
+function errorView(e) {
+  let title = 'Something went wrong', msg = 'Please try again.', ic = 'alert';
+  if (e instanceof ApiError) {
+    if (e.status === 400) { title = 'Check your search'; msg = e.detail || msg; }
+    else if (e.status === 429) { title = 'Too many searches'; msg = `Try again in ${e.retryAfter || 'a few'} seconds.`; ic = 'clock'; }
+    else if (e.status === 503) { title = 'Search is unavailable'; msg = 'A backing service is down. Try again shortly.'; }
+  } else { title = 'Could not reach the server'; msg = 'Check your connection and try again.'; }
+  return `<div class="note err" role="alert">${icon(ic)}<div><strong>${esc(title)}</strong>${esc(msg)}</div></div>`;
+}
+
+/* ---------- credits view (required attribution) ---------- */
+function renderCredits(root) {
+  root.innerHTML = `
+    <article class="prose">
+      <h1>Credits</h1>
+      <p>CineFind is a semantic film search: it compares the meaning of your description with film descriptions and
+         Wikipedia plot passages, then ranks the closest films. Search text is not stored or logged.</p>
+
+      <h2>TMDB</h2>
+      <div class="tmdb-row">
+        <a href="https://www.themoviedb.org" target="_blank" rel="noopener noreferrer" aria-label="The Movie Database (TMDB)">
+          <img src="/img/tmdb-logo.svg" alt="TMDB" onerror="this.replaceWith(document.createTextNode('TMDB'))"></a>
+      </div>
+      <p><b>${esc(TMDB_NOTICE)}</b> Film metadata and posters are provided by
+         <a href="https://www.themoviedb.org" target="_blank" rel="noopener noreferrer">TMDB</a>.</p>
+
+      <h2>Wikipedia</h2>
+      <p>Matched passages are excerpts of English Wikipedia articles, available under the
+         <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> licence.
+         Each passage links to its source article, where the authors are listed. Passages are shortened excerpts.</p>
+
+      <h2>Wikidata</h2>
+      <p>Used to find each film\u2019s Wikipedia article. Wikidata is available under CC0.</p>
+    </article>`;
+}
+
+/* ---------- init ---------- */
+document.getElementById('brandIcon').innerHTML = icon('film');
+setTheme(document.documentElement.dataset.theme || 'dark', false);
+route();
+})();
+</script>
+</body>
+</html>

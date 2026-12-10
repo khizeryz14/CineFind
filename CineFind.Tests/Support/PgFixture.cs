@@ -110,7 +110,7 @@ public sealed class PgFixture : IAsyncLifetime
     private static async Task SeedAsync(CineFindDbContext db)
     {
         var d = F(4, "D Chunk Rescued", 50, 80);
-        d.Genres = ["Drama"]; d.Directors = ["Dir D"]; d.Overview = "Overview D."; d.WikipediaTitle = "D (film)";
+        d.Genres = ["Drama"]; d.Directors = ["Dir D"]; d.Overview = "Overview D."; d.WikipediaTitle = "D (film)"; d.PosterPath = "/d.jpg";
         d.Chunks.Add(C("Lead", 2, text: "best lead chunk"));
         d.Chunks.Add(C("Plot", 30, text: "far plot chunk"));
         var e = F(5, "E Cast Chunk Ignored", 50, 70);     e.Chunks.Add(C("Cast", 0));

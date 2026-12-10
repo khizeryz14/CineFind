@@ -81,7 +81,10 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-app.UseHttpsRedirection();
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
+if (app.Configuration.GetValue("HttpsRedirection", true)) app.UseHttpsRedirection();
 app.UseCors();
 app.UseRateLimiter();
 app.UseAuthorization();

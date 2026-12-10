@@ -163,7 +163,7 @@ public class SearchApiTests : IClassFixture<ApiFactory>
     {
         _factory.Search.Result =
         [
-            new SearchHit(1, "Inception", 2010, 1.04, 0.9, ["Drama"], ["Dir"], "Ov", "Inception", "Lead", "excerpt")
+            new SearchHit(1, "Inception", 2010, 1.04, 0.9, ["Drama"], ["Dir"], "Ov", "Inception", "Lead", "excerpt", "/p.jpg")
         ];
 
         var json = await (await _client.GetAsync(Url("q"))).Content.ReadAsStringAsync();
@@ -175,5 +175,6 @@ public class SearchApiTests : IClassFixture<ApiFactory>
         Assert.Contains("\"wikipediaTitle\":\"Inception\"", json);
         Assert.Contains("\"matchedSection\":\"Lead\"", json);
         Assert.Contains("\"matchedExcerpt\":\"excerpt\"", json);
+        Assert.Contains("\"posterPath\":\"/p.jpg\"", json);
     }
 }

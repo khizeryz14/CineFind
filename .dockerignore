@@ -1,0 +1,15 @@
+**/bin/
+**/obj/
+.git/
+.vs/
+.idea/
+*.user
+.env*
+eval/
+data/
+docs/
+CineFind.Eval/
+CineFind.Ingest/
+CineFind.Bakeoff/
+CineFind.Scratch/
+CineFind.Tests/

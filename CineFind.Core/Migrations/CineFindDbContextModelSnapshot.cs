@@ -82,6 +82,9 @@ namespace CineFind.Core.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<string>("PosterPath")
+                        .HasColumnType("text");
+
                     b.Property<int?>("RuntimeMinutes")
                         .HasColumnType("integer");
 

@@ -20,15 +20,15 @@ public class Film
     public string[] Directors { get; set; } = [];
     public string[] LeadCast { get; set; } = [];
     public string? WikidataId { get; set; }
-
+    public string? PosterPath { get; set; }   // TMDB poster path, e.g. "/abc.jpg"; null = none or not fetched yet
     public string DocumentText { get; set; } = "";   // exactly what was embedded
     public string DocumentHash { get; set; } = "";   // skip re-embedding unchanged text
     public string EmbeddingModel { get; set; } = ""; // vectors from different models aren't comparable
     public Vector? Embedding { get; set; }
-
     public string? WikipediaTitle { get; set; }
     public DateTime? WikipediaFetchedAtUtc { get; set; }
     public List<FilmChunk> Chunks { get; set; } = [];
     public string[] Collections { get; set; } = [];   // curated-list tags (e.g. "hi-top", "afi100")
     public DateTime FetchedAtUtc { get; set; }       // for TMDB's refresh requirement
+    
 }

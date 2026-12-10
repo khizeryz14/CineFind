@@ -94,6 +94,7 @@ public class SearchIntegrationTests(PgFixture pg) : IClassFixture<PgFixture>
         Assert.Equal(new[] { "Drama" }, d.Genres);
         Assert.Equal(new[] { "Dir D" }, d.Directors);
         Assert.Equal("Overview D.", d.Overview);
+        Assert.Equal("/d.jpg", d.PosterPath);
     }
 
     [DockerFact]
