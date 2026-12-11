@@ -81,6 +81,7 @@ External services: Ollama (Docker, GPU) at `http://localhost:11434`; Postgres + 
 
 ```
 CineFind/
+├──.github/workflows/ci.yml       build, test, docker build, GHCR push
 ├── CineFind.slnx
 ├── docker-compose.yml            Postgres + pgvector (pgvector/pgvector:pg17, host port 5433)
 ├── agent.md                      instructions for AI coding agents
@@ -357,7 +358,9 @@ Caveats: per-model prefixes came from third-party docs and may handicap some can
 
 `dotnet test` (xUnit). Unit: `PlotExtractorTests`, `ChunkerTests`, `DocumentBuilderTests`, `RerankerTests`, `IngestRulesTests`, `GoldenSetTests` (also validates `eval/golden.json`: shape, type, split, duplicates). API: `SearchApiTests` (`WebApplicationFactory`, fake `IFilmSearchService`). Integration: `SearchIntegrationTests` starts `pgvector/pgvector:pg17` via Testcontainers, applies the real migrations, seeds vectors at known angles from a fixed query vector and checks the exact-scan ordering, pool fixing (popularity cannot change pool membership), rerank, model and section filters. Container tests need Docker and are skipped without it (laptop); run on the desktop with Docker Desktop running. Fixtures are hand-written: never commit real Wikipedia text.
 
-Still missing: `PlotExtractor`/`Chunker` heading edge cases from the no-plot films; CI (8.5).
+**CI:** `.github/workflows/ci.yml` runs on push/PR to `main`. Job `test` builds and runs the whole suite on `ubuntu-latest` (Testcontainers uses the runner's Docker) and fails if any test is skipped. Job `docker` builds the image, smoke-tests `/health`, and on push to `main` pushes `ghcr.io/<owner>/<repo>:sha-<short>` and `:latest`. The GPU eval is not part of CI.
+
+Still missing: `PlotExtractor`/`Chunker` heading edge cases from the no-plot films.
 
 ---
 
@@ -416,3 +419,5 @@ v1 (live): CI/CD, deployment, attribution page, documentation. v2: FindSimilar, 
 - 2026-12-11: Phase 8.3b: multi-stage non-root Dockerfile, .dockerignore, compose profile app (API + Postgres, Ollama on host), HttpsRedirection switch.
 
 - 2026-12-12: Phase 8.4: static front-end (search, cards with posters, light/dark, credits with TMDB/Wikipedia attribution); Films.PosterPath + migration; --Mode=posters backfill; API returns posterPath.
+
+- 2026-12-12: Phase 8.5 (tag `phase8-5`): GitHub Actions CI (`ci.yml`): restore/build/test with Testcontainers, skip-guard, Docker build + `/health` smoke test, GHCR push on `main`. Actions pinned: checkout v7, setup-dotnet v6, docker setup-buildx v4, login v4, metadata v6, build-push v7. Migration bundle deferred to 8.6 (D-42).
