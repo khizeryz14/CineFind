@@ -86,9 +86,6 @@ CineFind/
 ├── agent.md                      instructions for AI coding agents
 ├── docs/DECISIONS.md             decision log (append-only)
 ├── Dockerfile
-├── wwwroot/
-│   ├── index.html                static front-end
-│   ├── img/tmdb-logo.svg         official TMDb logo necessary for attribution  
 ├── eval/
 │   ├── golden.json               145 labelled queries (type, optional split)
 │   ├── RESULTS.md                experiment log
@@ -109,6 +106,9 @@ CineFind/
 │   ├── extras-unresolved.txt     list rows that could not be matched (generated)
 │   └── lists/*.csv               optional curated lists: title,year[,imdbId[,tmdbId]]
 ├── CineFind.Api/                 ASP.NET Core Web API (controllers); currently GET /api/search
+|   ├── wwwroot/
+│       ├── index.html                static front-end
+│       ├── img/tmdb-logo.svg         official TMDb logo necessary for attribution  
 ├── CineFind.Ingest/              console: TMDB ingest, Wikipedia titles/articles/chunks, embeddings
 ├── CineFind.Eval/                console: golden-set evaluation and miss diagnostics
 ├── CineFind.Bakeoff/             console: compares embedding models in isolated bk_* tables
@@ -387,7 +387,7 @@ Still missing: `PlotExtractor`/`Chunker` heading edge cases from the no-plot fil
 
 ## Roadmap
 
-v1 (live): corpus increment, tests (done), API hardening and container, single-page HTML front-end, CI/CD, deployment, attribution page, documentation. v2: FindSimilar, TasteMatch (Letterboxd/IMDb CSV taste profiles), LLM filter extraction ("mood finder"), cited Q&A with spoiler-safe mode. Detail and acceptance criteria: [agent.md](agent.md).
+v1 (live): CI/CD, deployment, attribution page, documentation. v2: FindSimilar, TasteMatch (Letterboxd/IMDb CSV taste profiles), LLM filter extraction ("mood finder"), cited Q&A with spoiler-safe mode. Detail and acceptance criteria: [agent.md](agent.md).
 
 ## Licensing and attribution
 
