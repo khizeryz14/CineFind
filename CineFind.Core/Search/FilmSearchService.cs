@@ -96,7 +96,7 @@ public class FilmSearchService(
             {
                 Genres = f.Genres,
                 Directors = f.Directors,
-                PosterPath = f.PosterPath,
+                PosterPath = string.IsNullOrEmpty(f.PosterPath) ? null : f.PosterPath,
                 Overview = string.IsNullOrWhiteSpace(f.Overview) ? null : f.Overview,
                 WikipediaTitle = f.WikipediaTitle,
                 MatchedSection = chunk?.Section,

@@ -116,9 +116,11 @@ public sealed class PgFixture : IAsyncLifetime
         var e = F(5, "E Cast Chunk Ignored", 50, 70);     e.Chunks.Add(C("Cast", 0));
         var g = F(7, "G No Film Vector", 50, null);       g.Chunks.Add(C("Lead", 0));
         var h = F(8, "H Other-Model Chunk", 50, 75);      h.Chunks.Add(C("Lead", 0, "other"));
+        var a = F(1, "A Close Obscure", 10, 5);
+        a.PosterPath = "";
 
         db.Films.AddRange(
-            F(1, "A Close Obscure", 10, 5),
+            a,
             F(2, "B Mid Popular", 100_000, 15),
             F(3, "C Far Popular", 5_000_000, 60),
             d, e,

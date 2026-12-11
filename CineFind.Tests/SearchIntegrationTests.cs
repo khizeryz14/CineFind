@@ -118,4 +118,13 @@ public class SearchIntegrationTests(PgFixture pg) : IClassFixture<PgFixture>
         Assert.Equal(Math.Cos(15 * Math.PI / 180), b.Similarity, 3);   // not boosted
         Assert.True(b.Score > b.Similarity);
     }
+
+    [DockerFact]
+    public async Task Details_EmptyPosterPath_IsReturnedAsNull()
+    {
+        var hits = await Hits(SearchMode.Combined, 0, details: true);
+
+        Assert.Null(hits.Single(h => h.TmdbId == 1).PosterPath);       // "" in the DB
+        Assert.Equal("/d.jpg", hits.Single(h => h.TmdbId == 4).PosterPath);
+    }
 }

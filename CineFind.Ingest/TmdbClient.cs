@@ -18,6 +18,9 @@ public class TmdbClient(HttpClient http)
         (await http.GetFromJsonAsync<MovieDetails>(
             $"movie/{tmdbId}?language=en-US&append_to_response=credits,keywords,external_ids", Json, ct))!;
 
+    public async Task<PosterInfo> GetPosterAsync(int tmdbId, CancellationToken ct = default) =>
+        (await http.GetFromJsonAsync<PosterInfo>($"movie/{tmdbId}?language=en-US", Json, ct))!;
+        
     public async Task<DiscoverPage> DiscoverByLanguageAsync(string lang, int page, CancellationToken ct = default) =>
     (await http.GetFromJsonAsync<DiscoverPage>(
         $"discover/movie?sort_by=vote_count.desc&include_adult=false&language=en-US&with_original_language={lang}&page={page}", Json, ct))!;
@@ -38,12 +41,14 @@ public record MovieDetails(
     int Id, string Title, string OriginalTitle, string OriginalLanguage,
     string? ReleaseDate, int? Runtime, string? Tagline, string? Overview,
     double VoteAverage, int VoteCount,
-    List<NamedItem> Genres, Credits Credits, KeywordsBlock Keywords, ExternalIds ExternalIds);
+    List<NamedItem> Genres, Credits Credits, KeywordsBlock Keywords, ExternalIds ExternalIds,
+    string? PosterPath = null);
 
 public record NamedItem(int Id, string Name);
 public record Credits(List<CastMember> Cast, List<CrewMember> Crew);
 public record CastMember(string Name, int Order);
 public record CrewMember(string Name, string Job);
+public record PosterInfo(string? PosterPath);
 public record KeywordsBlock(List<NamedItem> Keywords);
 public record ExternalIds(string? ImdbId, string? WikidataId);
 public record SearchItem(int Id, string Title, string? OriginalTitle, string? ReleaseDate, int VoteCount);

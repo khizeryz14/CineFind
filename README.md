@@ -85,6 +85,10 @@ CineFind/
 ├── docker-compose.yml            Postgres + pgvector (pgvector/pgvector:pg17, host port 5433)
 ├── agent.md                      instructions for AI coding agents
 ├── docs/DECISIONS.md             decision log (append-only)
+├── Dockerfile
+├── wwwroot/
+│   ├── index.html                static front-end
+│   ├── img/tmdb-logo.svg         official TMDb logo necessary for attribution  
 ├── eval/
 │   ├── golden.json               145 labelled queries (type, optional split)
 │   ├── RESULTS.md                experiment log
@@ -224,12 +228,12 @@ Configuration is .NET `IConfiguration`: user-secrets, environment variables (`Se
 
 Three tables (EF Core code-first; vectors via `Pgvector.EntityFrameworkCore` 0.3.0; every `DbContext` must call `UseNpgsql(..., o => o.UseVector())`).
 
-**`Films`** (about 5,039 rows)
-`Id`, `TmdbId` (unique), `Title`, `OriginalTitle`, `Year`, `RuntimeMinutes`, `OriginalLanguage`, `VoteAverage`, `VoteCount`, `Tagline`, `Overview`, `Genres[]`, `Keywords[]`, `Directors[]`, `LeadCast[]` (top 8), `Collections[]`, `WikidataId`, `WikipediaTitle`, `WikipediaFetchedAtUtc`, `DocumentText`, `DocumentHash` (SHA-256 of `DocumentText`), `EmbeddingModel`, `Embedding vector(768)` (HNSW, cosine), `FetchedAtUtc`.
+**`Films`** (about 5,900 rows)
+`Id`, `TmdbId` (unique), `Title`, `OriginalTitle`, `Year`, `RuntimeMinutes`, `OriginalLanguage`, `VoteAverage`, `VoteCount`, `Tagline`, `Overview`, `Genres[]`, `Keywords[]`, `Directors[]`, `LeadCast[]` (top 8), `PosterPath` (null -> not fetched, "" -> TMDb doesn't have) `Collections[]`, `WikidataId`, `WikipediaTitle`, `WikipediaFetchedAtUtc`, `DocumentText`, `DocumentHash` (SHA-256 of `DocumentText`), `EmbeddingModel`, `Embedding vector(768)` (HNSW, cosine), `FetchedAtUtc`.
 
 **`FilmChunks`** (about 27.4k rows): `Id`, `FilmId` (FK, cascade), `Section` (`Lead` or `Plot`), `ChunkIndex`, `Text`, `TextHash`, `EmbeddingModel`, `Embedding vector(768)` (HNSW, cosine). Unique `(FilmId, Section, ChunkIndex)`.
 
-**`FilmArticles`** (about 5,026 rows): `FilmId` (PK/FK), `SourceTitle`, `Text` (full Wikipedia plain text), `FetchedAtUtc`. Stored so new sections can be chunked later with zero network cost. Needed only for re-chunking; chunks carry their own text.
+**`FilmArticles`** (about 5,900 rows): `FilmId` (PK/FK), `SourceTitle`, `Text` (full Wikipedia plain text), `FetchedAtUtc`. Stored so new sections can be chunked later with zero network cost. Needed only for re-chunking; chunks carry their own text.
 
 `DocumentText` is built by `DocumentBuilder.Build(film)` and deliberately **omits title and year** (they hurt retrieval; see decisions). Layout, skipping empty parts:
 ```
@@ -258,6 +262,7 @@ All steps live in `CineFind.Ingest`; `Mode` selects the step. All are resumable;
 | `wiki-plots` | Films with a title and no `WikipediaFetchedAtUtc`, most-voted first: fetch plain-text article (`prop=extracts&explaintext=1&exsectionformat=wiki&redirects=1`), store in `FilmArticles`, extract Lead + Plot, chunk, replace the film's `FilmChunks` (no vectors), stamp the film. Stops cleanly on 429 and resumes next run. 250 ms between requests. |
 | `wiki-embed` | Embeds chunks with no vector or a different model, in batches of 32, checking the dimension is 768. |
 | `extras-build` | TMDB discover per original language plus optional CSV lists, writes the two files in `data/` |
+| `posters` | One-off backfill via movie/{id} for films whose PosterPath is NULL; resumable.
 
 **Sequence.**
 `extras-build` → `ingest` → `wiki-titles` → `wiki-plots` → `wiki-embed` → `ingest` again (Lead fallback).
@@ -295,11 +300,17 @@ Only films and chunks whose EmbeddingModel equals Ai:EmbeddingModel are scanned.
 ```
 
 GET /api/search?q=<text>&limit=<1-20, default 5>        (q required, max 500 chars)
-200 [ { tmdbId, title, year, score, similarity, genres[], directors[], overview, wikipediaTitle, matchedSection, matchedExcerpt } ]
+200 [ { tmdbId, title, year, score, similarity, genres[], directors[], posterPath, overview, wikipediaTitle, matchedSection, matchedExcerpt } ]
 400 application/problem+json (validation)  429 (rate limit, Retry-After)  503 (Ollama/DB unavailable)  500
 GET /health   liveness
 
 ```
+
+---
+
+## Front End
+
+wwwroot/index.html is a static page with hash routing, light/dark theme, and extension points (VIEWS, CARD_ACTIONS, api). The TMDB logo lives in wwwroot/img/tmdb-logo.svg.
 
 ---
 
@@ -369,7 +380,7 @@ Still missing: `PlotExtractor`/`Chunker` heading edge cases from the no-plot fil
 - 23 films have no Plot section (documentaries, reunions, anthologies) and ~13 have no English article; they rely on TMDB text and the Lead chunk.
 - Scene-level (`detail`) queries are weak (plot summaries rarely contain them). Queries with a large vocabulary gap ("alien on a farm" vs "Kal-El in Kansas") can miss.
 - `SearchHit.Score` is not a cosine; no abstention ("I don't know") yet.
-- No auth, CI or front-end yet.
+- No auth yet.
 - Duplicate `Title (Year)` pairs exist in the corpus; label matching uses the first by vote count.
 - Films with no English overview and no Wikipedia Lead stay unembedded and are invisible to search.
 - Rows that left the top-5,000 window are not refreshed from TMDB.
@@ -403,3 +414,5 @@ v1 (live): corpus increment, tests (done), API hardening and container, single-p
 - 2026-12-11: Phase 8.3a: /health, ProblemDetails exception handler (503 for Ollama/DB failures), config-driven CORS, rate limiter on /api/search, query validation (max 500), latency/count logging without query text, Configure<SearchOptions>, SearchHit.Similarity plus details (genres, directors, overview, wikipediaTitle, matchedSection, matchedExcerpt).
 
 - 2026-12-11: Phase 8.3b: multi-stage non-root Dockerfile, .dockerignore, compose profile app (API + Postgres, Ollama on host), HttpsRedirection switch.
+
+- 2026-12-12: Phase 8.4: static front-end (search, cards with posters, light/dark, credits with TMDB/Wikipedia attribution); Films.PosterPath + migration; --Mode=posters backfill; API returns posterPath.

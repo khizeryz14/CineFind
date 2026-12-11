@@ -290,6 +290,7 @@ public class IngestRunner(
         film.VoteCount = d.VoteCount;
         film.Tagline = d.Tagline;
         film.Overview = d.Overview ?? "";
+        film.PosterPath = d.PosterPath ?? "";
 
         film.Genres = d.Genres?.Select(g => g.Name).Distinct().ToArray() ?? [];
         film.Keywords = d.Keywords?.Keywords?.Select(k => k.Name).Distinct().ToArray() ?? [];
@@ -314,7 +315,7 @@ public class IngestRunner(
 
     // RETRY HANDLING
 
-    private static async Task<T> ExecuteWithRetryAsync<T>(Func<Task<T>> operation, CancellationToken ct)
+    internal static async Task<T> ExecuteWithRetryAsync<T>(Func<Task<T>> operation, CancellationToken ct)
     {
         for (int attempt = 1; ; attempt++)
         {

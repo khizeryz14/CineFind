@@ -9,6 +9,9 @@
 # eval samples
 /eval/wiki-samples/
 
+# TMDb logo
+/wwwroot/img/tmdb-logo.svg
+
 # User-specific files
 *.rsuser
 *.suo

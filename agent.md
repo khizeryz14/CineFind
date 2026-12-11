@@ -101,6 +101,8 @@ dotnet run -- --Mode=wiki-plots               # add: --Plots:Limit=20 for
 
 dotnet run -- --Mode=wiki-embed
 
+dotnet run -- --Mode=posters   # one-off poster backfill
+
 cd ..
 
 dotnet run --project CineFind.Eval -- eval/golden.json            # Eval__Split=tune|test, Eval__Diagnose=true
@@ -186,6 +188,8 @@ Unit tests run on the laptop (no GPU/DB needed). Everything that touches Postgre
 - A default interface method that throws hides missing implementations; keep interfaces abstract.
 
 - Official aspnet images have no curl and listen on 8080. A default-on HTTPS redirect warns in HTTP-only containers.
+
+- New TMDB-derived columns need a backfill mode: the 30-day fresh-skip means normal ingest does not refetch existing rows.
 
 ## 11. Facts that may be stale: verify before relying on them
 

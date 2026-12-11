@@ -43,6 +43,7 @@ builder.Services.AddTransient<WikipediaRunner>();
 builder.Services.AddTransient<IngestRunner>();
 builder.Services.AddTransient<ChunkRunner>();
 builder.Services.AddTransient<ExtrasRunner>();
+builder.Services.AddTransient<PosterRunner>();
 
 using var host = builder.Build();
 using var cts = new CancellationTokenSource();
@@ -72,7 +73,10 @@ switch (mode)
         break;
     case "extras-build":
         await scope.ServiceProvider.GetRequiredService<ExtrasRunner>().RunAsync(cts.Token);
-        break;        
+        break;
+    case "posters":
+        await scope.ServiceProvider.GetRequiredService<PosterRunner>().RunAsync(cts.Token);
+        break;            
     default:
         await scope.ServiceProvider.GetRequiredService<IngestRunner>().RunAsync(cts.Token);
         break;
