@@ -26,7 +26,7 @@ Kzz, final-year CS student. Strong in MERN/Next.js/TypeScript; learned C#/.NET t
 
 ## 3. Hard constraints
 
-1. **Free or near-free** infrastructure only. No paid services; no Azure signup (the 30-day credit clock is reserved for a later project).
+1. **Free or near-free** infrastructure only. No paid services; no Azure signup (the 30-day credit clock is reserved for a later project). An Azure free account exists (created Dec 2026); its $200 credit lapses after 30 days. Stay inside always-free grants and never put the DB string in chat or files.
 
 2. **No model training or fine-tuning**, no large embedding models (keep to small/medium models runnable on 12 GB; embeddinggemma is the choice).
 
@@ -141,9 +141,9 @@ Unit tests run on the laptop (no GPU/DB needed). Everything that touches Postgre
 
 **8.4 Front-end (DONE).** One static `index.html` (no build step; vanilla JS, or a CDN library pinned to an exact version) served from the API (`wwwroot` + `UseDefaultFiles`/`UseStaticFiles`). A search box, example queries, result cards (poster if available, title/year, genres, director, matched excerpt with a link to the Wikipedia source and CC BY-SA note), loading/empty/error states, responsive and light/dark, a credits view with the TMDB notice + logo and Wikipedia attribution. No API keys in the page.
 
-**8.5 CI/CD (GitHub Actions).** Jobs: restore+build+test; integration job with a `pgvector/pgvector:pg17` service container (fake embedder; no GPU on runners); docker build; deploy only on `main`. **Verify and pin current action versions** (an earlier plan used `actions/checkout@v6` and `actions/setup-dotnet@v5` because v4 ran on Node 20, which GitHub removed from runners in Sept 2026). The GPU eval is **not** part of CI: run it locally and record results in `RESULTS.md`. EF migrations at deploy time via a migration bundle (needs `dotnet restore` first and `--force` on a fresh runner; placeholder config values may be needed because EF tooling builds the host).
+**8.5 CI/CD (DONE).** Jobs: restore+build+test; integration job with a `pgvector/pgvector:pg17` service container (fake embedder; no GPU on runners); docker build; deploy only on `main`. **Verify and pin current action versions** (an earlier plan used `actions/checkout@v6` and `actions/setup-dotnet@v5` because v4 ran on Node 20, which GitHub removed from runners in Sept 2026). The GPU eval is **not** part of CI: run it locally and record results in `RESULTS.md`. EF migrations at deploy time via a migration bundle (needs `dotnet restore` first and `--force` on a fresh runner; placeholder config values may be needed because EF tooling builds the host).
 
-**8.6 Deployment (open decision).** The API must embed each query. Free hosts have no GPU; options to evaluate: (a) run Ollama with `embeddinggemma` on CPU alongside the API (the model is small; feasibility on free tiers is **unverified**); (b) run the API on the owner's desktop behind a tunnel (e.g. Cloudflare Tunnel) for test users; (c) a free hosted embedding provider (check current free tiers and terms; any change of model means re-embedding everything and re-running eval). Database: hosted Postgres with pgvector (Neon supports pgvector as far as known; **verify** current free-tier limits). Estimated sizes: chunk vectors ~27.4k x 768 x 4 B (about 85 MB) + film vectors + chunk text; `FilmArticles` holds raw articles (up to a few hundred MB) and is only needed for re-chunking, so **exclude it from the deployed database** (or load only `Films` and `FilmChunks`). Record the choice as a decision entry.
+**8.6 Deployment (DONE).** The API must embed each query. Database: hosted Postgres with pgvector. Estimated sizes: chunk vectors ~27.4k x 768 x 4 B (about 85 MB) + film vectors + chunk text; `FilmArticles` holds raw articles (up to a few hundred MB) and is only needed for re-chunking, so **exclude it from the deployed database** (or load only `Films` and `FilmChunks`). Record the choice as a decision entry. Decided in D-43; runbook in docs/DEPLOY.md
 
 **8.7 Documentation and credits.** Keep README/DECISIONS/RESULTS current; add a LICENSE; credits page text per section 3.5; a short architecture note in the README for the front-end and deployment once they exist; an eval table in the README.
 
@@ -191,9 +191,23 @@ Unit tests run on the laptop (no GPU/DB needed). Everything that touches Postgre
 
 - New TMDB-derived columns need a backfill mode: the 30-day fresh-skip means normal ingest does not refetch existing rows.
 
+- Container Apps ingress needs allowInsecure: false in the YAML.
+
+- Git Bash rewrites Azure IDs unless MSYS_NO_PATHCONV=1.
+
+- Secret changes need a new revision (--revision-suffix).
+
+- The Npgsql string must be key=value; a bad one gives a plain 500.
+
+- The stock ollama/ollama image is 3.88 GB because of GPU backends: use deploy/ollama/Dockerfile.
+
+- A new managed identity needs about 60 s before role assignment.
+
 ## 11. Facts that may be stale: verify before relying on them
 
 Wikimedia rate limits and token procedure; TMDB terms (attribution text, refresh window, image usage); Ollama model tags (`embeddinggemma` vs newer names) and prefix formats; Neon (or other host) pgvector support and size limits; GitHub Actions versions and Node runtime support; Letterboxd terms; whether embeddinggemma is adequate for Hindi/Urdu/Roman-script queries; the `Search`/`Ai` options being registered in the API.
+
+Azure free-grant sizes and ACR Standard being free, Neon Free limits, the Container Apps scale-down cool-down.
 
 ## 12. Handoff protocol
 

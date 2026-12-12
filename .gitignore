@@ -6,6 +6,9 @@
 # dotenv files
 .env
 
+# coding agent files
+/agent.md
+
 # eval samples
 /eval/wiki-samples/
 
@@ -486,3 +489,5 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+cinefind.dump
+app.generated.yaml

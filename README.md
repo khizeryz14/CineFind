@@ -2,8 +2,7 @@
 
 Semantic film search ("what's that movie?"). Describe a half-remembered plot, mood or scene in plain language and get ranked matches from a corpus of about 5,000 films. Built on **.NET 10**, **PostgreSQL + pgvector** and local embedding models served by **Ollama**. Everything runs on free resources.
 
-> **Status (Dec 2026):** Corpus increment done; golden v3 (145 queries); test suite in place (Phase 8.2). See D-29 to D-37. See [Roadmap](#roadmap), [docs/DECISIONS.md](docs/DECISIONS.md) (why things are the way they are) and [agent.md](agent.md) (instructions for AI coding agents).
->
+> **Status (Dec 2026):** Deployed (Phase 8.6): Azure Container Apps + Neon, see [docs/DEPLOY.md](docs/DEPLOY.md) and D-43.. See [Roadmap](#roadmap), [docs/DECISIONS.md](docs/DECISIONS.md) (why things are the way they are).
 > This document describes the system as built. Where something is *intended but should be checked against the code*, it says **(verify)**.
 
 ## Contents
@@ -84,9 +83,11 @@ CineFind/
 ├──.github/workflows/ci.yml       build, test, docker build, GHCR push
 ├── CineFind.slnx
 ├── docker-compose.yml            Postgres + pgvector (pgvector/pgvector:pg17, host port 5433)
-├── agent.md                      instructions for AI coding agents
-├── docs/DECISIONS.md             decision log (append-only)
+├── docs/
+│    ├── DECISIONS.md              decision log (append-only)
+│    ├── DEPLOY.md            
 ├── Dockerfile
+├── deploy/ollama/Dockerfile      slim CPU-only Ollama image with embeddinggemma baked in
 ├── eval/
 │   ├── golden.json               145 labelled queries (type, optional split)
 │   ├── RESULTS.md                experiment log
@@ -185,6 +186,12 @@ docker compose --profile app exec api id -u      # expect a non-zero number (non
 docker compose --profile app logs api --tail 20  # no query text in logs
 docker compose --profile app down                # keeps pgdata
 ```
+---
+
+## Deployment
+Live demo: https://cinefind.purplesand-ad7b1756.southeastasia.azurecontainerapps.io/ (scale-to-zero: the first request after idle is slow while the container starts).
+
+Azure Container Apps (Consumption, Southeast Asia): one app, two containers sharing localhost. `api` (image built by CI, from GHCR) and `ollama` (CPU-only, `embeddinggemma` baked in, private ACR). Database: Neon Free (Postgres 17 + pgvector, Singapore). Free hosts have no GPU, so queries are embedded on CPU (about 0.1 s warm); the eval is identical to GPU (RESULTS 13). Runbook: [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ---
 
@@ -387,10 +394,11 @@ Still missing: `PlotExtractor`/`Chunker` heading edge cases from the no-plot fil
 - Duplicate `Title (Year)` pairs exist in the corpus; label matching uses the first by vote count.
 - Films with no English overview and no Wikipedia Lead stay unembedded and are invisible to search.
 - Rows that left the top-5,000 window are not refreshed from TMDB.
+- Hosted on free tiers: the first request after idle is slow (container start and model load); Neon Free is 1 GB; per-IP rate limiting behind the Azure ingress depends on forwarded headers (unverified).
 
 ## Roadmap
 
-v1 (live): CI/CD, deployment, attribution page, documentation. v2: FindSimilar, TasteMatch (Letterboxd/IMDb CSV taste profiles), LLM filter extraction ("mood finder"), cited Q&A with spoiler-safe mode. Detail and acceptance criteria: [agent.md](agent.md).
+v1 (live): documentation remaining. v2: FindSimilar, TasteMatch (Letterboxd/IMDb CSV taste profiles), LLM filter extraction ("mood finder"), cited Q&A with spoiler-safe mode.
 
 ## Licensing and attribution
 
@@ -421,3 +429,5 @@ v1 (live): CI/CD, deployment, attribution page, documentation. v2: FindSimilar, 
 - 2026-12-12: Phase 8.4: static front-end (search, cards with posters, light/dark, credits with TMDB/Wikipedia attribution); Films.PosterPath + migration; --Mode=posters backfill; API returns posterPath.
 
 - 2026-12-12: Phase 8.5 (tag `phase8-5`): GitHub Actions CI (`ci.yml`): restore/build/test with Testcontainers, skip-guard, Docker build + `/health` smoke test, GHCR push on `main`. Actions pinned: checkout v7, setup-dotnet v6, docker setup-buildx v4, login v4, metadata v6, build-push v7. Migration bundle deferred to 8.6 (D-42).
+
+- 2026-12-13: Phase 8.6 (tag `phase8-6`): deployed. Azure Container Apps (API + CPU Ollama sidecar, scale-to-zero, Southeast Asia) + Neon Free (Singapore). Slim Ollama image (`deploy/ollama/Dockerfile`, 646 MB compressed), runbook `docs/DEPLOY.md`, D-43. Eval on CPU identical to GPU (RESULTS 13). Deploy is manual (no CD job).

@@ -115,6 +115,23 @@ Model: `embeddinggemma`, digest `85462619ee72` (gemma3 architecture, 307.58M par
 - 0 films have an empty English overview, so the Wikipedia-Lead fallback never ran; untested end to end.
 - Corpus: ‹films› films, ‹chunks› chunks, all on embeddinggemma, 0 without a vector.
 
+## 4. Deployment checks (golden v3, Combined, gemma, w=0.04)
+Embedder only; DB unchanged. Ollama 0.40.12, `embeddinggemma` digest `85462619ee72`.
+
+| id | embedder | top-1 | top-5 | top-10 | recall@50 | MRR@10 | verdict |
+|---|---|---|---|---|---|---|---|
+| 13a | GPU (desktop container) | 76.6 (111/145) | 89.0 | 89.7 | 95.2 | 0.818 | = 12a |
+| 13b | CPU, 2 CPUs, full image | 76.6 (111/145) | 89.0 | 89.7 | 95.2 | 0.818 | identical to GPU |
+| 13c | CPU, slim image (deployed) | 76.6 (111/145) | 89.0 | 89.7 | 95.2 | 0.818 | identical; tune/test splits not recorded |
+
+| measurement | value |
+|---|---|
+| CPU embed, 2 CPUs: cold / warm | 1.6-2.4 s / 0.08-0.13 s |
+| Ollama memory with model loaded | 659 MiB |
+| Image: full / slim (compressed) | 3.88 GB / 646 MB |
+| Neon Free exact scan (32k chunks), server time | 451 ms first, 219-236 ms warm |
+| DB at deploy | 5,924 films, 32,036 chunks, 5,924 embedded |
+
 ## Known weaknesses (current)
 - 3 of 120 queries miss the top 50: *Superman (1978)* (vocabulary gap), *Oldboy* and *Dogville* (scene-level).
 - `detail` and `meta` queries number only 7 and 6. Fame buckets are coarse.
