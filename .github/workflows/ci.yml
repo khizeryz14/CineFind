@@ -107,3 +107,42 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
+
+  # Deploys the image just pushed (sha-<7 chars>) to the Container App. Main only; passwordless (OIDC).
+  deploy:
+    needs: docker
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: azure/login@v3
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Update the api container image
+        shell: bash
+        run: |
+          az extension add --name containerapp --upgrade -y
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}:sha-${GITHUB_SHA::7}"
+          echo "Deploying $IMAGE"
+          az containerapp update -n cinefind -g cinefind-rg --container-name api --image "$IMAGE" --query properties.provisioningState -o tsv
+          echo "FQDN=$(az containerapp show -n cinefind -g cinefind-rg --query properties.configuration.ingress.fqdn -o tsv)" >> "$GITHUB_ENV"
+
+      # A real search proves API + Ollama sidecar + Neon end to end (the replica scales up from zero, so allow time).
+      # Fixed test phrase only; only the HTTP status is printed.
+      - name: Smoke test (search)
+        shell: bash
+        run: |
+          for i in $(seq 1 12); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 60 "https://$FQDN/api/search?q=a+thief+enters+dreams+to+plant+an+idea&limit=1" || true)
+            echo "attempt $i: HTTP $code"
+            if [ "$code" = "200" ]; then exit 0; fi
+            sleep 10
+          done
+          exit 1
