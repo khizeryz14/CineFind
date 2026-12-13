@@ -193,6 +193,8 @@ Live demo: https://cinefind.purplesand-ad7b1756.southeastasia.azurecontainerapps
 
 Azure Container Apps (Consumption, Southeast Asia): one app, two containers sharing localhost. `api` (image built by CI, from GHCR) and `ollama` (CPU-only, `embeddinggemma` baked in, private ACR). Database: Neon Free (Postgres 17 + pgvector, Singapore). Free hosts have no GPU, so queries are embedded on CPU (about 0.1 s warm); the eval is identical to GPU (RESULTS 13). Runbook: [docs/DEPLOY.md](docs/DEPLOY.md).
 
+Pushes to main deploy automatically (CI job deploy: OIDC login, image update, search smoke test).
+
 ---
 
 ## Configuration reference
@@ -431,3 +433,5 @@ v1 (live): documentation remaining. v2: FindSimilar, TasteMatch (Letterboxd/IMDb
 - 2026-12-12: Phase 8.5 (tag `phase8-5`): GitHub Actions CI (`ci.yml`): restore/build/test with Testcontainers, skip-guard, Docker build + `/health` smoke test, GHCR push on `main`. Actions pinned: checkout v7, setup-dotnet v6, docker setup-buildx v4, login v4, metadata v6, build-push v7. Migration bundle deferred to 8.6 (D-42).
 
 - 2026-12-13: Phase 8.6 (tag `phase8-6`): deployed. Azure Container Apps (API + CPU Ollama sidecar, scale-to-zero, Southeast Asia) + Neon Free (Singapore). Slim Ollama image (`deploy/ollama/Dockerfile`, 646 MB compressed), runbook `docs/DEPLOY.md`, D-43. Eval on CPU identical to GPU (RESULTS 13). Deploy is manual (no CD job).
+
+- 2026-12-14: CD: `deploy` job in `ci.yml` (OIDC login as a dedicated managed identity, `az containerapp update` of the api image to the just-built `sha-<7>`, search smoke test); D-44, `docs/DEPLOY.md`. Ollama image, data and migrations remain manual.

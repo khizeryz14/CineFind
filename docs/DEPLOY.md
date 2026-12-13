@@ -106,7 +106,7 @@ A secret change only applies to a **new revision**, hence `--revision-suffix` on
 ## Routine operations
 
 ```bash
-# Deploy a new API build (CI pushes ghcr.io/<owner>/<repo>:sha-<short> on every push to main; deploy is manual)
+# Manual deploy or rollback (normal deploys are automatic, see below)
 az containerapp update -n cinefind -g cinefind-rg --container-name api --image ghcr.io/$REPO:sha-<short>
 
 # Logs (errors only; search text is never logged)
@@ -117,6 +117,22 @@ az containerapp logs show -n cinefind -g cinefind-rg --container ollama --type c
 - **Data refresh** (after a re-ingest or re-embed on the desktop): dump as above and restore into an empty Neon database, then update the secret. Re-embedding changes vectors, so run the full eval first (agent.md section 5).
 - **Schema changes:** apply EF migrations to Neon from the desktop (`dotnet ef database update -p CineFind.Core -s CineFind.Api --connection "<direct string>"`; not yet exercised) before deploying code that needs them.
 - **Stop everything:** `az group delete -n cinefind-rg` (removes the app, registry and identity; the Neon project is separate).
+
+## Continuous deployment
+Every push to `main` that passes `test` and `docker` runs the `deploy` job in `ci.yml`: `azure/login@v3` (OIDC, no stored credentials) as `cinefind-deployer`, then `az containerapp update --container-name api --image ghcr.io/<owner>/<repo>:sha-<7>`, then a fixed-phrase `/api/search` smoke test that must return 200 (up to 12 tries, because the replica scales up from zero). Only the api image is deployed automatically. The Ollama image, secrets, scale settings, data and schema migrations stay manual.
+
+One-time setup:
+```bash
+export MSYS_NO_PATHCONV=1
+az identity create -g cinefind-rg -n cinefind-deployer -l southeastasia
+DPID=$(az identity show -g cinefind-rg -n cinefind-deployer --query principalId -o tsv)
+az identity federated-credential create -g cinefind-rg --identity-name cinefind-deployer --name github-production --issuer https://token.actions.githubusercontent.com --subject 'repo:<owner>@<ownerId>/<repo>@<repoId>:environment:production' --audiences api://AzureADTokenExchange
+sleep 60
+az role assignment create --assignee-object-id $DPID --assignee-principal-type ServicePrincipal --role Contributor --scope $(az group show -n cinefind-rg --query id -o tsv)
+```
+GitHub repository secrets: `AZURE_CLIENT_ID` (the identity's client id), `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`. The `production` environment is created on the first run.
+
+The federated-credential **subject must use the numeric-ID form** shown above. The classic `repo:owner/repo:...` form fails with AADSTS700213. The error message prints the exact subject GitHub sent, so copy it from there.
 
 ## Costs and limits (verified Dec 2026 unless marked)
 
