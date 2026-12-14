@@ -1,5 +1,12 @@
 # CineFind
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/CineFind-dark.svg">
+    <img alt="CineFind" src="docs/img/CineFind.svg" height="64">
+  </picture>
+</p>
+
 Semantic film search ("what's that movie?"). Describe a half-remembered plot, mood or scene in plain language and get ranked matches from a corpus of about 5,900 films. Built on **.NET 10**, **PostgreSQL + pgvector** and local embedding models served by **Ollama**. Everything runs on free resources.
 
 **Live demo:** https://cinefind.purplesand-ad7b1756.southeastasia.azurecontainerapps.io/ (free tier, scale-to-zero: the first request after idle is slow).

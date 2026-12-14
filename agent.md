@@ -6,9 +6,7 @@ Read this file, then `README.md` (what exists and how to run it), then `docs/DEC
 
 CineFind is a semantic film search service ("what's that movie?"): .NET 10 Web API + PostgreSQL/pgvector + embeddings from Ollama (`embeddinggemma`, 768-d). About 5,039 TMDB films, each with a film-level vector and about 5.4 Wikipedia Lead/Plot chunk vectors (27.4k chunks). Search = exact cosine scan, `min(film distance, best chunk distance)`, fixed pool of 50, then rerank by `(1 - distance) + 0.04 * log10(votes)`. Evaluated on a 120-query golden set: top-1 85.8%, top-5 95.8%, recall@50 97.5%, MRR@10 0.902 (test split 0.893). The retrieval core is done. What remains is productizing it (v1) and extending it (v2).
 
-## 2. The person you are working with
-
-Kzz, final-year CS student. Strong in MERN/Next.js/TypeScript; learned C#/.NET through two projects; this is a portfolio project meant to be hireable-looking, with about 1 hour per day available. Working preferences, which override your defaults:
+## 2. Working preferences, which override your defaults:
 
 - **Concise, targeted answers.** No syntax lectures; he knows C#, OOP, collections, async, EF Core basics, REST, JWT, SignalR, Docker, GitHub Actions at a working level.
 
