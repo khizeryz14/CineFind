@@ -32,6 +32,8 @@ public class TmdbClient(HttpClient http)
     public async Task<SearchPage> SearchMovieAsync(string title, CancellationToken ct = default) =>
         (await http.GetFromJsonAsync<SearchPage>(
             $"search/movie?query={Uri.EscapeDataString(title)}&include_adult=false&language=en-US&page=1", Json, ct))!;        
+    public async Task<FranchiseInfo> GetFranchiseAsync(int tmdbId, CancellationToken ct = default) =>
+    (await http.GetFromJsonAsync<FranchiseInfo>($"movie/{tmdbId}?language=en-US", Json, ct))!;        
 }
 
 public record DiscoverPage(int Page, int TotalPages, List<DiscoverItem> Results);
@@ -42,7 +44,7 @@ public record MovieDetails(
     string? ReleaseDate, int? Runtime, string? Tagline, string? Overview,
     double VoteAverage, int VoteCount,
     List<NamedItem> Genres, Credits Credits, KeywordsBlock Keywords, ExternalIds ExternalIds,
-    string? PosterPath = null);
+    string? PosterPath = null, CollectionInfo? BelongsToCollection = null);
 
 public record NamedItem(int Id, string Name);
 public record Credits(List<CastMember> Cast, List<CrewMember> Crew);
@@ -54,3 +56,5 @@ public record ExternalIds(string? ImdbId, string? WikidataId);
 public record SearchItem(int Id, string Title, string? OriginalTitle, string? ReleaseDate, int VoteCount);
 public record SearchPage(List<SearchItem> Results);
 public record FindResult(List<SearchItem> MovieResults);
+public record CollectionInfo(int Id, string Name);
+public record FranchiseInfo(CollectionInfo? BelongsToCollection);

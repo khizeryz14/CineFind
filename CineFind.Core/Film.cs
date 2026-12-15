@@ -20,6 +20,8 @@ public class Film
     public string[] Directors { get; set; } = [];
     public string[] LeadCast { get; set; } = [];
     public string? WikidataId { get; set; }
+    public int? FranchiseId { get; set; }      // TMDB collection id; null = not fetched, 0 = TMDB lists none
+    public string? FranchiseName { get; set; }
     public string? PosterPath { get; set; }   // TMDB poster path, e.g. "/abc.jpg"; null = none or not fetched yet
     public string DocumentText { get; set; } = "";   // exactly what was embedded
     public string DocumentHash { get; set; } = "";   // skip re-embedding unchanged text

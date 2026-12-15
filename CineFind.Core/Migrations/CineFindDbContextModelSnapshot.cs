@@ -58,6 +58,12 @@ namespace CineFind.Core.Migrations
                     b.Property<DateTime>("FetchedAtUtc")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<int?>("FranchiseId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("FranchiseName")
+                        .HasColumnType("text");
+
                     b.PrimitiveCollection<string[]>("Genres")
                         .IsRequired()
                         .HasColumnType("text[]");

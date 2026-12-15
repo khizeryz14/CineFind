@@ -50,6 +50,17 @@ builder.Services.AddRateLimiter(o =>
             });
     });
 
+        // Typeahead fires a request per pause in typing, so it gets a much larger budget than search.
+    o.AddPolicy("lookup", ctx =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            ctx.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = 120,
+                Window = TimeSpan.FromSeconds(60),
+                QueueLimit = 0
+    }));
+
     o.OnRejected = async (ctx, ct) =>
     {
         var seconds = ctx.Lease.TryGetMetadata(MetadataName.RetryAfter, out var retry)
@@ -71,6 +82,8 @@ builder.Services.AddSingleton<IEmbeddingGenerator<string, Embedding<float>>>(sp 
     return new OllamaApiClient(new Uri(ai.OllamaUrl), ai.EmbeddingModel);
 });
 builder.Services.AddScoped<IFilmSearchService, FilmSearchService>();
+builder.Services.Configure<TasteOptions>(builder.Configuration.GetSection("Taste"));
+builder.Services.AddScoped<ITasteService, TasteService>();
 
 var app = builder.Build();
 

@@ -291,6 +291,8 @@ public class IngestRunner(
         film.Tagline = d.Tagline;
         film.Overview = d.Overview ?? "";
         film.PosterPath = d.PosterPath ?? "";
+        film.FranchiseId = d.BelongsToCollection?.Id ?? 0;
+        film.FranchiseName = d.BelongsToCollection?.Name;
 
         film.Genres = d.Genres?.Select(g => g.Name).Distinct().ToArray() ?? [];
         film.Keywords = d.Keywords?.Keywords?.Select(k => k.Name).Distinct().ToArray() ?? [];
