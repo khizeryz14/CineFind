@@ -32,12 +32,15 @@ public sealed class FakeSearch : IFilmSearchService
 public sealed class ApiFactory : WebApplicationFactory<Program>
 {
     public FakeSearch Search { get; } = new();
+    public FakeTaste Taste { get; } = new();
 
     protected override void ConfigureWebHost(IWebHostBuilder builder) =>
         builder.ConfigureTestServices(s =>
         {
             s.RemoveAll<IFilmSearchService>();
             s.AddSingleton<IFilmSearchService>(Search);
+            s.RemoveAll<ITasteService>();
+            s.AddSingleton<ITasteService>(Taste);
             s.Configure<CineFind.Api.RateLimitSettings>(o => o.PermitLimit = 10_000);
         });
 }

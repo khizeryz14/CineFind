@@ -255,7 +255,8 @@ Configuration is .NET `IConfiguration`: user-secrets, environment variables (`Se
 | `HttpsRedirection` | `true` | Api | redirect HTTP requests to HTTPS (off in containers) |
 | `Search:IncludeDetails` | `false` | Api | include extra film details in search results (forced on by the API; Eval leaves it off) |
 | `ASPNETCORE_FORWARDEDHEADERS_ENABLED` | unset | Api | set to `true` behind a proxy so the rate limiter sees the client IP (set on Azure; effect unverified) |
-
+| `Taste:PopularityWeight` | `0.02` | Api, Eval | small popularity bias for TasteMatch
+| `Taste:MaxSeeds` | `4` | Api, Eval | max movies allowed as seeds
 ---
 
 ## Data model
@@ -263,7 +264,7 @@ Configuration is .NET `IConfiguration`: user-secrets, environment variables (`Se
 Three tables (EF Core code-first; vectors via `Pgvector.EntityFrameworkCore` 0.3.0; every `DbContext` must call `UseNpgsql(..., o => o.UseVector())`).
 
 **`Films`** (about 5,900 rows)
-`Id`, `TmdbId` (unique), `Title`, `OriginalTitle`, `Year`, `RuntimeMinutes`, `OriginalLanguage`, `VoteAverage`, `VoteCount`, `Tagline`, `Overview`, `Genres[]`, `Keywords[]`, `Directors[]`, `LeadCast[]` (top 8), `PosterPath` (null -> not fetched, "" -> TMDB doesn't have), `Collections[]`, `WikidataId`, `WikipediaTitle`, `WikipediaFetchedAtUtc`, `DocumentText`, `DocumentHash` (SHA-256 of `DocumentText`), `EmbeddingModel`, `Embedding vector(768)` (HNSW, cosine), `FetchedAtUtc`.
+`Id`, `TmdbId` (unique), `Title`, `OriginalTitle`, `Year`, `RuntimeMinutes`, `OriginalLanguage`, `VoteAverage`, `VoteCount`, `Tagline`, `Overview`, `Genres[]`, `Keywords[]`, `Directors[]`, `LeadCast[]` (top 8), `PosterPath` (null -> not fetched, "" -> TMDB doesn't have), `Collections[]`, `WikidataId`, `FranchiseId` (null = not fetched, 0 = none), `FranchiseName`, `WikipediaTitle`, `WikipediaFetchedAtUtc`, `DocumentText`, `DocumentHash` (SHA-256 of `DocumentText`), `EmbeddingModel`, `Embedding vector(768)` (HNSW, cosine), `FetchedAtUtc`.
 
 **`FilmChunks`** (about 32k rows): `Id`, `FilmId` (FK, cascade), `Section` (`Lead` or `Plot`), `ChunkIndex`, `Text`, `TextHash`, `EmbeddingModel`, `Embedding vector(768)` (HNSW, cosine). Unique `(FilmId, Section, ChunkIndex)`.
 
@@ -297,6 +298,7 @@ All steps live in `CineFind.Ingest`; `Mode` selects the step. All are resumable;
 | `wiki-embed` | Embeds chunks with no vector or a different model, in batches of 32, checking the dimension is 768. |
 | `extras-build` | TMDB discover per original language plus optional CSV lists; writes `data/extra-ids.json` and `data/extras-unresolved.txt`. |
 | `posters` | One-off backfill via `movie/{id}` for films whose `PosterPath` is NULL; resumable. New and refreshed films get it during normal ingest. |
+`franchise` | One-off backfill of TMDB collection ids; resumable.
 
 **Sequence.**
 `extras-build` → `ingest` → `wiki-titles` → `wiki-plots` → `wiki-embed` → `ingest` again (Lead fallback).
@@ -329,6 +331,8 @@ Only films and chunks whose `EmbeddingModel` equals `Ai:EmbeddingModel` are scan
 
 ## API
 
+**Search**
+
 `CineFind.Api` (controllers). Registers `CineFindDbContext`, the Ollama embedder (`IEmbeddingGenerator<string, Embedding<float>>`), `IFilmSearchService` and the `Search`/`Ai` options.
 
 ```
@@ -337,8 +341,18 @@ GET /api/search?q=<text>&limit=<1-20, default 5>        (q required, max 500 cha
 400 application/problem+json (validation)  429 (rate limit, Retry-After)  503 (Ollama/DB unavailable)  500
 GET /health   liveness only (needs neither the DB nor Ollama)
 ```
-
 Rate limit: fixed window per client IP (default 30 requests per 60 s). Logs carry result count and latency only, never the query text.
+
+**TasteMatch**
+
+```
+GET /api/taste?ids=<1-4 tmdb ids>&limit=<1-20, default 10>&excludeFranchise=<default true>
+200 [ { tmdbId, title, year, score, similarity, genres[], directors[], posterPath, overview, wikipediaTitle, becauseTmdbId, becauseTitle, sharedGenres[], sharedDirectors[], sharedKeywords[] } ]
+400 (bad/unknown ids)  422 (seeds cancel out)
+GET /api/films/lookup?title=<text>&limit=<1-15, default 8>   (embedded films only, for the seed picker)
+```
+
+
 
 ---
 
@@ -462,3 +476,4 @@ v1 is live; remaining: 8.7 documentation polish. v2: FindSimilar, TasteMatch (Le
 - 2026-12-14: CD: `deploy` job in `ci.yml` (OIDC login as a dedicated managed identity, `az containerapp update` of the api image to the just-built `sha-<7>`, search smoke test); D-44, `docs/DEPLOY.md`. Ollama image, data and migrations remain manual.
 - 2026-12-14: Phase 8.7 (tag `phase8-7`): MIT LICENSE; README refreshed (headline results on golden v3, full data sequence in Quick start, Deployment and Front end sections, CI/CD, licensing of data and models). The migration bundle from the 8.5 plan was not built: schema changes are applied with `dotnet ef database update --connection` (untested, see DEPLOY.md).
 - 2026-12-15: Phase 8.7b (tag phase8-7): SVG-logos added in `docs\img`. README updated to display logo. Front-end fully redesigned for a sleek, modern, minimalistic look with the new logos.
+- 2026-12-16: Phase 9a (tag phase9a): TasteMatch API (/api/taste, /api/films/lookup), Films.FranchiseId/FranchiseName + migration, --Mode=franchise backfill, franchise-aware exclusion; D-45.
