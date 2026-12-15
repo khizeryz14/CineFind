@@ -11,7 +11,7 @@ Semantic film search ("what's that movie?"). Describe a half-remembered plot, mo
 
 **Live demo:** https://cinefind.purplesand-ad7b1756.southeastasia.azurecontainerapps.io/ (free tier, scale-to-zero: the first request after idle is slow).
 
-> **Status (Dec 2026):** v1 is live (Phases 8.1 to 8.6, automatic deploy via D-44). Remaining: README/docs polish (8.7). See [Roadmap](#roadmap), [docs/DECISIONS.md](docs/DECISIONS.md) (why things are the way they are), [docs/DEPLOY.md](docs/DEPLOY.md) (deployment runbook) and [agent.md](agent.md) (instructions for AI coding agents). MIT licensed.
+> **Status (Dec 2026):** v1 is live (Phases 8.1 to 8.6, automatic deploy via D-44). Remaining: README/docs polish (8.7). See [Roadmap](#roadmap), [docs/DECISIONS.md](docs/DECISIONS.md) (why things are the way they are) and [docs/DEPLOY.md](docs/DEPLOY.md) (deployment runbook). MIT licensed.
 >
 > This document describes the system as built. Where something is *intended but should be checked against the code*, it says **(verify)**.
 
@@ -101,7 +101,6 @@ CineFind/
 ├── .github/workflows/ci.yml      build, test, docker build, GHCR push, deploy
 ├── CineFind.slnx
 ├── LICENSE                       MIT
-├── agent.md                      instructions for AI coding agents
 ├── docker-compose.yml            Postgres + pgvector (pgvector/pgvector:pg17, host port 5433); profile `app` adds the API
 ├── Dockerfile                    API image (multi-stage, non-root)
 ├── deploy/ollama/Dockerfile      slim CPU-only Ollama image with embeddinggemma baked in
@@ -430,7 +429,7 @@ Still missing: `PlotExtractor`/`Chunker` heading edge cases from the no-plot fil
 
 ## Roadmap
 
-v1 is live; remaining: 8.7 documentation polish. v2: FindSimilar, TasteMatch (Letterboxd/IMDb CSV taste profiles), LLM filter extraction ("mood finder", `qwen3:8b`), cited Q&A with spoiler-safe mode. Detail and acceptance criteria: [agent.md](agent.md).
+v1 is live; remaining: 8.7 documentation polish. v2: FindSimilar, TasteMatch (Letterboxd/IMDb CSV taste profiles), LLM filter extraction ("mood finder", `qwen3:8b`), cited Q&A with spoiler-safe mode.
 
 ## Licensing and attribution
 
@@ -462,3 +461,4 @@ v1 is live; remaining: 8.7 documentation polish. v2: FindSimilar, TasteMatch (Le
 - 2026-12-13: Phase 8.6 (tag `phase8-6`): deployed. Azure Container Apps (API + CPU Ollama sidecar, scale-to-zero, Southeast Asia) + Neon Free (Singapore). Slim Ollama image (`deploy/ollama/Dockerfile`, 646 MB compressed), runbook `docs/DEPLOY.md`, D-43. Eval on CPU identical to GPU (RESULTS 13). Deploy is manual (no CD job).
 - 2026-12-14: CD: `deploy` job in `ci.yml` (OIDC login as a dedicated managed identity, `az containerapp update` of the api image to the just-built `sha-<7>`, search smoke test); D-44, `docs/DEPLOY.md`. Ollama image, data and migrations remain manual.
 - 2026-12-14: Phase 8.7 (tag `phase8-7`): MIT LICENSE; README refreshed (headline results on golden v3, full data sequence in Quick start, Deployment and Front end sections, CI/CD, licensing of data and models). The migration bundle from the 8.5 plan was not built: schema changes are applied with `dotnet ef database update --connection` (untested, see DEPLOY.md).
+- 2026-12-15: Phase 8.7b (tag phase8-7): SVG-logos added in `docs\img`. README updated to display logo. Front-end fully redesigned for a sleek, modern, minimalistic look with the new logos.
