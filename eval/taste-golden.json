@@ -1,0 +1,127 @@
+[
+  {
+    "seeds": ["Inception (2010)"],
+    "acceptable": ["Interstellar (2014)", "The Prestige (2006)", "Memento (2000)", "Shutter Island (2010)", "Tenet (2020)", "The Matrix (1999)"],
+    "type": "single", "split": "tune"
+  },
+  {
+    "seeds": ["The Godfather (1972)"],
+    "acceptable": ["GoodFellas (1990)", "Scarface (1983)", "Casino (1995)", "Once Upon a Time in America (1984)", "Heat (1995)"],
+    "type": "franchise", "split": "tune"
+  },
+  {
+    "seeds": ["Toy Story (1995)"],
+    "acceptable": ["Monsters, Inc. (2001)", "Finding Nemo (2003)", "Up (2009)", "Inside Out (2015)", "Ratatouille (2007)", "Coco (2017)"],
+    "type": "franchise", "split": "tune"
+  },
+  {
+    "seeds": ["Se7en (1995)"],
+    "acceptable": ["Zodiac (2007)", "Prisoners (2013)", "The Silence of the Lambs (1991)", "Memories of Murder (2003)", "Gone Girl (2014)"],
+    "type": "single", "split": "test"
+  },
+  {
+    "seeds": ["Spirited Away (2001)"],
+    "acceptable": ["My Neighbor Totoro (1988)", "Howl's Moving Castle (2004)", "Princess Mononoke (1997)", "Kiki's Delivery Service (1989)", "Ponyo (2008)"],
+    "type": "single", "split": "tune"
+  },
+  {
+    "seeds": ["Parasite (2019)"],
+    "acceptable": ["Memories of Murder (2003)", "Burning (2018)", "Oldboy (2003)", "Snowpiercer (2013)", "The Handmaiden (2016)"],
+    "type": "single", "split": "test"
+  },
+  {
+    "seeds": ["Whiplash (2014)", "La La Land (2016)"],
+    "acceptable": ["Black Swan (2010)", "Birdman or (The Unexpected Virtue of Ignorance) (2014)", "Sound of Metal (2020)", "Inside Llewyn Davis (2013)"],
+    "type": "multi", "split": "tune"
+  },
+  {
+    "seeds": ["The Lord of the Rings: The Fellowship of the Ring (2001)"],
+    "acceptable": ["The Hobbit: An Unexpected Journey (2012)", "Harry Potter and the Philosopher's Stone (2001)", "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe (2005)", "Stardust (2007)", "The Princess Bride (1987)"],
+    "type": "franchise", "split": "tune"
+  },
+  {
+    "seeds": ["The Dark Knight (2008)"],
+    "acceptable": ["Joker (2019)", "V for Vendetta (2006)", "Heat (1995)", "The Prestige (2006)", "Logan (2017)", "Watchmen (2009)"],
+    "type": "franchise", "split": "test"
+  },
+  {
+    "seeds": ["Mad Max: Fury Road (2015)"],
+    "acceptable": ["Dredd (2012)", "Edge of Tomorrow (2014)", "John Wick (2014)", "Snowpiercer (2013)", "Children of Men (2006)"],
+    "type": "franchise", "split": "tune"
+  },
+  {
+    "seeds": ["3 Idiots (2009)"],
+    "acceptable": ["PK (2014)", "Like Stars on Earth (2007)", "Dangal (2016)", "Lage Raho Munna Bhai (2006)", "Rang De Basanti (2006)"],
+    "type": "single", "split": "tune"
+  },
+  {
+    "seeds": ["Bāhubali: The Beginning (2015)"],
+    "acceptable": ["RRR (2022)", "K.G.F: Chapter 1 (2018)", "Pushpa: The Rise (2021)", "Magadheera (2009)", "Vikram (2022)"],
+    "type": "franchise", "split": "test"
+  },
+  {
+    "seeds": ["Andhadhun (2018)"],
+    "acceptable": ["Drishyam (2015)", "Kahaani (2012)", "Badla (2019)"],
+    "type": "single", "split": "tune"
+  },
+  {
+    "seeds": ["Dilwale Dulhania Le Jayenge (1995)"],
+    "acceptable": ["Kuch Kuch Hota Hai (1998)", "Kabhi Khushi Kabhie Gham (2001)", "Jab We Met (2007)", "Veer-Zaara (2004)"],
+    "type": "single", "split": "tune"
+  },
+  {
+    "seeds": ["Lost in Translation (2003)", "In the Mood for Love (2000)"],
+    "acceptable": ["Eternal Sunshine of the Spotless Mind (2004)", "Before Sunrise (1995)", "Her (2013)", "Chungking Express (1994)", "Call Me by Your Name (2017)"],
+    "type": "multi", "split": "tune"
+  },
+  {
+    "seeds": ["Get Out (2017)"],
+    "acceptable": ["Us (2019)", "Hereditary (2018)", "It Follows (2015)", "Midsommar (2019)", "The Babadook (2014)"],
+    "type": "single", "split": "test"
+  },
+  {
+    "seeds": ["The Lighthouse (2019)", "The Wailing (2016)"],
+    "acceptable": ["The Witch (2016)", "Midsommar (2019)", "Hereditary (2018)", "Black Swan (2010)", "mother! (2017)"],
+    "type": "multi", "split": "tune"
+  },
+  {
+    "seeds": ["WALL·E (2008)", "Moon (2009)", "Her (2013)"],
+    "acceptable": ["Ex Machina (2015)", "Arrival (2016)", "Interstellar (2014)", "Blade Runner 2049 (2017)", "Gravity (2013)"],
+    "type": "multi", "split": "tune"
+  },
+  {
+    "seeds": ["Toy Story (1995)", "Se7en (1995)"],
+    "acceptable": ["Monsters, Inc. (2001)", "Up (2009)", "Zodiac (2007)", "Prisoners (2013)"],
+    "type": "mixed", "split": "test"
+  },
+  {
+    "seeds": ["The Godfather (1972)", "Spirited Away (2001)"],
+    "acceptable": ["GoodFellas (1990)", "Casino (1995)", "My Neighbor Totoro (1988)", "Princess Mononoke (1997)"],
+    "type": "mixed", "split": "tune"
+  },
+  {
+    "seeds": ["Parasite (2019)", "Finding Nemo (2003)"],
+    "acceptable": ["Memories of Murder (2003)", "Burning (2018)", "Monsters, Inc. (2001)", "Up (2009)"],
+    "type": "mixed", "split": "tune"
+  },
+  {
+    "seeds": ["Gladiator (2000)"],
+    "acceptable": ["Braveheart (1995)", "Troy (2004)", "Kingdom of Heaven (2005)", "300 (2007)", "The Last Samurai (2003)"],
+    "type": "single", "split": "test"
+  },
+  {
+    "seeds": ["Forrest Gump (1994)"],
+    "acceptable": ["The Shawshank Redemption (1994)", "The Green Mile (1999)", "Good Will Hunting (1997)", "Big Fish (2003)"],
+    "type": "single", "split": "tune"
+  },
+  {
+    "seeds": ["Jaws (1975)"],
+    "acceptable": ["Alien (1979)", "Jurassic Park (1993)", "Close Encounters of the Third Kind (1977)", "The Thing (1982)", "E.T. the Extra-Terrestrial (1982)"],
+    "type": "franchise", "split": "tune"
+  },
+  {
+    "seeds": ["Zindagi Na Milegi Dobara (2011)"],
+    "acceptable": ["Dil Chahta Hai (2001)", "Jab We Met (2007)", "Yeh Jawaani Hai Deewani (2013)", "Wake Up Sid (2009)", "Queen (2014)"],
+    "type": "single", "split": "test"
+  }
+]

@@ -21,6 +21,12 @@ var dbOptions = new DbContextOptionsBuilder<CineFindDbContext>()
 
 await using var db = new CineFindDbContext(dbOptions);
 
+if (cfg["Eval:Task"] == "taste")
+{
+    Environment.ExitCode = await TasteEval.RunAsync(db, aiOptions, cfg, args.FirstOrDefault() ?? "eval/taste-golden.json");
+    return;
+}
+
 IEmbeddingGenerator<string, Embedding<float>> embedder =
     new OllamaApiClient(
         new Uri(aiOptions.OllamaUrl),

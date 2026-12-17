@@ -5,12 +5,17 @@ using Pgvector.EntityFrameworkCore;
 
 namespace CineFind.Core.Search;
 
+/// Centroid: one query vector = mean of the seed vectors. MaxSim: distance = min over the seeds' distances.
+public enum TasteAggregation { Centroid, MaxSim }
+
 public class TasteOptions
 {
     /// Untuned starting point; "similar" should favour fame less than "what's that movie". Sweep it in the taste eval.
-    public double PopularityWeight { get; set; } = 0.02;
+    /// Same weight as search (D-19, D-46): mainly keeps very obscure films out of recommendations.
+    public double PopularityWeight { get; set; } = 0.04;
     public int PoolSize { get; set; } = 50;
     public int MaxSeeds { get; set; } = 4;
+    public TasteAggregation Aggregation { get; set; } = TasteAggregation.Centroid;
 }
 
 public sealed record TasteHit(
@@ -20,7 +25,7 @@ public sealed record TasteHit(
     string[] SharedGenres, string[] SharedDirectors, string[] SharedKeywords);
 
 /// RejectedSeeds: ids that are unknown or have no vector for the configured model.
-/// SeedsCancelOut: the seed vectors average to (almost) zero, so there is no taste direction.
+/// SeedsCancelOut: (Centroid only) the seed vectors average to (almost) zero, so there is no taste direction.
 public sealed record TasteResult(IReadOnlyList<TasteHit> Hits, IReadOnlyList<int> RejectedSeeds, bool SeedsCancelOut);
 
 public interface ITasteService
@@ -33,6 +38,8 @@ public class TasteService(
     IOptions<TasteOptions> options,
     IOptions<AiOptions> ai) : ITasteService
 {
+    private const int MaxSlots = 4;   // MaxSim computes the exact min distance in SQL with a fixed number of seed slots
+
     public async Task<TasteResult> RecommendAsync(
         IReadOnlyList<int> seedTmdbIds, int limit, bool excludeFranchise, CancellationToken ct)
     {
@@ -50,9 +57,21 @@ public class TasteService(
         if (rejected.Count > 0 || seeds.Count == 0) return new TasteResult([], rejected, false);
 
         var seedVectors = seeds.Select(s => s.Embedding!.ToArray()).ToList();
-        var centroid = TasteVector.Centroid(seedVectors);
-        if (centroid is null) return new TasteResult([], [], true);
-        var queryVector = new Vector(centroid);
+
+        Vector? centroidVector = null;
+        if (opt.Aggregation == TasteAggregation.Centroid)
+        {
+            var centroid = TasteVector.Centroid(seedVectors);
+            if (centroid is null) return new TasteResult([], [], true);
+            centroidVector = new Vector(centroid);
+        }
+        else if (seeds.Count > MaxSlots)
+            throw new ArgumentException($"MaxSim supports at most {MaxSlots} seeds.");
+
+        // MaxSim slots: unused slots repeat the last seed, which leaves the min unchanged.
+        Vector Slot(int i) => new(seedVectors[Math.Min(i, seedVectors.Count - 1)]);
+        var v0 = Slot(0); var v1 = Slot(1); var v2 = Slot(2); var v3 = Slot(3);
+        var qv = centroidVector ?? v0;
 
         var seedIds = seeds.Select(s => s.TmdbId).ToList();
         // FranchiseId: null = not fetched, 0 = TMDB lists none, >0 = collection id. Only real collections exclude.
@@ -62,10 +81,25 @@ public class TasteService(
 
         // Seeds and their franchises are removed BEFORE the pool is cut, so they cannot eat pool slots.
         // The pool is still chosen by distance only; popularity (Reranker) only reorders it.
-        var pool = await db.Films.AsNoTracking()
+        var baseQuery = db.Films.AsNoTracking()
             .Where(f => f.Embedding != null && f.EmbeddingModel == model && !seedIds.Contains(f.TmdbId))
-            .Where(f => f.FranchiseId == null || !franchiseIds.Contains(f.FranchiseId.Value))
-            .Select(f => new { f.TmdbId, f.Title, f.Year, f.VoteCount, Distance = f.Embedding!.CosineDistance(queryVector) })
+            .Where(f => f.FranchiseId == null || !franchiseIds.Contains(f.FranchiseId.Value));
+
+        var scored = opt.Aggregation == TasteAggregation.MaxSim
+            ? baseQuery.Select(f => new
+            {
+                f.TmdbId, f.Title, f.Year, f.VoteCount,
+                Distance = Math.Min(
+                    Math.Min(f.Embedding!.CosineDistance(v0), f.Embedding!.CosineDistance(v1)),
+                    Math.Min(f.Embedding!.CosineDistance(v2), f.Embedding!.CosineDistance(v3)))
+            })
+            : baseQuery.Select(f => new
+            {
+                f.TmdbId, f.Title, f.Year, f.VoteCount,
+                Distance = f.Embedding!.CosineDistance(qv)
+            });
+
+        var pool = await scored
             .OrderBy(x => x.Distance)
             .Take(Math.Max(opt.PoolSize, limit))
             .ToListAsync(ct);

@@ -255,8 +255,9 @@ Configuration is .NET `IConfiguration`: user-secrets, environment variables (`Se
 | `HttpsRedirection` | `true` | Api | redirect HTTP requests to HTTPS (off in containers) |
 | `Search:IncludeDetails` | `false` | Api | include extra film details in search results (forced on by the API; Eval leaves it off) |
 | `ASPNETCORE_FORWARDEDHEADERS_ENABLED` | unset | Api | set to `true` behind a proxy so the rate limiter sees the client IP (set on Azure; effect unverified) |
-| `Taste:PopularityWeight` | `0.02` | Api, Eval | small popularity bias for TasteMatch
+| `Taste:PopularityWeight` | `0.04` | Api, Eval | small popularity bias for TasteMatch
 | `Taste:MaxSeeds` | `4` | Api, Eval | max movies allowed as seeds
+| `Taste:Aggregation` | `Centroid` | Api, Eval | `Centroid` or `MaxSim` |
 ---
 
 ## Data model
@@ -376,6 +377,8 @@ Run: `dotnet run --project CineFind.Eval -- eval/golden.json`. `Eval__Split=test
 
 Rules that protect the numbers: never edit `golden.json` to fit the system; write new queries from memory without reading the film's TMDB/Wikipedia text; label every new query with `type` and `split`; log every experiment in `eval/RESULTS.md`.
 
+Taste eval: Eval__Task=taste dotnet run --project CineFind.Eval -- eval/taste-golden.json. A sanity check against a popularity baseline, not a tuning target (D-46)
+
 ---
 
 ## Embedding-model bake-off
@@ -477,3 +480,4 @@ v1 is live; remaining: 8.7 documentation polish. v2: FindSimilar, TasteMatch (Le
 - 2026-12-14: Phase 8.7 (tag `phase8-7`): MIT LICENSE; README refreshed (headline results on golden v3, full data sequence in Quick start, Deployment and Front end sections, CI/CD, licensing of data and models). The migration bundle from the 8.5 plan was not built: schema changes are applied with `dotnet ef database update --connection` (untested, see DEPLOY.md).
 - 2026-12-15: Phase 8.7b (tag phase8-7): SVG-logos added in `docs\img`. README updated to display logo. Front-end fully redesigned for a sleek, modern, minimalistic look with the new logos.
 - 2026-12-16: Phase 9a (tag phase9a): TasteMatch API (/api/taste, /api/films/lookup), Films.FranchiseId/FranchiseName + migration, --Mode=franchise backfill, franchise-aware exclusion; D-45.
+- 2026-12-17: Phase 9b (tag phase9b): taste eval (25 seed sets, label guard, popularity baseline, centroid vs MaxSim matrix), Taste:Aggregation option, Taste:PopularityWeight default 0.04; D-46, RESULTS 14a.

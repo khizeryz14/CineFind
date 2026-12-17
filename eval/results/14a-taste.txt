@@ -1,0 +1,141 @@
+Embedding model: embeddinggemma
+Taste golden set: 25 seed sets
+
+========== BASELINE: most popular films, seeds excluded ==========
+Overall    | hit@10  12.0% ( 3/25) | MRR@10 0.084 | recall@20   4.6% | hit@50  24.0% | franchise in top-10: 0.0% (14 sets)
+-- by split
+test       | hit@10   0.0% ( 0/8 ) | MRR@10 0.000 | recall@20   2.1% | hit@50  12.5% | franchise in top-10: 0.0% (4 sets)
+tune       | hit@10  17.6% ( 3/17) | MRR@10 0.124 | recall@20   5.8% | hit@50  29.4% | franchise in top-10: 0.0% (10 sets)
+-- by type
+franchise  | hit@10   0.0% ( 0/7 ) | MRR@10 0.000 | recall@20   5.2% | hit@50  42.9% | franchise in top-10: 0.0% (7 sets)
+mixed      | hit@10   0.0% ( 0/3 ) | MRR@10 0.000 | recall@20   0.0% | hit@50   0.0% | franchise in top-10: 0.0% (3 sets)
+multi      | hit@10  25.0% ( 1/4 ) | MRR@10 0.250 | recall@20   5.0% | hit@50  25.0% | franchise in top-10: 0.0% (2 sets)
+single     | hit@10  18.2% ( 2/11) | MRR@10 0.101 | recall@20   5.3% | hit@50  18.2% | franchise in top-10: 0.0% (2 sets)
+MISS [The Godfather (1972)] first acceptable at none | got: Interstellar (2014) | Inception (2010) | The Avengers (2012)
+MISS [Toy Story (1995)] first acceptable at 35 | got: Interstellar (2014) | Inception (2010) | The Avengers (2012)
+MISS [Se7en (1995)] first acceptable at none | got: Interstellar (2014) | Inception (2010) | The Avengers (2012)
+MISS [Spirited Away (2001)] first acceptable at none | got: Interstellar (2014) | Inception (2010) | The Avengers (2012)
+MISS [Parasite (2019)] first acceptable at none | got: Interstellar (2014) | Inception (2010) | The Avengers (2012)
+MISS [Whiplash (2014) + La La Land (2016)] first acceptable at none | got: Interstellar (2014) | Inception (2010) | The Avengers (2012)
+MISS [The Lord of the Rings: The Fellowship of the Ring (2001)] first acceptable at 13 | got: Interstellar (2014) | Inception (2010) | The Avengers (2012)
+MISS [The Dark Knight (2008)] first acceptable at 18 | got: Interstellar (2014) | Inception (2010) | The Avengers (2012)
+MISS [Mad Max: Fury Road (2015)] first acceptable at none | got: Interstellar (2014) | Inception (2010) | The Avengers (2012)
+MISS [3 Idiots (2009)] first acceptable at none | got: Interstellar (2014) | Inception (2010) | The Avengers (2012)
+MISS [Bāhubali: The Beginning (2015)] first acceptable at none | got: Interstellar (2014) | Inception (2010) | The Avengers (2012)
+MISS [Andhadhun (2018)] first acceptable at none | got: Interstellar (2014) | Inception (2010) | The Avengers (2012)
+MISS [Dilwale Dulhania Le Jayenge (1995)] first acceptable at none | got: Interstellar (2014) | Inception (2010) | The Avengers (2012)
+MISS [Lost in Translation (2003) + In the Mood for Love (2000)] first acceptable at none | got: Interstellar (2014) | Inception (2010) | The Avengers (2012)
+MISS [Get Out (2017)] first acceptable at none | got: Interstellar (2014) | Inception (2010) | The Avengers (2012)
+MISS [The Lighthouse (2019) + The Wailing (2016)] first acceptable at none | got: Interstellar (2014) | Inception (2010) | The Avengers (2012)
+MISS [Toy Story (1995) + Se7en (1995)] first acceptable at none | got: Interstellar (2014) | Inception (2010) | The Avengers (2012)
+MISS [The Godfather (1972) + Spirited Away (2001)] first acceptable at none | got: Interstellar (2014) | Inception (2010) | The Avengers (2012)
+MISS [Parasite (2019) + Finding Nemo (2003)] first acceptable at none | got: Interstellar (2014) | Inception (2010) | The Avengers (2012)
+MISS [Gladiator (2000)] first acceptable at none | got: Interstellar (2014) | Inception (2010) | The Avengers (2012)
+MISS [Jaws (1975)] first acceptable at none | got: Interstellar (2014) | Inception (2010) | The Avengers (2012)
+MISS [Zindagi Na Milegi Dobara (2011)] first acceptable at none | got: Interstellar (2014) | Inception (2010) | The Avengers (2012)
+
+========== Centroid | w=0.00 | franchise exclusion ON ==========
+Overall    | hit@10  88.0% (22/25) | MRR@10 0.499 | recall@20  43.6% | hit@50 100.0% | franchise in top-10: 0.0% (14 sets)
+-- by split
+test       | hit@10  75.0% ( 6/8 ) | MRR@10 0.388 | recall@20  39.8% | hit@50 100.0% | franchise in top-10: 0.0% (4 sets)
+tune       | hit@10  94.1% (16/17) | MRR@10 0.551 | recall@20  45.4% | hit@50 100.0% | franchise in top-10: 0.0% (10 sets)
+-- by type
+franchise  | hit@10  71.4% ( 5/7 ) | MRR@10 0.313 | recall@20  38.1% | hit@50 100.0% | franchise in top-10: 0.0% (7 sets)
+mixed      | hit@10 100.0% ( 3/3 ) | MRR@10 0.429 | recall@20  50.0% | hit@50 100.0% | franchise in top-10: 0.0% (3 sets)
+multi      | hit@10 100.0% ( 4/4 ) | MRR@10 0.750 | recall@20  27.5% | hit@50 100.0% | franchise in top-10: 0.0% (2 sets)
+single     | hit@10  90.9% (10/11) | MRR@10 0.545 | recall@20  51.2% | hit@50 100.0% | franchise in top-10: 0.0% (2 sets)
+MISS [The Dark Knight (2008)] first acceptable at 14 | got: Batman (1989) | The Batman (2022) | Batman Forever (1995)
+MISS [Gladiator (2000)] first acceptable at 13 | got: Spartacus (1960) | The Eagle (2011) | Centurion (2010)
+MISS [Jaws (1975)] first acceptable at 12 | got: 47 Meters Down: Uncaged (2019) | The Fog (1980) | Deep Blue Sea (1999)
+
+========== Centroid | w=0.02 | franchise exclusion ON ==========
+Overall    | hit@10  96.0% (24/25) | MRR@10 0.603 | recall@20  46.8% | hit@50 100.0% | franchise in top-10: 0.0% (14 sets)
+-- by split
+test       | hit@10  87.5% ( 7/8 ) | MRR@10 0.524 | recall@20  44.8% | hit@50 100.0% | franchise in top-10: 0.0% (4 sets)
+tune       | hit@10 100.0% (17/17) | MRR@10 0.641 | recall@20  47.7% | hit@50 100.0% | franchise in top-10: 0.0% (10 sets)
+-- by type
+franchise  | hit@10 100.0% ( 7/7 ) | MRR@10 0.358 | recall@20  41.0% | hit@50 100.0% | franchise in top-10: 0.0% (7 sets)
+mixed      | hit@10 100.0% ( 3/3 ) | MRR@10 0.500 | recall@20  41.7% | hit@50 100.0% | franchise in top-10: 0.0% (3 sets)
+multi      | hit@10 100.0% ( 4/4 ) | MRR@10 0.750 | recall@20  32.5% | hit@50 100.0% | franchise in top-10: 0.0% (2 sets)
+single     | hit@10  90.9% (10/11) | MRR@10 0.735 | recall@20  57.1% | hit@50 100.0% | franchise in top-10: 0.0% (2 sets)
+MISS [Gladiator (2000)] first acceptable at 12 | got: Spartacus (1960) | The Eagle (2011) | Centurion (2010)
+
+========== Centroid | w=0.04 | franchise exclusion ON ==========
+Overall    | hit@10 100.0% (25/25) | MRR@10 0.661 | recall@20  49.9% | hit@50 100.0% | franchise in top-10: 0.0% (14 sets)
+-- by split
+test       | hit@10 100.0% ( 8/8 ) | MRR@10 0.542 | recall@20  49.8% | hit@50 100.0% | franchise in top-10: 0.0% (4 sets)
+tune       | hit@10 100.0% (17/17) | MRR@10 0.718 | recall@20  49.9% | hit@50 100.0% | franchise in top-10: 0.0% (10 sets)
+-- by type
+franchise  | hit@10 100.0% ( 7/7 ) | MRR@10 0.525 | recall@20  46.2% | hit@50 100.0% | franchise in top-10: 0.0% (7 sets)
+mixed      | hit@10 100.0% ( 3/3 ) | MRR@10 0.500 | recall@20  41.7% | hit@50 100.0% | franchise in top-10: 0.0% (3 sets)
+multi      | hit@10 100.0% ( 4/4 ) | MRR@10 0.875 | recall@20  32.5% | hit@50 100.0% | franchise in top-10: 0.0% (2 sets)
+single     | hit@10 100.0% (11/11) | MRR@10 0.715 | recall@20  60.8% | hit@50 100.0% | franchise in top-10: 0.0% (2 sets)
+
+========== MaxSim | w=0.00 | franchise exclusion ON ==========
+Overall    | hit@10  84.0% (21/25) | MRR@10 0.441 | recall@20  47.4% | hit@50 100.0% | franchise in top-10: 0.0% (14 sets)
+-- by split
+test       | hit@10  75.0% ( 6/8 ) | MRR@10 0.385 | recall@20  42.9% | hit@50 100.0% | franchise in top-10: 0.0% (4 sets)
+tune       | hit@10  88.2% (15/17) | MRR@10 0.468 | recall@20  49.5% | hit@50 100.0% | franchise in top-10: 0.0% (10 sets)
+-- by type
+franchise  | hit@10  71.4% ( 5/7 ) | MRR@10 0.313 | recall@20  38.1% | hit@50 100.0% | franchise in top-10: 0.0% (7 sets)
+mixed      | hit@10 100.0% ( 3/3 ) | MRR@10 0.486 | recall@20  66.7% | hit@50 100.0% | franchise in top-10: 0.0% (3 sets)
+multi      | hit@10  75.0% ( 3/4 ) | MRR@10 0.348 | recall@20  38.7% | hit@50 100.0% | franchise in top-10: 0.0% (2 sets)
+single     | hit@10  90.9% (10/11) | MRR@10 0.545 | recall@20  51.2% | hit@50 100.0% | franchise in top-10: 0.0% (2 sets)
+MISS [The Dark Knight (2008)] first acceptable at 14 | got: Batman (1989) | The Batman (2022) | Batman Forever (1995)
+MISS [The Lighthouse (2019) + The Wailing (2016)] first acceptable at 16 | got: The Chaser (2008) | I Saw the Devil (2010) | Mother (2009)
+MISS [Gladiator (2000)] first acceptable at 13 | got: Spartacus (1960) | The Eagle (2011) | Centurion (2010)
+MISS [Jaws (1975)] first acceptable at 12 | got: 47 Meters Down: Uncaged (2019) | The Fog (1980) | Deep Blue Sea (1999)
+
+========== MaxSim | w=0.02 | franchise exclusion ON ==========
+Overall    | hit@10  92.0% (23/25) | MRR@10 0.551 | recall@20  50.8% | hit@50 100.0% | franchise in top-10: 0.0% (14 sets)
+-- by split
+test       | hit@10  87.5% ( 7/8 ) | MRR@10 0.500 | recall@20  47.9% | hit@50 100.0% | franchise in top-10: 0.0% (4 sets)
+tune       | hit@10  94.1% (16/17) | MRR@10 0.574 | recall@20  52.2% | hit@50 100.0% | franchise in top-10: 0.0% (10 sets)
+-- by type
+franchise  | hit@10 100.0% ( 7/7 ) | MRR@10 0.358 | recall@20  41.0% | hit@50 100.0% | franchise in top-10: 0.0% (7 sets)
+mixed      | hit@10 100.0% ( 3/3 ) | MRR@10 0.492 | recall@20  66.7% | hit@50 100.0% | franchise in top-10: 0.0% (3 sets)
+multi      | hit@10  75.0% ( 3/4 ) | MRR@10 0.425 | recall@20  38.7% | hit@50 100.0% | franchise in top-10: 0.0% (2 sets)
+single     | hit@10  90.9% (10/11) | MRR@10 0.735 | recall@20  57.1% | hit@50 100.0% | franchise in top-10: 0.0% (2 sets)
+MISS [The Lighthouse (2019) + The Wailing (2016)] first acceptable at 14 | got: The Chaser (2008) | I Saw the Devil (2010) | Mother (2009)
+MISS [Gladiator (2000)] first acceptable at 12 | got: Spartacus (1960) | The Eagle (2011) | Centurion (2010)
+
+========== MaxSim | w=0.04 | franchise exclusion ON ==========
+Overall    | hit@10 100.0% (25/25) | MRR@10 0.617 | recall@20  54.9% | hit@50 100.0% | franchise in top-10: 0.0% (14 sets)
+-- by split
+test       | hit@10 100.0% ( 8/8 ) | MRR@10 0.525 | recall@20  56.0% | hit@50 100.0% | franchise in top-10: 0.0% (4 sets)
+tune       | hit@10 100.0% (17/17) | MRR@10 0.660 | recall@20  54.3% | hit@50 100.0% | franchise in top-10: 0.0% (10 sets)
+-- by type
+franchise  | hit@10 100.0% ( 7/7 ) | MRR@10 0.525 | recall@20  46.2% | hit@50 100.0% | franchise in top-10: 0.0% (7 sets)
+mixed      | hit@10 100.0% ( 3/3 ) | MRR@10 0.511 | recall@20  75.0% | hit@50 100.0% | franchise in top-10: 0.0% (3 sets)
+multi      | hit@10 100.0% ( 4/4 ) | MRR@10 0.590 | recall@20  38.7% | hit@50 100.0% | franchise in top-10: 0.0% (2 sets)
+single     | hit@10 100.0% (11/11) | MRR@10 0.715 | recall@20  60.8% | hit@50 100.0% | franchise in top-10: 0.0% (2 sets)
+
+========== Centroid | w=0.02 | franchise exclusion OFF ==========
+Overall    | hit@10  88.0% (22/25) | MRR@10 0.516 | recall@20  46.0% | hit@50 100.0% | franchise in top-10: 18.6% (14 sets)
+-- by split
+test       | hit@10  75.0% ( 6/8 ) | MRR@10 0.427 | recall@20  44.8% | hit@50 100.0% | franchise in top-10: 17.5% (4 sets)
+tune       | hit@10  94.1% (16/17) | MRR@10 0.559 | recall@20  46.6% | hit@50 100.0% | franchise in top-10: 19.0% (10 sets)
+-- by type
+franchise  | hit@10  71.4% ( 5/7 ) | MRR@10 0.169 | recall@20  38.1% | hit@50 100.0% | franchise in top-10: 25.7% (7 sets)
+mixed      | hit@10 100.0% ( 3/3 ) | MRR@10 0.214 | recall@20  41.7% | hit@50 100.0% | franchise in top-10: 20.0% (3 sets)
+multi      | hit@10 100.0% ( 4/4 ) | MRR@10 0.750 | recall@20  32.5% | hit@50 100.0% | franchise in top-10: 5.0% (2 sets)
+single     | hit@10  90.9% (10/11) | MRR@10 0.735 | recall@20  57.1% | hit@50 100.0% | franchise in top-10: 5.0% (2 sets)
+MISS [The Dark Knight (2008)] first acceptable at 11 | got: Batman Begins (2005) | The Dark Knight Rises (2012) | Batman (1989)
+MISS [Mad Max: Fury Road (2015)] first acceptable at 11 | got: Mad Max Beyond Thunderdome (1985) | Mad Max (1979) | Furiosa: A Mad Max Saga (2024)
+MISS [Gladiator (2000)] first acceptable at 13 | got: Gladiator II (2024) | Spartacus (1960) | The Eagle (2011)
+
+========== MaxSim | w=0.02 | franchise exclusion OFF ==========
+Overall    | hit@10  80.0% (20/25) | MRR@10 0.469 | recall@20  50.0% | hit@50 100.0% | franchise in top-10: 19.3% (14 sets)
+-- by split
+test       | hit@10  62.5% ( 5/8 ) | MRR@10 0.406 | recall@20  47.9% | hit@50 100.0% | franchise in top-10: 20.0% (4 sets)
+tune       | hit@10  88.2% (15/17) | MRR@10 0.498 | recall@20  51.0% | hit@50 100.0% | franchise in top-10: 19.0% (10 sets)
+-- by type
+franchise  | hit@10  71.4% ( 5/7 ) | MRR@10 0.169 | recall@20  38.1% | hit@50 100.0% | franchise in top-10: 25.7% (7 sets)
+mixed      | hit@10  66.7% ( 2/3 ) | MRR@10 0.250 | recall@20  66.7% | hit@50 100.0% | franchise in top-10: 23.3% (3 sets)
+multi      | hit@10  75.0% ( 3/4 ) | MRR@10 0.425 | recall@20  38.7% | hit@50 100.0% | franchise in top-10: 5.0% (2 sets)
+single     | hit@10  90.9% (10/11) | MRR@10 0.735 | recall@20  57.1% | hit@50 100.0% | franchise in top-10: 5.0% (2 sets)
+MISS [The Dark Knight (2008)] first acceptable at 11 | got: Batman Begins (2005) | The Dark Knight Rises (2012) | Batman (1989)
+MISS [Mad Max: Fury Road (2015)] first acceptable at 11 | got: Mad Max Beyond Thunderdome (1985) | Mad Max (1979) | Furiosa: A Mad Max Saga (2024)
+MISS [The Lighthouse (2019) + The Wailing (2016)] first acceptable at 14 | got: The Chaser (2008) | I Saw the Devil (2010) | Mother (2009)
+MISS [Toy Story (1995) + Se7en (1995)] first acceptable at 11 | got: Toy Story 2 (1999) | Toy Story 3 (2010) | Toy Story 4 (2019)
+MISS [Gladiator (2000)] first acceptable at 13 | got: Gladiator II (2024) | Spartacus (1960) | The Eagle (2011)

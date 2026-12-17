@@ -62,16 +62,15 @@ public class TasteIntegrationTests(PgFixture pg) : IClassFixture<PgFixture>, IAs
 
     private async Task<TasteResult> Run(
         int[] seeds, bool excludeFranchise = true, int pool = 50, int limit = 50,
-        double w = 0, string model = Model)
+        double w = 0, string model = Model, TasteAggregation agg = TasteAggregation.Centroid)
     {
         await using var db = pg.NewDb();
         var svc = new TasteService(
             db,
-            Options.Create(new TasteOptions { PoolSize = pool, PopularityWeight = w }),
+            Options.Create(new TasteOptions { PoolSize = pool, PopularityWeight = w, Aggregation = agg }),
             Options.Create(new AiOptions { EmbeddingModel = model }));
         return await svc.RecommendAsync(seeds, limit, excludeFranchise, CancellationToken.None);
     }
-
     private static int[] Ids(TasteResult r) => r.Hits.Select(h => h.TmdbId).ToArray();
 
     [DockerFact]
@@ -155,5 +154,14 @@ public class TasteIntegrationTests(PgFixture pg) : IClassFixture<PgFixture>, IAs
         Assert.Equal(new[] { "Drama" }, near.SharedGenres);
         Assert.Equal(new[] { "Dir X" }, near.SharedDirectors);
         Assert.Equal(Math.Cos(2 * Math.PI / 180), near.Similarity, 3);   // raw cosine to the 10 deg centroid
+    }
+
+    [DockerFact]
+    public async Task MaxSim_UsesNearestSeed_NotTheCentroid()
+    {
+        Assert.Equal(new[] { 9010, 9011, 9012, 9013 },
+            Ids(await Run([9001, 9002], excludeFranchise: false, limit: 4, agg: TasteAggregation.MaxSim)));
+        Assert.Equal(new[] { 9011, 9010, 9012, 9013 },
+            Ids(await Run([9001, 9002], excludeFranchise: false, limit: 4)));   // centroid, for contrast
     }
 }

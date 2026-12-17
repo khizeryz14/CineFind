@@ -138,7 +138,20 @@ Embedder only; DB unchanged. Ollama 0.40.12, `embeddinggemma` digest `85462619ee
 - Indian cinema ranks lower than English-language films: 5 of 25 Indian-cinema queries miss the top 50 or rank below the top 10 (see 10d). Cause not separated between language, popularity weight and query specificity.
 - The Lead fallback for films with no English overview is untested end to end.
 
-## Next
-1. Per-language eval table (`lang` field in golden.json) and a per-block `w` check.
-2. Raw cosine `Similarity` in `SearchHit`, then abstention calibration.
-3. Hybrid full-text or query rewriting only if a vocabulary gap persists (D-20).
+## 14a. Taste eval (phase 9b): 25 seed sets (17 tune / 8 test), embeddinggemma, pool 50
+
+`Eval__Task=taste dotnet run --project CineFind.Eval -- eval/taste-golden.json` → `eval/results/14a-taste.txt`. The "acceptable" lists are subjective (D-46): read as a sanity check. 1 set = 4 points; treat gaps under about 12 points as noise.
+
+| run | hit@10 | MRR@10 | recall@20 | franchise in top-10 |
+|---|---|---|---|---|
+| popularity baseline (seeds excluded) | 12.0% | 0.084 | 4.6% | n/a |
+| Centroid w=0 | 88.0% | 0.499 | 43.6% | 0.0% |
+| Centroid w=0.02 | 96.0% | 0.603 | 46.8% | 0.0% |
+| **Centroid w=0.04 (chosen)** | **100%** | **0.661** | **49.9%** | 0.0% |
+| MaxSim w=0 | 84.0% | 0.441 | 47.4% | 0.0% |
+| MaxSim w=0.02 | 92.0% | 0.551 | 50.8% | 0.0% |
+| MaxSim w=0.04 | 100% | 0.617 | 54.9% | 0.0% |
+| Centroid w=0.02, franchise exclusion OFF | 88.0% | 0.516 | 46.0% | 18.6% |
+| MaxSim w=0.02, franchise exclusion OFF | 80.0% | 0.469 | 50.0% | 19.3% |
+
+hit@50 is 100% in every run and constant across weights (pool fixed). Test split at Centroid w=0.04: hit@10 100% (8/8), MRR 0.542. Franchise-type sets with exclusion off: 25.7% of the top 10 in the seed's own collection.
