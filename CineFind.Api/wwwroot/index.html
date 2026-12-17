@@ -160,6 +160,41 @@ main:focus{outline:none}
 .skel .poster,.skel .line{background:linear-gradient(100deg,var(--surface-2) 30%,color-mix(in srgb,var(--surface-2) 55%,var(--surface)) 50%,var(--surface-2) 70%);background-size:200% 100%;animation:shimmer 1.3s linear infinite}
 .skel .line{height:12px;border-radius:6px}
 
+/* taste view */
+.taste{padding:clamp(20px,6vh,52px) 0 56px}
+.thero{margin-bottom:22px}
+.pickbox{position:relative}
+.composer.tokens{flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;border-radius:24px;cursor:text}
+.seeds{display:contents}
+.seed{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:4px 6px 4px 4px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);font-size:.88rem}
+.seed img,.seed .ph{flex:none;width:24px;height:36px;border-radius:5px;object-fit:cover;background:var(--surface)}
+.seed .ph{display:grid;place-items:center;color:var(--muted)}
+.seed .ph .icon{width:14px;height:14px}
+.seed .sname{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seed .sname i{margin-left:5px;color:var(--muted);font-style:normal}
+.seed button{display:grid;place-items:center;flex:none;width:24px;height:24px;border:0;border-radius:8px;background:transparent;color:var(--muted);cursor:pointer}
+.seed button:hover{color:var(--text);background:var(--surface)}
+.tinput{flex:1;min-width:11em;padding:8px 4px;border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:1.02rem}
+.tinput::placeholder{color:var(--muted)}
+.tinput:disabled{cursor:not-allowed}
+.suggest{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:8;max-height:340px;margin:0;padding:6px;overflow:auto;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.suggest[hidden]{display:none}
+.opt{display:flex;align-items:center;gap:12px;padding:8px;border-radius:10px;cursor:pointer}
+.opt[aria-selected="true"],.opt:hover{background:var(--surface-2)}
+.opt img,.opt .ph{flex:none;width:30px;height:45px;border-radius:5px;object-fit:cover;background:var(--surface-2)}
+.opt .ph{display:grid;place-items:center;color:var(--muted)}
+.opt .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.opt .y{color:var(--muted);font-size:.85rem}
+.opt-note{padding:12px 10px;color:var(--muted);font-size:.9rem}
+.because{margin:0;color:var(--muted);font-size:.85rem}
+.because b{color:var(--text);font-weight:600}
+.tag.shared{color:var(--link);background:transparent;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 45%,var(--line))}
+.actions .chip.done{color:var(--link);border-color:color-mix(in srgb,var(--gold) 45%,var(--line))}
+.navlink .n{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--gold);color:var(--navy);font-size:.72rem;font-weight:700}
+.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom,0px));z-index:30;max-width:min(92vw,440px);padding:11px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);box-shadow:var(--shadow);font-size:.9rem;opacity:0;transform:translate(-50%,8px);pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.is-results .toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+
 /* credits */
 .prose{padding:36px 0 56px}
 .prose h1{margin:0 0 8px;font-size:1.8rem;letter-spacing:-.02em}
@@ -191,7 +226,7 @@ main:focus{outline:none}
   .idea:hover{background:transparent}
   .poster{width:76px}
   .card{gap:12px;padding:12px;border-radius:16px}
-  .navlink span,.ext span{display:none}
+  .navlink span:not(.n),.ext span{display:none}
   .navlink{padding:9px}
   .hint .keys{display:none}
 }
@@ -227,6 +262,7 @@ main:focus{outline:none}
   <span>Film data from TMDB. Passages from Wikipedia.</span>
   <a href="#/credits">Credits</a>
 </footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script>
 (() => {
@@ -258,7 +294,11 @@ const PATHS = {
   alert:'<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>',
   clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
   ext:'<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
-  chev:'<path d="m6 9 6 6 6-6"/>'
+  chev:'<path d="m6 9 6 6 6-6"/>',
+  heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+  plus:'<path d="M5 12h14M12 5v14"/>',
+  x:'<path d="M18 6 6 18M6 6l12 12"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>'
 };
 const icon = (name, cls = '') =>
   `<svg class="icon ${cls}" viewBox="0 0 24 24" aria-hidden="true">${PATHS[name] || ''}</svg>`;
@@ -284,27 +324,44 @@ class ApiError extends Error {
     return new ApiError(res.status, title, detail, Number(res.headers.get('Retry-After')) || 0);
   }
 }
+async function getJson(url, signal) {
+  const res = await fetch(url, { signal, headers: { accept: 'application/json' } });
+  if (res.ok) return res.json();
+  throw await ApiError.from(res);
+}
+const idsQuery = ids => ids.map(i => `ids=${encodeURIComponent(i)}`).join('&');
 const api = {
-  async search(q, { limit = RESULT_LIMIT, signal } = {}) {
-    const res = await fetch(`/api/search?q=${encodeURIComponent(q)}&limit=${limit}`,
-      { signal, headers: { accept: 'application/json' } });
-    if (res.ok) return res.json();
-    throw await ApiError.from(res);
-  }
-  // v2: similar(tmdbId), tasteMatch(csvFile), mood(text), ask(question, tmdbId)
+  search: (q, { limit = RESULT_LIMIT, signal } = {}) =>
+    getJson(`/api/search?q=${encodeURIComponent(q)}&limit=${limit}`, signal),
+  lookup: (title, { signal } = {}) =>
+    getJson(`/api/films/lookup?title=${encodeURIComponent(title)}&limit=8`, signal),
+  films: (ids, { signal } = {}) => getJson(`/api/films?${idsQuery(ids)}`, signal),
+  taste: (ids, { limit = 10, signal } = {}) => getJson(`/api/taste?${idsQuery(ids)}&limit=${limit}`, signal)
+  // v2: mood(text), ask(question, tmdbId)
 };
 
 /* ---------- extension points ---------- */
 // Views: add an entry here and it gets a route and (if nav:true) a nav link.
 const VIEWS = {
   '/':        { label: 'Search',  icon: 'search', nav: true, render: renderSearch },
+  '/taste':   { label: 'Taste',   icon: 'heart',  nav: true, render: renderTaste },
   '/credits': { label: 'Credits', icon: 'info',   nav: true, render: renderCredits }
-  // planned (v2): '/similar', '/taste', '/mood', '/ask'
+  // planned (v2): '/mood', '/ask'
 };
-const PLANNED = ['Similar', 'Taste match', 'Mood', 'Ask'];
-// Result-card actions: each becomes a button in the card's action slot.
-// e.g. { id:'similar', label:'Find similar', icon:'film', run: hit => go('/similar', new URLSearchParams({ id: hit.tmdbId })) }
-const CARD_ACTIONS = [];
+const PLANNED = ['Mood', 'Ask'];
+// Result-card actions: each becomes a button in the card's action slot; run(hit, button) is called on click.
+const CARD_ACTIONS = [
+  { id: 'taste', label: 'Add to taste', icon: 'plus', run: (hit, btn) => {
+      const r = addSeed(hit);
+      if (r === 'full') toast(`You can pick up to ${MAX_SEEDS} films. <a href="#/taste">Open Taste</a> to remove one.`);
+      else if (r === 'dup') toast('Already in your taste picks.');
+      else {
+        toast(`Added ${esc(hit.title)} (${seeds.length} of ${MAX_SEEDS}). <a href="#/taste">See recommendations</a>`);
+        btn.classList.add('done');
+        btn.innerHTML = icon('check') + '<span>In taste</span>';
+      }
+  } }
+];
 
 /* ---------- theme ---------- */
 const themeBtn = document.getElementById('themeBtn');
@@ -336,7 +393,7 @@ function go(path, params) {
 function renderNav(active) {
   navEl.innerHTML =
     Object.entries(VIEWS).filter(([, v]) => v.nav).map(([p, v]) =>
-      `<a class="navlink" href="#${p}" aria-label="${esc(v.label)}"${p === active ? ' aria-current="page"' : ''}>${icon(v.icon)}<span>${v.label}</span></a>`).join('') +
+      `<a class="navlink" href="#${p}" aria-label="${esc(v.label)}"${p === active ? ' aria-current="page"' : ''}>${icon(v.icon)}<span>${v.label}</span>${p === '/taste' && seeds.length ? `<span class="n">${seeds.length}</span>` : ''}</a>`).join('') +
     (SHOW_PLANNED ? PLANNED.map(l => `<span class="navlink planned" title="Planned">${l}</span>`).join('') : '');
 }
 function setState(state) {            // 'home' | 'results' | ''  (drives the layout in CSS)
@@ -349,12 +406,14 @@ function route() {
   if (key !== current) {
     current = key;
     setState('');
+    tasteUi = null; clearTimeout(tasteTimer); clearTimeout(lookupTimer); tasteCtl?.abort(); lookupCtl?.abort();
     VIEWS[key].render(mount);
     renderNav(key);
     document.title = key === '/' ? 'CineFind - describe a film, find its name' : `${VIEWS[key].label} - CineFind`;
     window.scrollTo(0, 0);
   }
   if (key === '/') applyQuery(params);
+  else if (key === '/taste') applyTaste(params);
 }
 addEventListener('hashchange', route);
 
@@ -396,13 +455,7 @@ function renderSearch(root) {
   ui.input.addEventListener('input', syncInput);
   root.querySelectorAll('.idea').forEach(c =>
     c.addEventListener('click', () => { const t = c.textContent.trim(); ui.input.value = t; submit(t); }));
-  ui.out.addEventListener('click', e => {
-    const b = e.target.closest('[data-action]');
-    if (!b) return;
-    const action = CARD_ACTIONS.find(a => a.id === b.dataset.action);
-    const hit = lastHits.find(h => String(h.tmdbId) === b.dataset.id);
-    if (action && hit) action.run(hit);
-  });
+  bindActions(ui.out);
 }
 function syncInput() {
   const el = ui.input;
@@ -488,7 +541,8 @@ function passageHtml(h) {
 function cardHtml(h, i, maxSim) {
   const url = `https://www.themoviedb.org/movie/${encodeURIComponent(h.tmdbId)}`;
   const dirs = (h.directors || []).slice(0, 2).map(esc).join(', ');
-  const tags = (h.genres || []).slice(0, 4).map(g => `<span class="tag">${esc(g)}</span>`).join('');
+  const sharedG = h.sharedGenres || [];
+  const tags = (h.genres || []).slice(0, 4).map(g => `<span class="tag${sharedG.includes(g) ? ' shared' : ''}">${esc(g)}</span>`).join('');
   const sim = typeof h.similarity === 'number' ? h.similarity : 0;
   const w = maxSim > 0 ? Math.max(6, Math.round(sim / maxSim * 100)) : 0;
   const actions = CARD_ACTIONS.map(a =>
@@ -502,9 +556,10 @@ function cardHtml(h, i, maxSim) {
         <a class="ext" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${esc(h.title)} on TMDB"><span>TMDB</span>${icon('ext')}</a>
       </div>
       ${dirs ? `<div class="meta">Directed by <b>${dirs}</b></div>` : ''}
+      ${becauseHtml(h)}
       ${tags ? `<div class="tags">${tags}</div>` : ''}
       ${h.overview ? `<p class="overview">${esc(h.overview)}</p>` : ''}
-      <div class="sim" title="Raw cosine similarity between your text and the best-matching passage or film description. The bar is relative to the best result.">
+      <div class="sim" title="${h.becauseTitle ? 'Cosine similarity to the average of your picks. The bar is relative to the best result.' : 'Raw cosine similarity between your text and the best-matching passage or film description. The bar is relative to the best result.'}">
         <div class="meter"><i style="width:${w}%"></i></div><span>sim ${sim.toFixed(2)}</span>
       </div>
       ${passageHtml(h)}
@@ -522,8 +577,252 @@ function errorView(e) {
     if (e.status === 400) { title = 'Check your search'; msg = e.detail || msg; }
     else if (e.status === 429) { title = 'Too many searches'; msg = `Try again in ${e.retryAfter || 'a few'} seconds.`; ic = 'clock'; }
     else if (e.status === 503) { title = 'Search is unavailable'; msg = 'A backing service is down. Try again shortly.'; }
+    else if (e.status === 422) { title = 'No common ground'; msg = e.message; }
   } else { title = 'Could not reach the server'; msg = 'Check your connection and try again.'; }
   return `<div class="note err" role="alert">${icon(ic)}<div><strong>${esc(title)}</strong>${esc(msg)}</div></div>`;
+}
+
+/* ---------- taste: picks shared by the search cards and the Taste view ---------- */
+const MAX_SEEDS = 4;              // keep in sync with Taste:MaxSeeds
+let seeds = loadSeeds();
+let tasteUi = null, tasteCtl = null, tasteTimer = 0, lookupCtl = null, lookupTimer = 0;
+let suggestItems = [], suggestIdx = -1, toastTimer = 0;
+
+function loadSeeds() {
+  try {
+    const s = JSON.parse(sessionStorage.getItem('cf-taste') || '[]');
+    return Array.isArray(s) ? s.slice(0, MAX_SEEDS) : [];
+  } catch { return []; }
+}
+function saveSeeds() { try { sessionStorage.setItem('cf-taste', JSON.stringify(seeds)); } catch {} }
+const seedIds = () => seeds.map(s => s.tmdbId);
+const seedFrom = f => ({ tmdbId: f.tmdbId, title: f.title, year: f.year ?? null, posterPath: f.posterPath ?? null });
+
+function addSeed(f) {
+  if (seeds.some(s => s.tmdbId === f.tmdbId)) return 'dup';
+  if (seeds.length >= MAX_SEEDS) return 'full';
+  seeds.push(seedFrom(f));
+  afterSeedChange();
+  return 'added';
+}
+function removeSeed(id) {
+  seeds = seeds.filter(s => s.tmdbId !== id);
+  afterSeedChange();
+}
+function afterSeedChange() {
+  saveSeeds();
+  renderNav(current);
+  if (!tasteUi) return;
+  renderSeeds();
+  syncHash();
+  clearTimeout(tasteTimer);
+  tasteTimer = setTimeout(runTaste, 350);     // one request after a burst of changes
+}
+// replaceState does not fire hashchange and keeps the Back button free of every intermediate pick.
+function syncHash() {
+  history.replaceState(null, '', '#/taste' + (seeds.length ? '?ids=' + seedIds().join(',') : ''));
+}
+function toast(html) {
+  const el = document.getElementById('toast');
+  el.innerHTML = html;
+  el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('on'), 3200);
+}
+function bindActions(el) {
+  el.addEventListener('click', e => {
+    const b = e.target.closest('[data-action]');
+    if (!b) return;
+    const action = CARD_ACTIONS.find(a => a.id === b.dataset.action);
+    const hit = lastHits.find(h => String(h.tmdbId) === b.dataset.id);
+    if (action && hit) action.run(hit, b);
+  });
+}
+function becauseHtml(h) {
+  if (!h.becauseTitle) return '';
+  const shared = [...(h.sharedGenres || []), ...(h.sharedDirectors || []), ...(h.sharedKeywords || [])].slice(0, 4);
+  return `<p class="because">Because you picked <b>${esc(h.becauseTitle)}</b>${shared.length ? ` \u00b7 shares ${esc(shared.join(', '))}` : ''}</p>`;
+}
+const thumb = f => f.posterPath
+  ? `<img src="${TMDB_IMG}/w92${esc(f.posterPath)}" alt="" width="30" height="45" loading="lazy" decoding="async">`
+  : `<span class="ph">${icon('film')}</span>`;
+
+/* ---------- taste view ---------- */
+function renderTaste(root) {
+  root.innerHTML = `
+    <div class="taste">
+      <section class="hero thero">
+        <h1>Find films you\u2019ll love</h1>
+        <p class="sub">Pick one to four films you like. CineFind returns the films that sit closest to them in meaning, without sequels from the same franchise.</p>
+      </section>
+      <div class="pickbox">
+        <div class="composer tokens" id="tokens">
+          <div class="seeds" id="seeds"></div>
+          <input class="tinput" id="tq" type="text" role="combobox" aria-label="Search for a film you like"
+                 aria-expanded="false" aria-controls="suggest" aria-autocomplete="list"
+                 autocomplete="off" enterkeyhint="search" maxlength="100">
+        </div>
+        <ul class="suggest" id="suggest" role="listbox" hidden></ul>
+      </div>
+      <div class="hint"><span id="tcount"></span></div>
+      <section id="tout" aria-live="polite" aria-busy="false"></section>
+    </div>`;
+
+  tasteUi = {
+    box: root.querySelector('#tokens'), seeds: root.querySelector('#seeds'), input: root.querySelector('#tq'),
+    suggest: root.querySelector('#suggest'), count: root.querySelector('#tcount'), out: root.querySelector('#tout')
+  };
+  const t = tasteUi;
+
+  t.box.addEventListener('click', e => { if (!e.target.closest('button')) t.input.focus(); });
+  t.seeds.addEventListener('click', e => {
+    const b = e.target.closest('[data-remove]');
+    if (b) removeSeed(Number(b.dataset.remove));
+  });
+  t.input.addEventListener('input', onTypeahead);
+  t.input.addEventListener('keydown', onTypeaheadKey);
+  t.input.addEventListener('blur', closeSuggest);
+  t.suggest.addEventListener('mousedown', e => e.preventDefault());     // keep focus in the input while clicking
+  t.suggest.addEventListener('click', e => {
+    const li = e.target.closest('[data-i]');
+    if (li) pick(Number(li.dataset.i));
+  });
+  bindActions(t.out);
+  renderSeeds();
+}
+
+function renderSeeds() {
+  const t = tasteUi;
+  if (!t) return;
+  t.seeds.innerHTML = seeds.map(s =>
+    `<span class="seed">${thumb(s)}<span class="sname">${esc(s.title)}${s.year ? `<i>${esc(s.year)}</i>` : ''}</span>` +
+    `<button type="button" data-remove="${esc(s.tmdbId)}" aria-label="Remove ${esc(s.title)}">${icon('x')}</button></span>`).join('');
+  const full = seeds.length >= MAX_SEEDS;
+  t.input.disabled = full;
+  t.input.placeholder = full ? `${MAX_SEEDS} films picked. Remove one to change.`
+                             : seeds.length ? 'Add another film' : 'Search for a film you like';
+  t.count.textContent = `${seeds.length} of ${MAX_SEEDS} films`;
+}
+
+/* typeahead */
+function onTypeahead() {
+  const q = tasteUi.input.value.trim();
+  clearTimeout(lookupTimer);
+  lookupCtl?.abort();
+  if (q.length < 2) return closeSuggest();
+  lookupTimer = setTimeout(async () => {
+    lookupCtl = new AbortController();
+    const signal = lookupCtl.signal;
+    try {
+      const rows = await api.lookup(q, { signal });
+      if (signal.aborted || !tasteUi) return;
+      showSuggest(rows.filter(r => !seeds.some(s => s.tmdbId === r.tmdbId)));
+    } catch (e) {
+      if (e.name === 'AbortError' || !tasteUi) return;
+      showSuggest(null, e instanceof ApiError && e.status === 429 ? 'Too many lookups. Wait a moment.' : 'Lookup failed. Try again.');
+    }
+  }, 220);
+}
+function showSuggest(rows, error) {
+  const t = tasteUi;
+  suggestItems = rows || [];
+  suggestIdx = suggestItems.length ? 0 : -1;
+  t.suggest.hidden = false;
+  t.input.setAttribute('aria-expanded', 'true');
+  t.suggest.innerHTML = error ? `<li class="opt-note">${esc(error)}</li>`
+    : !suggestItems.length ? '<li class="opt-note">No matching films. Try a different spelling.</li>'
+    : suggestItems.map((r, i) =>
+        `<li class="opt" role="option" id="opt-${i}" data-i="${i}" aria-selected="${i === 0}">${thumb(r)}` +
+        `<span class="t">${esc(r.title)}</span><span class="y">${esc(r.year ?? '')}</span></li>`).join('');
+  if (suggestItems.length) t.input.setAttribute('aria-activedescendant', 'opt-0');
+  else t.input.removeAttribute('aria-activedescendant');
+}
+function closeSuggest() {
+  const t = tasteUi;
+  if (!t) return;
+  t.suggest.hidden = true;
+  t.input.setAttribute('aria-expanded', 'false');
+  t.input.removeAttribute('aria-activedescendant');
+  suggestItems = []; suggestIdx = -1;
+}
+function moveSuggest(d) {
+  const n = suggestItems.length;
+  if (!n) return;
+  suggestIdx = (suggestIdx + d + n) % n;
+  [...tasteUi.suggest.children].forEach((li, i) => li.setAttribute('aria-selected', String(i === suggestIdx)));
+  const li = tasteUi.suggest.children[suggestIdx];
+  tasteUi.input.setAttribute('aria-activedescendant', li.id);
+  li.scrollIntoView({ block: 'nearest' });
+}
+function pick(i) {
+  const r = suggestItems[i];
+  if (!r) return;
+  tasteUi.input.value = '';
+  closeSuggest();
+  addSeed(r);
+  tasteUi.input?.focus();
+}
+function onTypeaheadKey(e) {
+  const open = !tasteUi.suggest.hidden && suggestItems.length > 0;
+  if (e.key === 'ArrowDown' && open) { e.preventDefault(); moveSuggest(1); }
+  else if (e.key === 'ArrowUp' && open) { e.preventDefault(); moveSuggest(-1); }
+  else if (e.key === 'Enter' && open) { e.preventDefault(); pick(suggestIdx); }
+  else if (e.key === 'Escape') closeSuggest();
+  else if (e.key === 'Backspace' && !tasteUi.input.value && seeds.length) removeSeed(seeds[seeds.length - 1].tmdbId);
+}
+
+/* recommendations */
+async function applyTaste(params) {
+  const ids = [...new Set((params.get('ids') || '').split(',').map(Number).filter(n => Number.isInteger(n) && n > 0))].slice(0, MAX_SEEDS);
+  if (ids.length && ids.join() !== seedIds().join()) {       // a shared link: restore the picks from the ids
+    try {
+      const films = await api.films(ids);
+      seeds = films.map(seedFrom).slice(0, MAX_SEEDS);
+      saveSeeds();
+      renderNav(current);
+    } catch { toast('Could not load the films in that link.'); }
+  }
+  if (!tasteUi) return;                                      // navigated away while loading
+  renderSeeds();
+  if (!ids.length && seeds.length) syncHash();
+  runTaste();
+}
+async function runTaste() {
+  const t = tasteUi;
+  if (!t) return;
+  tasteCtl?.abort();
+  if (!seeds.length) {
+    t.out.innerHTML = `<div class="note">${icon('film')}<div><strong>Pick a film to start</strong>Recommendations appear here, and leave out sequels and other films from the same franchise as your picks.</div></div>`;
+    return;
+  }
+  tasteCtl = new AbortController();
+  const signal = tasteCtl.signal;
+  t.out.setAttribute('aria-busy', 'true');
+  t.out.innerHTML = skeleton(4);
+  try {
+    const hits = await api.taste(seedIds(), { signal });
+    if (signal.aborted || tasteUi !== t) return;
+    showTaste(hits);
+  } catch (e) {
+    if (e.name === 'AbortError' || tasteUi !== t) return;
+    t.out.innerHTML = errorView(e);
+  } finally {
+    if (!signal.aborted && tasteUi === t) t.out.setAttribute('aria-busy', 'false');
+  }
+}
+function showTaste(hits) {
+  lastHits = hits;
+  const out = tasteUi.out;
+  if (!hits.length) {
+    out.innerHTML = `<div class="note">${icon('search')}<div><strong>No recommendations</strong>Try a different mix of films.</div></div>`;
+    return;
+  }
+  const maxSim = Math.max(...hits.map(h => h.similarity || 0));
+  out.innerHTML =
+    `<p class="status">${hits.length} films you might like, based on ${seeds.map(s => esc(s.title)).join(', ')}</p>` +
+    `<div class="list">${hits.map((h, i) => cardHtml(h, i, maxSim)).join('')}</div>`;
+  out.querySelectorAll('.poster img').forEach(img =>
+    img.addEventListener('error', () => { img.parentElement.innerHTML = icon('film'); }, { once: true }));
 }
 
 /* ---------- credits view (required attribution) ---------- */

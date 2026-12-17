@@ -1,4 +1,5 @@
 using CineFind.Core;
+using CineFind.Core.Search;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
@@ -7,7 +8,7 @@ using Microsoft.Extensions.Options;
 namespace CineFind.Api.Controllers;
 
 [ApiController]
-public class FilmsController(CineFindDbContext db, IOptions<AiOptions> ai) : ControllerBase
+public class FilmsController(CineFindDbContext db, IOptions<AiOptions> ai, IOptions<TasteOptions> taste) : ControllerBase
 {
     // GET /api/films/lookup?title=incep&limit=8  -> only films that taste matching can use (embedded, current model)
     [HttpGet("/api/films/lookup")]
@@ -40,6 +41,37 @@ public class FilmsController(CineFindDbContext db, IOptions<AiOptions> ai) : Con
         {
             r.TmdbId, r.Title, r.Year,
             PosterPath = string.IsNullOrEmpty(r.PosterPath) ? null : r.PosterPath
+        }));
+    }
+
+    // GET /api/films?ids=27205&ids=496243  -> card data for the picks in a shared taste link, in the requested order
+    [HttpGet("/api/films")]
+    [EnableRateLimiting("lookup")]
+    public async Task<IActionResult> ByIds([FromQuery] int[] ids, CancellationToken ct = default)
+    {
+        var distinct = ids.Distinct().ToArray();
+        var max = taste.Value.MaxSeeds;
+        if (distinct.Length is 0 || distinct.Length > max)
+        {
+            ModelState.AddModelError("ids", $"Pick between 1 and {max} films.");
+            return ValidationProblem(ModelState);
+        }
+
+        var model = ai.Value.EmbeddingModel;
+        var rows = await db.Films.AsNoTracking()
+            .Where(f => distinct.Contains(f.TmdbId) && f.Embedding != null && f.EmbeddingModel == model)
+            .Select(f => new { f.TmdbId, f.Title, f.Year, f.PosterPath })
+            .ToListAsync(ct);
+
+        var byId = rows.ToDictionary(r => r.TmdbId);
+        return Ok(distinct.Where(byId.ContainsKey).Select(id =>
+        {
+            var r = byId[id];
+            return new
+            {
+                r.TmdbId, r.Title, r.Year,
+                PosterPath = string.IsNullOrEmpty(r.PosterPath) ? null : r.PosterPath
+            };
         }));
     }
 }

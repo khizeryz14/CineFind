@@ -351,6 +351,7 @@ GET /api/taste?ids=<1-4 tmdb ids>&limit=<1-20, default 10>&excludeFranchise=<def
 200 [ { tmdbId, title, year, score, similarity, genres[], directors[], posterPath, overview, wikipediaTitle, becauseTmdbId, becauseTitle, sharedGenres[], sharedDirectors[], sharedKeywords[] } ]
 400 (bad/unknown ids)  422 (seeds cancel out)
 GET /api/films/lookup?title=<text>&limit=<1-15, default 8>   (embedded films only, for the seed picker)
+GET /api/films?ids=<1-4 tmdb ids> -> [ { tmdbId, title, year, posterPath } ]
 ```
 
 
@@ -360,6 +361,8 @@ GET /api/films/lookup?title=<text>&limit=<1-15, default 8>   (embedded films onl
 ## Front end
 
 `wwwroot/index.html` is a static page (no build step) served by the API: search box, example queries, result cards (poster, title/year, genres, director, collapsed matched excerpt with a Wikipedia source link and CC BY-SA note), loading/empty/error states, hash routing, light/dark theme, and extension points (`VIEWS`, `CARD_ACTIONS`, `api`). The query lives in the URL hash, so it never reaches server logs. A credits view carries the TMDB notice and logo (`wwwroot/img/tmdb-logo.svg`) and the Wikipedia/Wikidata attribution. Posters are hotlinked from TMDB's image CDN, never stored or proxied.
+
+`Taste` tab allows searching of a film against #/taste?ids= and retuns film with popularity-weighted semantically closer films.
 
 ---
 
@@ -481,3 +484,4 @@ v1 is live; remaining: 8.7 documentation polish. v2: FindSimilar, TasteMatch (Le
 - 2026-12-15: Phase 8.7b (tag phase8-7): SVG-logos added in `docs\img`. README updated to display logo. Front-end fully redesigned for a sleek, modern, minimalistic look with the new logos.
 - 2026-12-16: Phase 9a (tag phase9a): TasteMatch API (/api/taste, /api/films/lookup), Films.FranchiseId/FranchiseName + migration, --Mode=franchise backfill, franchise-aware exclusion; D-45.
 - 2026-12-17: Phase 9b (tag phase9b): taste eval (25 seed sets, label guard, popularity baseline, centroid vs MaxSim matrix), Taste:Aggregation option, Taste:PopularityWeight default 0.04; D-46, RESULTS 14a.
+- 2026-12-17: Phase 9c (tag phase9c): Taste view (seed picker, live recommendations, shareable links, "Add to taste" on cards), GET /api/films?ids=; D-47.
