@@ -145,3 +145,6 @@ The federated-credential **subject must use the numeric-ID form** shown above. T
 ## Rejected for hosting (see D-43)
 
 Hugging Face Docker Spaces (needs a paid plan), free Azure VMs (1 GiB RAM), an all-in-one VM on the $200 credit (lasts 30 days), hosted embedding APIs (model change means re-embed and re-eval), Qwen embedding (different dimension and worse in the bake-off), `qwen3:8b` (v2 only).
+
+- **Schema changes:** generate an idempotent script and apply it with psql, so the connection string never leaves the shell: `dotnet ef migrations script --idempotent -p CineFind.Core -s CineFind.Api -o neon-migrate.sql`, review it, then `docker exec -i cinefind-db-1 psql "$NEON_URL" -v ON_ERROR_STOP=1 < neon-migrate.sql` (used for AddFranchise, D-48). `dotnet ef database update --connection` is still untested. **Order matters:** migrate Neon first, push to `main` second; the CD smoke test only covers `/api/search`.
+- **New columns' data:** copy it from the local DB with `\copy` into a temp table and one `UPDATE` (D-48) instead of a full dump/restore or a TMDB re-run.

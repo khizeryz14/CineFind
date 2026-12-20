@@ -218,6 +218,7 @@ Azure Container Apps (Consumption, Southeast Asia): one app, two containers shar
 
 Pushes to `main` deploy automatically (CI job `deploy`: OIDC login, image update, search smoke test). Runbook and one-time setup: [docs/DEPLOY.md](docs/DEPLOY.md).
 
+Schema changes are applied to Neon with an idempotent EF script (see docs/DEPLOY.md).
 ---
 
 ## Configuration reference
@@ -485,3 +486,4 @@ v1 is live; remaining: 8.7 documentation polish. v2: FindSimilar, TasteMatch (Le
 - 2026-12-16: Phase 9a (tag phase9a): TasteMatch API (/api/taste, /api/films/lookup), Films.FranchiseId/FranchiseName + migration, --Mode=franchise backfill, franchise-aware exclusion; D-45.
 - 2026-12-17: Phase 9b (tag phase9b): taste eval (25 seed sets, label guard, popularity baseline, centroid vs MaxSim matrix), Taste:Aggregation option, Taste:PopularityWeight default 0.04; D-46, RESULTS 14a.
 - 2026-12-17: Phase 9c (tag phase9c): Taste view (seed picker, live recommendations, shareable links, "Add to taste" on cards), GET /api/films?ids=; D-47.
+- 2026-12-20: Phase 9e (tag phase9e): Taste live (Neon migrated with an idempotent script, franchise data copied from the local DB); D-48.
